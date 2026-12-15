@@ -1,0 +1,66 @@
+{
+ "title": {
+  "file": "assets/bgm/title.mp3",
+  "title": "放課後アフタースクール"
+ },
+ "daily": {
+  "file": "assets/bgm/daily.mp3",
+  "title": "ルート海岸線"
+ },
+ "morning": {
+  "file": "assets/bgm/morning.mp3",
+  "title": "朝露の小庭"
+ },
+ "school": {
+  "file": "assets/bgm/school.mp3",
+  "title": "変わらないもの"
+ },
+ "evening": {
+  "file": "assets/bgm/evening.mp3",
+  "title": "さようならのうた"
+ },
+ "evening_town": {
+  "file": "assets/bgm/evening_town.mp3",
+  "title": "夕餉の街並み"
+ },
+ "festival": {
+  "file": "assets/bgm/festival.mp3",
+  "title": "ファンク和風"
+ },
+ "festival2": {
+  "file": "assets/bgm/festival2.mp3",
+  "title": "ちゃっかり七兵衛"
+ },
+ "night": {
+  "file": "assets/bgm/night.mp3",
+  "title": "朧月"
+ },
+ "night_tender": {
+  "file": "assets/bgm/night_tender.mp3",
+  "title": "You Far Away"
+ },
+ "comic": {
+  "file": "assets/bgm/comic.mp3",
+  "title": "Do you have any evidence?"
+ },
+ "gag": {
+  "file": "assets/bgm/gag.mp3",
+  "title": "ヤラカシーノ"
+ },
+ "ex_sport": {
+  "file": "assets/extracted/bgm/sport.m4a",
+  "title": "（抽出BGM）sport"
+ },
+ "ex_study": {
+  "file": "assets/extracted/bgm/study.m4a",
+  "title": "（抽出BGM）study"
+ },
+ "ex_shop": {
+  "file": "assets/extracted/bgm/shop.m4a",
+  "title": "（抽出BGM）shop"
+ },
+ "ex_date": {
+  "file": "assets/extracted/bgm/date.m4a",
+  "title": "（抽出BGM）date"
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "files": {
+  "revised-vol01-opening-first-meetings.md": {
+   "events_tagged": 6,
+   "tags": {
+    "背景": 10,
+    "表情": 13,
+    "BGM": 6
+   },
+   "failed": []
+  },
+  "revised-vol02-karen-rank.md": {
+   "events_tagged": 2,
+   "tags": {
+    "背景": 2,
+    "表情": 16,
+    "BGM": 2
+   },
+   "failed": []
+  },
+  "revised-vol03-maria-rank.md": {
+   "events_tagged": 2,
+   "tags": {
+    "背景": 3,
+    "表情": 8,
+    "BGM": 2
+   },
+   "failed": []
+  },
+  "revised-vol04-natsu-rank.md": {
+   "events_tagged": 2,
+   "tags": {
+    "背景": 2,
+    "表情": 8,
+    "BGM": 2
+   },
+   "failed": []
+  },
+  "revised-vol05-mashiro-rank.md": {
+   "events_tagged": 2,
+   "tags": {
+    "背景": 3,
+    "表情": 5,
+    "BGM": 2
+   },
+   "failed": []
+  },
+  "revised-vol06-rin-rank.md": {
+   "events_tagged": 2,
+   "tags": {
+    "背景": 2,
+    "表情": 12,
+    "BGM": 2
+   },
+   "failed": []
+  },
+  "revised-vol12a-karen-talk.md": {
+   "events_tagged": 10,
+   "tags": {
+    "背景": 10,
+    "表情": 7,
+    "BGM": 0
+   },
+   "failed": []
+  },
+  "revised-vol12b-maria-talk.md": {
+   "events_tagged": 10,
+   "tags": {
+    "背景": 10,
+    "表情": 6,
+    "BGM": 0
+   },
+   "failed": []
+  },
+  "revised-vol12c-natsu-talk.md": {
+   "events_tagged": 10,
+   "tags": {
+    "背景": 0,
+    "表情": 15,
+    "BGM": 0
+   },
+   "failed": []
+  },
+  "revised-vol12d-mashiro-talk.md": {
+   "events_tagged": 10,
+   "tags": {
+    "背景": 11,
+    "表情": 7,
+    "BGM": 0
+   },
+   "failed": []
+  },
+  "revised-vol12e-rin-talk.md": {
+   "events_tagged": 10,
+   "tags": {
+    "背景": 10,
+    "表情": 10,
+    "BGM": 0
+   },
+   "failed": []
+  },
+  "revised-vol13-daily.md": {
+   "events_tagged": 83,
+   "tags": {
+    "背景": 0,
+    "表情": 22,
+    "BGM": 0
+   },
+   "failed": []
+  },
+  "revised-vol15-random.md": {
+   "events_tagged": 27,
+   "tags": {
+    "背景": 28,
+    "表情": 8,
+    "BGM": 27
+   },
+   "failed": []
+  },
+  "revised-vol16-lessons-exams.md": {
+   "events_tagged": 7,
+   "tags": {
+    "背景": 7,
+    "表情": 2,
+    "BGM": 4
+   },
+   "failed": []
+  },
+  "revised-vol17-system-scenes.md": {
+   "events_tagged": 33,
+   "tags": {
+    "背景": 0,
+    "表情": 2,
+    "BGM": 0
+   },
+   "failed": []
+  },
+  "vol07-summer-integrated.md": {
+   "events_tagged": 21,
+   "tags": {
+    "背景": 38,
+    "表情": 79,
+    "BGM": 21
+   },
+   "failed": []
+  }
+ },
+ "failed_events": [],
+ "bgm_skipped": [],
+ "total_tags": {
+  "背景": 136,
+  "表情": 220,
+  "BGM": 68
+ }
+}

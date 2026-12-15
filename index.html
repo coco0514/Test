@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>隣の焚火は青春い（序盤版）</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+:root{
+  --season:#29b6f6; --season-dark:#0288d1; --panel:#fff8ec; --ink:#33302b;
+  --karen:#e2703a; --maria:#3f6fb5; --natsu:#e8a13a; --mashiro:#9a86c8; --rin:#58a05c;
+  --yutani:#c9a227; --shinohara:#7a9e43; --teacher:#8d6e63;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:#101418;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:var(--ink);}
+button{font-family:inherit;cursor:pointer;}
+.screen{display:none;min-height:100vh;}
+.screen.active{display:block;}
+/* ---------- title ---------- */
+#screen-title{background:linear-gradient(180deg,#7ec8f7 0%,#bfe6fb 45%,#fdf3d8 100%);padding:32px 16px 48px;}
+.title-box{max-width:760px;margin:0 auto;background:rgba(255,255,255,.92);border-radius:18px;padding:28px 30px;box-shadow:0 8px 30px rgba(0,60,110,.25);}
+.game-title{font-size:40px;margin:0 0 4px;color:#37474f;letter-spacing:.06em;}
+.game-sub{color:#607d8b;margin:0 0 20px;}
+.menu-btn{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 18px;font-size:17px;border:2px solid #90caf9;background:#e3f2fd;border-radius:12px;color:#37474f;}
+.menu-btn:hover{background:#bbdefb;}
+.menu-btn:disabled{opacity:.45;cursor:default;}
+.panel{display:none;margin-top:14px;border-top:2px dashed #b0bec5;padding-top:14px;}
+.panel.open{display:block;}
+.panel label{display:block;margin:10px 0 4px;font-weight:bold;color:#455a64;}
+.panel input[type=text]{width:100%;padding:10px;font-size:16px;border:2px solid #90caf9;border-radius:8px;}
+.panel select{padding:9px;font-size:16px;border:2px solid #90caf9;border-radius:8px;width:100%;}
+.go-btn{margin-top:16px;width:100%;padding:13px;font-size:18px;background:var(--season-dark);color:#fff;border:none;border-radius:12px;}
+.note{font-size:13px;color:#607d8b;line-height:1.6;}
+.credit-text{white-space:pre-wrap;font-size:14px;line-height:1.9;background:#fffde7;border:1px solid #ffe082;border-radius:10px;padding:14px;}
+.save-row{display:flex;gap:8px;align-items:center;border:1px solid #cfd8dc;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fff;}
+.save-row .grow{flex:1;}
+.small-btn{padding:7px 12px;border-radius:8px;border:1px solid #90a4ae;background:#eceff1;}
+/* ---------- game screen ---------- */
+#screen-game{position:fixed;inset:0;overflow:hidden;background:#000;}
+#bg-layer{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity .5s;}
+#bg-grad{position:absolute;inset:0;}
+#stage{position:absolute;inset:0;pointer-events:none;}
+.sprite{position:absolute;bottom:0;height:92%;transform:translateX(-50%);transition:filter .25s,left .35s,opacity .3s;filter:drop-shadow(0 0 6px rgba(0,0,0,.25));}
+.sprite.dim{filter:brightness(.62) drop-shadow(0 0 6px rgba(0,0,0,.25));}
+.sprite.mini{height:46%;bottom:24%;}
+#hud-date{position:absolute;top:0;left:0;background:linear-gradient(135deg,var(--season),var(--season-dark));color:#fff;padding:10px 64px 12px 16px;border-radius:0 0 18px 0;box-shadow:0 3px 10px rgba(0,0,0,.3);min-width:230px;}
+#hud-date .d1{font-size:24px;font-weight:bold;line-height:1.15;}
+#hud-date .d2{font-size:20px;font-weight:bold;}
+#clock{position:absolute;top:8px;left:196px;width:86px;height:86px;background:#fff;border-radius:50%;box-shadow:0 3px 10px rgba(0,0,0,.35);}
+#hud-status{position:absolute;top:0;right:0;background:var(--panel);border-radius:0 0 0 18px;padding:10px 16px;display:flex;gap:16px;align-items:center;box-shadow:0 3px 10px rgba(0,0,0,.25);font-size:17px;}
+#hud-status .money{background:#fff;border:2px solid #d7ccc8;border-radius:20px;padding:3px 14px;font-weight:bold;}
+#hud-status b{color:#a13d63;font-size:20px;}
+#bgm-label{position:absolute;top:64px;right:12px;background:rgba(38,50,56,.85);color:#eceff1;border-radius:16px;padding:5px 14px 5px 8px;font-size:14px;display:flex;gap:8px;align-items:center;max-width:300px;}
+#bgm-label .disc{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,#eceff1 0 18%,#37474f 20% 55%,#263238 57%);flex:none;}
+#textbox{position:absolute;left:3%;right:170px;bottom:18px;background:rgba(255,255,255,.96);border-radius:18px;min-height:148px;padding:30px 30px 18px;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer;}
+#nameplate{position:absolute;top:-20px;left:22px;color:#fff;font-weight:bold;font-size:19px;padding:7px 30px;border-radius:20px;background:#78909c;box-shadow:0 2px 6px rgba(0,0,0,.3);display:none;}
+#msg{font-size:19px;line-height:1.75;white-space:pre-wrap;min-height:100px;}
+#next-mark{position:absolute;right:22px;bottom:10px;color:#f9a825;font-size:20px;animation:bob 1s infinite;display:none;}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+#side-btns{position:absolute;right:18px;bottom:18px;display:flex;flex-direction:column;gap:9px;}
+#side-btns button{width:132px;padding:11px 0;font-size:16px;border-radius:11px;border:2px solid #b0bec5;background:rgba(255,255,255,.94);color:#37474f;}
+#side-btns button.on{background:#ffe082;}
+#choice-layer{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(10,20,30,.35);z-index:30;}
+#choice-layer.open{display:flex;}
+.choice-btn{width:min(620px,86%);padding:15px 20px;font-size:18px;background:rgba(255,255,255,.97);border:2px solid var(--season-dark);border-radius:14px;color:#37474f;box-shadow:0 4px 14px rgba(0,0,0,.3);}
+.choice-btn:hover{background:#e1f5fe;}
+.choice-btn .cond{display:block;font-size:13px;color:#a13d63;}
+#banner{position:absolute;top:16%;left:50%;transform:translateX(-50%);background:rgba(38,50,56,.88);color:#fff;font-size:21px;padding:12px 34px;border-radius:30px;display:none;z-index:40;white-space:nowrap;}
+#toast{position:absolute;top:120px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;z-index:40;pointer-events:none;}
+.toast-item{background:rgba(255,248,225,.95);border:1px solid #ffe082;color:#5d4037;padding:6px 18px;border-radius:16px;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+/* ---------- modal ---------- */
+#modal-wrap{position:fixed;inset:0;background:rgba(10,16,22,.55);display:none;z-index:100;align-items:center;justify-content:center;}
+#modal-wrap.open{display:flex;}
+#modal{background:#fffdf7;width:min(860px,94vw);max-height:90vh;overflow:auto;border-radius:16px;padding:22px 26px;box-shadow:0 12px 40px rgba(0,0,0,.5);}
+#modal h2{margin:2px 0 14px;color:#37474f;}
+#modal .close-row{text-align:right;margin-top:14px;}
+.log-line{margin:0 0 10px;line-height:1.6;}
+.log-line .who{font-weight:bold;}
+input[type=range]{width:220px;}
+/* shop */
+.shop-flex{display:flex;gap:16px;}
+.shop-list{flex:1.2;max-height:52vh;overflow:auto;}
+.shop-item{display:flex;justify-content:space-between;padding:12px 14px;border:2px solid #d7ccc8;border-radius:12px;margin-bottom:8px;background:#fff;cursor:pointer;font-size:16px;}
+.shop-item.sel{border-color:#c2185b;background:#fff5f8;}
+.shop-detail{flex:1;background:#fffde7;border:1px solid #ffe082;border-radius:12px;padding:14px;text-align:center;}
+.shop-detail img{max-width:100%;height:180px;object-fit:contain;}
+.qty-ctl{display:flex;gap:14px;align-items:center;justify-content:center;margin:10px 0;}
+.qty-ctl button{width:38px;height:38px;font-size:20px;border-radius:50%;border:2px solid #90a4ae;background:#fff;}
+/* ---------- planner ---------- */
+#screen-planner{background:linear-gradient(180deg,#e3f2fd,#fff8e1);padding:22px 14px 40px;}
+.planner-box{max-width:1060px;margin:0 auto;}
+.day-card{background:#fff;border-radius:14px;box-shadow:0 3px 10px rgba(0,60,110,.12);padding:12px 14px;margin-bottom:12px;}
+.day-card h3{margin:0 0 4px;color:#37474f;}
+.day-card .fixed{font-size:13px;color:#a13d63;margin:2px 0 8px;}
+.act-grid{display:flex;flex-wrap:wrap;gap:7px;}
+.act-btn{display:flex;flex-direction:column;align-items:center;gap:2px;width:104px;padding:8px 4px;border:2px solid #cfd8dc;border-radius:11px;background:#fafafa;font-size:13px;}
+.act-btn img{width:40px;height:40px;object-fit:contain;}
+.act-btn.sel{border-color:var(--season-dark);background:#e1f5fe;}
+.act-btn:disabled{opacity:.38;}
+.target-sel{margin-top:8px;display:none;}
+.target-sel.open{display:block;}
+.target-sel button{margin:3px;padding:6px 13px;border-radius:16px;border:2px solid #a5d6a7;background:#f1f8e9;}
+.target-sel button.sel{background:#a5d6a7;}
+/* ---------- transitions ---------- */
+#transition{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 70% 20%,#43a047,#1b5e20 75%);}
+#transition.open{display:flex;}
+.cal-card{width:340px;background:#fffdf5;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.5);text-align:center;overflow:hidden;transform-origin:top center;}
+.cal-head{background:#14463a;color:#ffb74d;font-size:24px;padding:12px;}
+.cal-day{font-size:110px;color:#14463a;line-height:1.15;font-family:serif;}
+.cal-wd{font-size:22px;color:#5b84ae;padding-bottom:18px;}
+.flip{animation:flip .8s ease;}
+@keyframes flip{0%{transform:rotateX(0)}55%{transform:rotateX(-72deg);opacity:.4}100%{transform:rotateX(0);opacity:1}}
+.big-clock{text-align:center;color:#fff;}
+.big-clock .bc-time{font-size:30px;font-weight:bold;margin-top:10px;text-shadow:0 2px 8px rgba(0,0,0,.5);}
+/* lobby */
+.lobby-member{padding:8px 12px;border:1px solid #cfd8dc;border-radius:10px;margin:5px 0;background:#fff;}
+.kv{font-size:14px;color:#607d8b;}
+.stat-table{border-collapse:collapse;width:100%;}
+.stat-table td,.stat-table th{border-bottom:1px solid #e0e0e0;padding:7px 8px;text-align:left;}
+@media (max-width:900px){ #textbox{right:12px;bottom:110px;} #side-btns{flex-direction:row;right:12px;bottom:18px;} }
+</style>
+</head>
+<body>
+
+<!-- ================= TITLE ================= -->
+<div id="screen-title" class="screen active">
+  <div class="title-box">
+    <h1 class="game-title">隣の焚火は青春い</h1>
+    <p class="game-sub">序盤版（6月1日〜7月31日）／ 2〜6人・CPU対戦＆オンライン対戦</p>
+    <div id="title-main">
+      <button class="menu-btn" data-menu="cpu">▶ CPU対戦ではじめる</button>
+      <button class="menu-btn" data-menu="host">▶ オンライン：部屋を作る</button>
+      <button class="menu-btn" data-menu="join">▶ オンライン：部屋に参加する</button>
+      <button class="menu-btn" data-menu="load">▶ つづきから</button>
+      <button class="menu-btn" data-menu="credit">▶ クレジット</button>
+    </div>
+
+    <div class="panel" id="panel-cpu">
+      <label>あなたの名前（主人公名・最大10文字）</label>
+      <input type="text" id="cpu-name" maxlength="10" placeholder="名前を入力">
+      <label>参加人数（あなた＋CPU）</label>
+      <select id="cpu-count"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select>
+      <button class="go-btn" id="go-cpu">この内容で開始</button>
+    </div>
+
+    <div class="panel" id="panel-host">
+      <label>あなたの名前（主人公名・最大10文字）</label>
+      <input type="text" id="host-name" maxlength="10" placeholder="名前を入力">
+      <label>参加人数（人間＋CPUの合計）</label>
+      <select id="host-count"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select>
+      <label>うち、CPUの人数（残りが人間の枠です）</label>
+      <select id="host-cpu"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+      <button class="go-btn" id="go-host">部屋を作る</button>
+      <p class="note">4桁の部屋コードが発行されます。参加者に伝えてください。</p>
+    </div>
+
+    <div class="panel" id="panel-join">
+      <label>あなたの名前（主人公名・最大10文字）</label>
+      <input type="text" id="join-name" maxlength="10" placeholder="名前を入力">
+      <label>部屋コード（4桁）</label>
+      <input type="text" id="join-code" maxlength="4" placeholder="例：1234" inputmode="numeric">
+      <button class="go-btn" id="go-join">参加する</button>
+    </div>
+
+    <div class="panel" id="panel-load">
+      <div id="save-list"></div>
+    </div>
+
+    <div class="panel" id="panel-credit">
+      <div class="credit-text" id="credit-text"></div>
+    </div>
+
+    <div class="panel" id="panel-lobby">
+      <h3 style="margin:4px 0;">ロビー</h3>
+      <p class="kv" id="lobby-info"></p>
+      <div id="lobby-members"></div>
+      <button class="go-btn" id="go-start" style="display:none;">ゲーム開始（ホスト）</button>
+      <p class="note" id="lobby-wait"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PLANNER ================= -->
+<div id="screen-planner" class="screen">
+  <div class="planner-box">
+    <h2 id="planner-title" style="color:#37474f;">週間予定</h2>
+    <p class="note" id="planner-note">月曜〜日曜の放課後の行動をまとめて決めてください。確定後は変更できません。「会いに行く」は、出会った相手の「会える日」にだけ選べます。</p>
+    <div id="planner-days"></div>
+    <button class="go-btn" id="planner-submit">この予定で確定する</button>
+    <p class="note" id="planner-wait" style="display:none;">他のプレイヤーの予定を待っています…</p>
+  </div>
+</div>
+
+<!-- ================= GAME ================= -->
+<div id="screen-game" class="screen">
+  <div id="bg-grad"></div>
+  <div id="bg-layer"></div>
+  <div id="stage"></div>
+  <div id="hud-date"><div class="d1" id="hud-date1">6月1日（火）</div><div class="d2" id="hud-phase">朝</div></div>
+  <svg id="clock" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="47" fill="#fff" stroke="#cfd8dc" stroke-width="2"/>
+    <line id="clock-h" x1="50" y1="50" x2="50" y2="28" stroke="#37474f" stroke-width="5" stroke-linecap="round"/>
+    <line id="clock-m" x1="50" y1="50" x2="50" y2="16" stroke="#37474f" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="50" cy="50" r="4" fill="#37474f"/>
+  </svg>
+  <div id="hud-status">
+    <span class="money">所持金 ¥<span id="st-money">5,000</span></span>
+    <span>学力 <b id="st-gaku">10</b></span>
+    <span>魅力 <b id="st-mi">10</b></span>
+    <span>勇気 <b id="st-yu">10</b></span>
+    <button class="small-btn" id="btn-detail">詳細</button>
+  </div>
+  <div id="bgm-label"><span class="disc"></span><span id="bgm-name">♪ ―</span></div>
+  <div id="banner"></div>
+  <div id="toast"></div>
+  <div id="textbox">
+    <div id="nameplate"></div>
+    <div id="msg"></div>
+    <div id="next-mark">▼</div>
+  </div>
+  <div id="side-btns">
+    <button id="btn-option">⚙ Option</button>
+    <button id="btn-log">≡ Log</button>
+    <button id="btn-auto">↻ Auto</button>
+    <button id="btn-skip">⏩ Skip</button>
+  </div>
+  <div id="choice-layer"></div>
+</div>
+
+<!-- ================= MODAL ================= -->
+<div id="modal-wrap"><div id="modal"></div></div>
+
+<!-- ================= TRANSITION ================= -->
+<div id="transition"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   隣の焚火は青春い（序盤版）エンジン
+   データ駆動：data/events_play.json のイベントIDを主キーに再生する
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function hashStr(s){ let h = 2166136261; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seedStr){ let a = hashStr(seedStr) || 1; return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const pick = (r, arr) => arr[Math.floor(r() * arr.length)];
+
+/* ---------------- 定数 ---------------- */
+const CHARS = {
+  karen:  { name: '宮下カレン', short: 'カレン', color: '#e2703a', club: null },
+  maria:  { name: '星マリア',   short: 'マリア', color: '#3f6fb5', club: null },
+  natsu:  { name: '百瀬ナツ',   short: 'ナツ',   color: '#d18a1d', club: 'tennis' },
+  mashiro:{ name: '蓮見マシロ', short: 'マシロ', color: '#9a86c8', club: 'keion' },
+  rin:    { name: '一ノ瀬リン', short: 'リン',   color: '#58a05c', club: 'keion' },
+};
+const CHAR_KEYS = Object.keys(CHARS);
+const SPEAKER_CHAR = { 'カレン': 'karen', 'マリア': 'maria', 'ナツ': 'natsu', 'マシロ': 'mashiro', 'リン': 'rin' };
+const SPEAKER_SUB = { '油谷': 'yutani', '篠原': 'shinohara', '川北先生': 'kawakita', '薄葉先生': 'usuha' };
+const NAME_COLORS = { '主人公': '#546e7a', '油谷': '#a8871e', '篠原': '#7a9e43', '川北先生': '#8d6e63', '薄葉先生': '#8d6e63', '母': '#a1887f', '店員': '#78909c', '店主': '#78909c', '店長': '#78909c', 'クラスメイト': '#78909c' };
+const ACTIONS = [
+  { id: 'home',    label: '帰宅' },
+  { id: 'library', label: '図書室' },
+  { id: 'baito',   label: 'アルバイト' },
+  { id: 'tennis',  label: 'テニス' },
+  { id: 'keion',   label: '軽音楽' },
+  { id: 'shop',    label: '買い物' },
+  { id: 'gym',     label: '筋トレ' },
+  { id: 'visit',   label: '会いに行く' },
+];
+const ACTION_EFFECT = {
+  library: { stats: { '学力': 3 } },
+  gym:     { stats: { '魅力': 3 } },
+  baito:   { stats: { '勇気': 1 }, money: 2000 },
+  tennis:  { stats: { '魅力': 1, '勇気': 2 } },
+  keion:   { stats: { '学力': 1, '勇気': 2 } },
+  home: {}, shop: {}, visit: {},
+};
+const CLUB_DAYS = { tennis: [1, 3, 5], keion: [2, 4, 6] }; // 曜日番号 0=日..6=土
+const CATALOG = [
+  { name: 'ロイヤルミルクティー', price: 3000, target: 'karen',  aff: 5,  desc: 'カレン愛飲の高級茶葉。ミルクで煮出す本格派。' },
+  { name: '高級ティーカップ',     price: 8000, target: 'karen',  aff: 12, desc: '紅茶の香りを引き立てる、上質な磁器のカップ。' },
+  { name: '規律規律規律（本）',   price: 3000, target: 'maria',  aff: 5,  desc: '規律ある生活を説く自己啓発本。マリアの愛読書らしい。' },
+  { name: '昆虫標本セット',       price: 8000, target: 'maria',  aff: 12, desc: '蝶や甲虫の標本が収められた木箱。観察に最適。' },
+  { name: 'パワーリスト',         price: 3000, target: 'natsu',  aff: 5,  desc: 'トレーニング用のリストバンド。ナツの練習のお供に。' },
+  { name: '高級プロテイン',       price: 8000, target: 'natsu',  aff: 12, desc: 'アスリート御用達の高品質プロテイン。' },
+  { name: '純正コントローラー',   price: 3000, target: 'mashiro', aff: 5, desc: 'ゲーム機メーカー純正のコントローラー。操作性抜群。' },
+  { name: 'PS6',                  price: 8000, target: 'mashiro', aff: 12, desc: '最新ゲーム機本体。マシロが目を輝かせそう。' },
+  { name: 'ピアノ楽譜',           price: 3000, target: 'rin',    aff: 5,  desc: 'クラシックの名曲を集めた楽譜集。' },
+  { name: 'オルゴール',           price: 8000, target: 'rin',    aff: 12, desc: '優しい音色の手作りオルゴール。' },
+  { name: '焼き菓子',             price: 2000, target: 'all',    aff: 2,  desc: 'デパートで人気の焼き菓子詰め合わせ。誰にでも喜ばれる。' },
+  { name: '花束',                 price: 6000, target: 'all',    aff: 6,  desc: '季節の花を束ねた花束。気持ちを伝えるのに最適。' },
+  { name: 'ハンカチ',             price: 2000, target: 'all',    aff: 2,  desc: '上質な生地のハンカチ。さりげない贈り物に。' },
+  { name: '高級チョコ',           price: 6000, target: 'all',    aff: 6,  desc: '老舗ショコラティエのチョコレート。' },
+];
+const PHASES = [
+  { id: 'morning', label: '朝',     clock: [7, 30] },
+  { id: 'noon',    label: '昼休み', clock: [12, 30] },
+  { id: 'after',   label: '放課後', clock: [17, 0] },
+  { id: 'night',   label: '夜',     clock: [21, 0] },
+];
+const RANK2_AFF = { karen: 15, maria: 12, natsu: 15, mashiro: 15, rin: 20 };
+const FEST_INVITE_AFF = 12;
+
+/* 日付：2026年6月1日を「火曜日」として扱う（参考画像準拠の作中カレンダー） */
+const DAY0 = Date.UTC(2026, 5, 1);
+const WD = ['日', '月', '火', '水', '木', '金', '土'];
+function dayInfo(idx){
+  const d = new Date(DAY0 + idx * 86400000);
+  const wd = (2 + idx) % 7; // 6/1=火(2)
+  return { idx, month: d.getUTCDate() && (d.getUTCMonth() + 1), day: d.getUTCDate(), wd, wdLabel: WD[wd],
+           key: (d.getUTCMonth() + 1) + '/' + d.getUTCDate() };
+}
+const LAST_DAY = 60; // 6/1=0 → 7/31=60
+function weekMonday(idx){ return idx - ((2 + idx) % 7 + 6) % 7; } // その週の月曜のidx（6/1の週は -1 = 5/31）
+/* ---------------- データ ---------------- */
+let EVENTS = {}, SPRITES = {}, BGMAP = {}, BGM_TRACKS = {};
+async function loadData(){
+  const [ev, sp, bg, bm] = await Promise.all([
+    fetch('data/events_play.json').then(r => r.json()),
+    fetch('data/sprite_map.json').then(r => r.json()),
+    fetch('data/bg_map.json').then(r => r.json()),
+    fetch('data/bgm_map.json').then(r => r.json()),
+  ]);
+  ev.forEach(e => EVENTS[e.id] = e);
+  SPRITES = sp; BGMAP = bg; BGM_TRACKS = bm;
+}
+
+/* ---------------- 設定 ---------------- */
+let SETTINGS = JSON.parse(localStorage.getItem('takibi_settings') || '{}');
+SETTINGS = Object.assign({ textSpeed: 28, bgmVol: 0.7 }, SETTINGS);
+function saveSettings(){ localStorage.setItem('takibi_settings', JSON.stringify(SETTINGS)); }
+let READ_SET = new Set(JSON.parse(localStorage.getItem('takibi_read') || '[]'));
+function markRead(id){ READ_SET.add(id); localStorage.setItem('takibi_read', JSON.stringify([...READ_SET])); }
+
+/* ---------------- 状態 ---------------- */
+let G = null; // ゲーム全体
+function newPlayer(name, isCPU, personality){
+  return { name, isCPU: !!isCPU, personality: personality || null,
+    stats: { '学力': 10, '魅力': 10, '勇気': 10 }, money: 5000,
+    affection: { karen: 0, maria: 0, natsu: 0, mashiro: 0, rin: 0 },
+    rank: { karen: 0, maria: 0, natsu: 0, mashiro: 0, rin: 0 },
+    met: { karen: false, maria: false, natsu: false, mashiro: false, rin: false },
+    flags: [], items: {}, club: null, plan: {}, doneEvents: [], festInvite: null, festPartner: null };
+}
+function newGame(seed, playerDefs, myIndex){
+  const r = rng(seed + '|targets');
+  const shuffled = [...CHAR_KEYS].sort(() => r() - 0.5);
+  return { version: 1, seed, myIndex, players: playerDefs, day: 0, phase: 'morning',
+    targets: shuffled.slice(0, Math.max(1, playerDefs.length - 1)),
+    doneGlobal: [], weatherSeed: seed, started: false, ended: false,
+    examScore: null, clubDecided: false, rumorCount: 0 };
+}
+function me(){ return G.players[G.myIndex]; }
+function hasFlag(p, f){ return p.flags.includes(f); }
+function addFlag(p, f){ if (f && !p.flags.includes(f)) p.flags.push(f); }
+
+/* セーブ（構造は全編版と互換：version/day/players/targets を保持） */
+function serialize(slot){
+  const data = { version: 1, savedAt: Date.now(), game: G };
+  localStorage.setItem('takibi_save_' + slot, JSON.stringify(data));
+}
+function saveSummary(slot){
+  const raw = localStorage.getItem('takibi_save_' + slot);
+  if (!raw) return null;
+  try { const d = JSON.parse(raw); const g = d.game; const di = dayInfo(g.day);
+    return { when: new Date(d.savedAt).toLocaleString('ja-JP'), label: `${di.month}月${di.day}日（${di.wdLabel}） ${g.players[g.myIndex].name}` };
+  } catch(e){ return null; }
+}
+function loadSave(slot){
+  const raw = localStorage.getItem('takibi_save_' + slot);
+  if (!raw) return false;
+  G = JSON.parse(raw).game;
+  return true;
+}
+
+/* ---------------- BGM ---------------- */
+const bgmAudio = new Audio(); bgmAudio.loop = true; bgmAudio.volume = SETTINGS.bgmVol;
+let curBgmKey = null;
+function playBgm(key){
+  if (!key || !BGM_TRACKS[key]) return;
+  if (key === curBgmKey) return;
+  curBgmKey = key;
+  bgmAudio.src = BGM_TRACKS[key].file;
+  bgmAudio.play().catch(() => {});
+  $('#bgm-name').textContent = '♪ ' + BGM_TRACKS[key].title;
+}
+function phaseBgm(phase){
+  return { morning: 'morning', noon: 'school', after: 'evening', night: 'night' }[phase] || 'daily';
+}
+
+/* ---------------- 背景 ---------------- */
+function resolveBg(bgText, phase){
+  const t = bgText || '';
+  const rules = BGMAP.rules || [];
+  for (const [kw, file] of rules){
+    if (t.includes(kw)){
+      if (file) return { img: BGMAP.dir + file };
+      return { grad: (BGMAP.gradients || {})[kw] || 'school' };
+    }
+  }
+  return { grad: phase === 'night' ? 'night' : (phase === 'after' ? 'evening' : 'school') };
+}
+const GRADIENTS = {
+  school: 'linear-gradient(180deg,#aee3ff,#e8f7ff 55%,#cfe8c9)',
+  evening: 'linear-gradient(180deg,#ffb26b,#ff8a65 45%,#6d4c7d)',
+  night: 'linear-gradient(180deg,#141c38,#2c3e63 60%,#4a5a86)',
+  shrine: 'linear-gradient(180deg,#ffe9a8,#f7b267 50%,#7f5539)',
+  festival: 'linear-gradient(180deg,#2b2350,#7b2d5b 55%,#e56b6f)',
+  fireworks: 'linear-gradient(180deg,#0b1035,#23306b 55%,#574b90)',
+  park: 'linear-gradient(180deg,#b5e7a0,#7fc96b 55%,#4e7a3a)',
+  corridor: 'linear-gradient(180deg,#f5e6c8,#e8d3a2 60%,#b09a6d)',
+  rooftop: 'linear-gradient(180deg,#8fd0ff,#d9f2ff 60%,#9db8c9)',
+  station: 'linear-gradient(180deg,#cfd8dc,#90a4ae 60%,#607d8b)',
+  gymhall: 'linear-gradient(180deg,#ffe0b2,#ffcc80 60%,#a1887f)',
+};
+function setBg(bgText, phase){
+  const r = resolveBg(bgText, phase);
+  const layer = $('#bg-layer'), grad = $('#bg-grad');
+  if (r.img){ layer.style.backgroundImage = `url("${r.img}")`; grad.style.background = 'transparent'; }
+  else { layer.style.backgroundImage = 'none'; grad.style.background = GRADIENTS[r.grad] || GRADIENTS.school; }
+}
+
+/* ---------------- 立ち絵 ---------------- */
+const stageState = { chars: [] }; // 表示中キャラkey配列
+function spritePath(charKey, costume, expr){
+  const entry = SPRITES[charKey]; if (!entry) return null;
+  const exmap = (c) => entry[c] || null;
+  const tryGet = (c, e) => { const m = exmap(c); return m && m[e] ? m[e] : null; };
+  const alias = { sleepy: 'closed', puzzled: 'normal', laugh: 'smile', tsun: 'normal', glance: 'normal' };
+  return tryGet(costume, expr) || tryGet(costume, alias[expr] || 'normal') || tryGet(costume, 'normal')
+      || tryGet('uniform', expr) || tryGet('uniform', alias[expr] || 'normal') || tryGet('uniform', 'normal');
+}
+function subSprite(subKey, expr){
+  const entry = (SPRITES.sub || {})[subKey]; if (!entry) return null;
+  return entry[expr] || entry.normal || null;
+}
+function costumeFor(ev, charKey){
+  const id = ev ? ev.id : '';
+  if (/SUMMER_FESTIVAL/.test(id) || id === 'FLOW_FEST_GROUP'){
+    if (charKey === 'karen' || charKey === 'maria' || charKey === 'rin') return 'yukata';
+    return 'casual_summer';
+  }
+  if (charKey === 'natsu'){
+    if (id === 'C_RANK_02' || /居酒屋/.test(ev && ev.background || '')) return 'work';
+    if (id === 'C_FIRST' || id === 'C_RANK_01' || /テニスコート/.test(ev && ev.background || '')) return 'tennis';
+  }
+  return 'uniform';
+}
+function renderStage(activeKey){
+  const stage = $('#stage');
+  const n = stageState.chars.length;
+  stageState.chars.forEach((ck, i) => {
+    let img = stage.querySelector(`img[data-char="${ck}"]`);
+    if (!img){ img = document.createElement('img'); img.className = 'sprite'; img.dataset.char = ck; stage.appendChild(img); }
+    const left = n === 1 ? 50 : (n === 2 ? (i === 0 ? 30 : 70) : 20 + i * (60 / Math.max(1, n - 1)));
+    img.style.left = left + '%';
+    img.style.zIndex = ck === activeKey ? 5 : 3;
+    img.classList.toggle('dim', !!activeKey && ck !== activeKey);
+  });
+  Array.from(stage.querySelectorAll('img')).forEach(img => {
+    if (!stageState.chars.includes(img.dataset.char)) img.remove();
+  });
+}
+function showChar(charKey, costume, expr, active){
+  const p = charKey === 'mini' ? 'assets/extracted/mini_yutani.png'
+    : (SPRITES[charKey] ? spritePath(charKey, costume, expr) : subSprite(charKey, expr));
+  if (!p) return;
+  if (!stageState.chars.includes(charKey)) stageState.chars.push(charKey);
+  renderStage(active ? charKey : undefined);
+  const img = $('#stage').querySelector(`img[data-char="${charKey}"]`);
+  if (img){ img.src = p; img.classList.toggle('mini', charKey === 'mini'); if (active) img.classList.remove('dim'); }
+}
+function clearStage(){ stageState.chars = []; $('#stage').innerHTML = ''; }
+
+/* ---------------- ノベルプレイヤー ---------------- */
+const Player = {
+  queue: [], idx: 0, playing: false, resolve: null, currentEvent: null,
+  auto: false, skip: false, typing: false, fullText: '', typeTimer: null,
+  backlog: [], pendingSlotSpeaker: null, replacements: {},
+};
+function showScreen(id){ $$('.screen').forEach(s => s.classList.remove('active')); $('#' + id).classList.add('active'); }
+function setClock(h, m){
+  const hr = ((h % 12) + m / 60) * 30, mr = m * 6;
+  $('#clock-h').setAttribute('transform', `rotate(${hr} 50 50)`);
+  $('#clock-m').setAttribute('transform', `rotate(${mr} 50 50)`);
+}
+function updateHud(){
+  const p = me(); const di = dayInfo(G.day);
+  $('#hud-date1').textContent = `${di.month}月${di.day}日（${di.wdLabel}）`;
+  $('#hud-phase').textContent = (PHASES.find(x => x.id === G.phase) || {}).label || '';
+  const ph = PHASES.find(x => x.id === G.phase); if (ph) setClock(ph.clock[0], ph.clock[1]);
+  $('#st-money').textContent = p.money.toLocaleString();
+  $('#st-gaku').textContent = p.stats['学力']; $('#st-mi').textContent = p.stats['魅力']; $('#st-yu').textContent = p.stats['勇気'];
+}
+function banner(text, ms){
+  return new Promise(res => { const b = $('#banner'); b.textContent = text; b.style.display = 'block';
+    setTimeout(() => { b.style.display = 'none'; res(); }, ms || 1400); });
+}
+function toast(text){
+  const t = document.createElement('div'); t.className = 'toast-item'; t.textContent = text;
+  $('#toast').appendChild(t); setTimeout(() => t.remove(), 3200);
+}
+function applyTextReplace(text){
+  let t = text;
+  t = t.split('（主人公名）').join(me().name);
+  if (Player.replacements.rival) t = t.split('（ライバル名）').join(Player.replacements.rival);
+  if (Player.replacements.heroineName) t = t.split('（対象ヒロイン名）').join(Player.replacements.heroineName);
+  if (Player.replacements.slotName) t = t.split('（参加プレイヤー名）').join(Player.replacements.slotName);
+  return t;
+}
+function normalizeSpeaker(sp){
+  if (!sp) return '地の文';
+  if (sp === '地の文' || sp === '注記') return sp;
+  if (sp.startsWith('主人公の内心')) return '主人公';
+  if (sp === '母の声がした。') return '母';
+  if (SPEAKER_CHAR[sp] || SPEAKER_SUB[sp] || sp === '主人公' || sp === 'ミニ油谷' || sp === '？？？' || sp === 'SLOT') return sp;
+  if (NAME_COLORS[sp]) return sp;
+  if (sp.length <= 6 && !/[。！？、]/.test(sp)) return sp;
+  return '地の文';
+}
+function slotAssign(evId, slotIdx){
+  // 日付＋イベントIDシードで全プレイヤー一致
+  const others = G.players.map((p, i) => i).filter(i => i !== G.myIndex);
+  if (!others.length) return { name: '油谷', text: null };
+  const r = rng(G.seed + '|' + dayInfo(G.day).key + '|' + evId + '|slot' + slotIdx);
+  const pi = others[Math.floor(r() * others.length)];
+  return { playerIdx: pi, name: G.players[pi].name, candIdx: Math.floor(r() * 3) };
+}
+function lineToDisplay(line, ev, slotCtx){
+  let sp = normalizeSpeaker(line.speaker);
+  let text = line.text || '';
+  if (sp === '注記') return null;
+  if (sp === 'SLOT'){
+    const a = slotAssign(ev.id, slotCtx.n++);
+    const cand = (line.slot && line.slot.candidates) || [text];
+    text = cand[Math.min(a.candIdx, cand.length - 1)];
+    return { speaker: a.name, text, charKey: null, expr: 'normal', isSlot: true };
+  }
+  if (text.trim() === '（参加プレイヤー名）'){
+    const a = slotAssign(ev.id, slotCtx.n++);
+    Player.pendingSlotSpeaker = a.name;
+    return null;
+  }
+  if (sp === '地の文' && Player.pendingSlotSpeaker && text.startsWith('「')){
+    const s = Player.pendingSlotSpeaker;
+    if (!text.includes('」')) Player.pendingSlotSpeaker = null;
+    return { speaker: s, text, charKey: null, expr: 'normal', isSlot: true };
+  }
+  if (sp !== '地の文') Player.pendingSlotSpeaker = null;
+  let charKey = SPEAKER_CHAR[sp] || null;
+  let subKey = SPEAKER_SUB[sp] || null;
+  if (sp === 'ミニ油谷') charKey = 'mini';
+  return { speaker: sp, text, charKey: charKey || subKey, isSub: !!subKey, expr: line.expr || 'normal', bg: line.bg };
+}
+function typewrite(text){
+  return new Promise(res => {
+    const msg = $('#msg'); msg.textContent = '';
+    Player.typing = true; Player.fullText = text;
+    let i = 0; const speed = Math.max(1, SETTINGS.textSpeed);
+    clearInterval(Player.typeTimer);
+    Player.typeTimer = setInterval(() => {
+      i += 1; msg.textContent = text.slice(0, i);
+      if (i >= text.length){ clearInterval(Player.typeTimer); Player.typing = false; res(); }
+    }, speed);
+    Player.typeDone = res;
+  });
+}
+function waitClick(){
+  return new Promise(res => { Player.clickResolve = res; });
+}
+function advance(){
+  if (Player.typing){ clearInterval(Player.typeTimer); Player.typing = false; $('#msg').textContent = Player.fullText; if (Player.typeDone) Player.typeDone(); return; }
+  if (Player.clickResolve){ const r = Player.clickResolve; Player.clickResolve = null; r(); }
+}
+$('#textbox').addEventListener('click', advance);
+document.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ if ($('#screen-game').classList.contains('active')) advance(); } });
+
+async function showLine(disp, ev){
+  const plate = $('#nameplate'), msg = $('#msg'), mark = $('#next-mark');
+  if (disp.bg) setBg(disp.bg, G.phase);
+  let activeKey = null;
+  if (disp.charKey){
+    if (disp.isSub) showChar(disp.charKey, null, disp.expr, true);
+    else if (disp.charKey === 'mini') showChar('mini', null, 'normal', true);
+    else showChar(disp.charKey, costumeFor(ev, disp.charKey), disp.expr, true);
+    activeKey = disp.charKey;
+  }
+  renderStage(activeKey);
+  const text = applyTextReplace(disp.text);
+  if (disp.speaker === '地の文'){ plate.style.display = 'none'; }
+  else {
+    plate.style.display = 'block'; plate.textContent = disp.speaker;
+    const ck = SPEAKER_CHAR[disp.speaker];
+    plate.style.background = ck ? CHARS[ck].color : (NAME_COLORS[disp.speaker] || '#78909c');
+  }
+  Player.backlog.push({ who: disp.speaker === '地の文' ? '' : disp.speaker, text });
+  if (Player.backlog.length > 400) Player.backlog.shift();
+  mark.style.display = 'none';
+  const isRead = Player.currentEvent && READ_SET.has(Player.currentEvent.id);
+  if (Player.skip && isRead){ msg.textContent = text; await new Promise(r => setTimeout(r, 30)); return; }
+  await typewrite(text);
+  mark.style.display = 'block';
+  if (Player.auto){ await new Promise(r => setTimeout(r, 650 + text.length * 22)); return; }
+  if (Player.skip && isRead) return;
+  await waitClick();
+}
+function showChoices(options){
+  return new Promise(res => {
+    const layer = $('#choice-layer'); layer.innerHTML = ''; layer.classList.add('open');
+    options.forEach((o, i) => {
+      const b = document.createElement('button'); b.className = 'choice-btn';
+      b.textContent = o.text;
+      if (o.condition){ const c = document.createElement('span'); c.className = 'cond'; c.textContent = '条件：' + o.condition; b.appendChild(c); }
+      b.onclick = () => { layer.classList.remove('open'); layer.innerHTML = ''; res(i); };
+      layer.appendChild(b);
+    });
+  });
+}
+function condMet(condText){
+  if (!condText) return true;
+  const p = me();
+  let m = condText.match(/(学力|魅力|勇気)\s*(\d+)/);
+  if (m) return p.stats[m[1]] >= parseInt(m[2]);
+  m = condText.match(/(学力|魅力|勇気)条件/) || condText.match(/(学力|魅力|勇気)が必要/);
+  if (m) return p.stats[m[1]] >= 40;
+  return true;
+}
+function applyEffects(p, eff, isAction){
+  if (!eff) return [];
+  const notes = [];
+  const gain = (stat, v) => {
+    if (v > 0 && isAction && p.stats[stat] >= 200) v = Math.max(1, Math.floor(v / 2));
+    const before = p.stats[stat];
+    p.stats[stat] = clamp(before + v, 0, 300);
+    if (p.stats[stat] !== before) notes.push(`${stat} ${v > 0 ? '+' : ''}${v}`);
+  };
+  for (const [s, v] of Object.entries(eff.stats || {})) gain(s, v);
+  for (const [ck, v] of Object.entries(eff.affection || {})){ p.affection[ck] += v; if (v) notes.push(`${CHARS[ck].short}との仲が深まった`); }
+  if (eff.money){ p.money += eff.money; notes.push(`所持金 ${eff.money > 0 ? '+' : ''}${eff.money}円`); }
+  if (eff.rank){ p.rank[eff.rank.char] = Math.max(p.rank[eff.rank.char], eff.rank.to); notes.push(`${CHARS[eff.rank.char].short}との関係がRank${eff.rank.to}になった`); }
+  return notes;
+}
+async function playLines(lines, ev, slotCtx){
+  for (const raw of lines){
+    const disp = lineToDisplay(raw, ev, slotCtx);
+    if (!disp) continue;
+    await showLine(disp, ev);
+    if (!Player.playing) return;
+  }
+}
+async function playEvent(ev, opts){
+  opts = opts || {};
+  Player.currentEvent = ev; Player.playing = true; Player.pendingSlotSpeaker = null;
+  Player.replacements = opts.replacements || {};
+  if (ev.bgmTrack) playBgm(ev.bgmTrack);
+  const slotCtx = { n: 0 };
+  const nodes = opts.nodes || ev.script;
+  for (const node of nodes){
+    if (!Player.playing) break;
+    if (node.lines){ await playLines(node.lines, ev, slotCtx); }
+    else if (node.gate){
+      if (opts.gateMode === 'invite'){ await playLines(node.gate.pre, ev, slotCtx); await playLines(opts.inviteOk ? node.gate.ok : node.gate.ng, ev, slotCtx); }
+      else if (opts.gateMode === 'main'){ /* 本編は後続ノードで再生 */ }
+      else { await playLines(node.gate.pre, ev, slotCtx); await playLines(node.gate.ok, ev, slotCtx); }
+    }
+    else if (node.choice){
+      const avail = node.choice.filter(o => o.text);
+      if (avail.length){
+        const ci = await showChoices(avail.map(o => ({ text: applyTextReplace(o.text), condition: o.condition })));
+        const chosen = avail[ci];
+        let branch = chosen.lines || [];
+        if (chosen.alt){
+          const useAlt = chosen.altMode === 'condFail' ? !condMet(chosen.condition)
+            : chosen.altMode === 'affLow' ? (ev.heroine ? me().affection[ev.heroine] < 20 : false)
+            : (rng(G.seed + ev.id + chosen.text)() < 0.5);
+          if (useAlt) branch = chosen.alt;
+        }
+        await playLines(branch, ev, slotCtx);
+      }
+    }
+  }
+  Player.playing = false;
+  if (!opts.noEffects){
+    const notes = applyEffects(me(), opts.effectsOverride || ev.effects, false);
+    (ev.flags || []).forEach(f => addFlag(me(), f));
+    if (ev.heroine && /FIRST/.test(ev.id)) me().met[ev.heroine] = true;
+    if (!me().doneEvents.includes(ev.id)) me().doneEvents.push(ev.id);
+    markRead(ev.id);
+    notes.forEach(t => toast(t));
+  }
+  updateHud();
+}
+function stopEvent(){ Player.playing = false; Player.auto = false; Player.skip = false; }
+
+/* ---------------- 遷移演出 ---------------- */
+function transitionCalendar(nextIdx){
+  return new Promise(res => {
+    const di = dayInfo(nextIdx);
+    const tr = $('#transition');
+    tr.innerHTML = `<div class="cal-card flip"><div class="cal-head">${di.month}月</div><div class="cal-day">${di.day}</div><div class="cal-wd">${di.wdLabel}曜日</div></div>`;
+    tr.className = 'open'; tr.style.display = 'flex';
+    setTimeout(() => { tr.classList.remove('open'); tr.style.display = 'none'; res(); }, 1150);
+  });
+}
+function transitionClock(label, h, m){
+  return new Promise(res => {
+    const tr = $('#transition');
+    const ang = ((h % 12) + m / 60) * 30, angM = m * 6;
+    tr.innerHTML = `<div class="big-clock"><svg width="240" height="240" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="#fff" stroke="#cfd8dc" stroke-width="2"/>
+      <line x1="50" y1="50" x2="50" y2="28" stroke="#37474f" stroke-width="5" stroke-linecap="round" transform="rotate(${ang} 50 50)"/>
+      <line x1="50" y1="50" x2="50" y2="16" stroke="#37474f" stroke-width="3" stroke-linecap="round" transform="rotate(${angM} 50 50)"/>
+      <circle cx="50" cy="50" r="4" fill="#37474f"/></svg>
+      <div class="bc-time">${dayInfo(G.day).month}/${dayInfo(G.day).day}　${label}</div></div>`;
+    tr.className = 'open'; tr.style.display = 'flex';
+    setTimeout(() => { tr.classList.remove('open'); tr.style.display = 'none'; res(); }, 950);
+  });
+}
+async function setPhase(phase, withClock){
+  G.phase = phase; updateHud();
+  const ph = PHASES.find(x => x.id === phase);
+  if (withClock) await transitionClock(ph.label, ph.clock[0], ph.clock[1]);
+  playBgm(phaseBgm(phase));
+}
+
+/* ---------------- 天気 ---------------- */
+function isRainy(idx){
+  if (idx === 60) return false; // 夏祭り当日は晴れ
+  const r = rng(G.weatherSeed + '|wx|' + idx)();
+  const month = dayInfo(idx).month;
+  return r < (month === 6 ? 0.28 : 0.16);
+}
+
+/* ---------------- スケジューラ ---------------- */
+const DATE_EVENTS = [
+  { day: 1,  phase: 'morning', id: 'RIVAL_INTRO_01' },
+  { day: 32, phase: 'noon',    id: 'FLOW_TANABATA_PRE1' },  // 7/3
+  { day: 35, phase: 'after',   id: 'FLOW_TANABATA_PRE2' },  // 7/6
+  { day: 37, phase: 'noon',    id: 'FLOW_TANABATA_POST1' }, // 7/8
+  { day: 34, phase: 'noon',    id: 'CLASS_01' },            // 7/5
+  { day: 38, phase: 'noon',    id: 'CLASS_02' },            // 7/9
+  { day: 42, phase: 'noon',    id: 'FLOW_EXAM1_PRE1' },     // 7/13
+  { day: 42, phase: 'noon',    id: 'CLASS_03' },            // 7/13
+  { day: 45, phase: 'after',   id: 'FLOW_EXAM1_PRE2' },     // 7/16
+  { day: 48, phase: 'after',   id: 'FLOW_EXAM1_STUDY' },    // 7/19
+  { day: 50, phase: 'noon',    id: 'FLOW_EXAM1_POST1' },    // 7/21
+  { day: 53, phase: 'night',   id: 'FLOW_FEST_PRE1' },      // 7/24
+  { day: 59, phase: 'after',   id: 'FLOW_FEST_PRE2' },      // 7/30
+];
+function fixedEventsFor(day, phase){
+  return DATE_EVENTS.filter(x => x.day === day && x.phase === phase).map(x => EVENTS[x.id]).filter(Boolean);
+}
+function charFromText(t){
+  for (const [nm, ck] of Object.entries({ 'カレン': 'karen', 'マリア': 'maria', 'ナツ': 'natsu', 'マシロ': 'mashiro', 'リン': 'rin' })) if (t.includes(nm)) return ck;
+  return null;
+}
+function eventDone(p, id){ return p.doneEvents.includes(id); }
+
+/* DAILY選定：条件文を解釈して (phase, context, 追加条件) を返す */
+function dailySlot(ev){
+  const t = (ev.date || '') + '／' + (ev.conditions || '');
+  const di = dayInfo(G.day); const p = me();
+  if (/6月上旬/.test(t) && !(di.month === 6 && di.day <= 10)) return null;
+  if (/6月下旬/.test(t) && !(di.month === 6 && di.day >= 21)) return null;
+  if (/6月第3週/.test(t) && !(G.day >= 13 && G.day <= 19)) return null;
+  if (/7月以降/.test(t) && di.month < 7) return null;
+  if (/7月上旬/.test(t) && !(di.month === 7 && di.day <= 10)) return null;
+  if (/7月下旬/.test(t) && !(di.month === 7 && di.day >= 21)) return null;
+  if (/7月/.test(t) && di.month !== 7 && !/通年/.test(t)) return null;
+  if (/6月/.test(t) && di.month !== 6 && !/通年/.test(t)) return null;
+  if (/試験一週間前/.test(t) && !(G.day >= 42 && G.day <= 48)) return null;
+  if (/試験当日/.test(t) && G.day !== 49) return null;
+  if (/試験最終日|試験終了直後/.test(t) && !(G.day >= 49 && G.day <= 55)) return null;
+  if (/答案返却/.test(t) && !(G.day >= 55 && G.day <= 58)) return null;
+  if (/雨の日|雨の/.test(t) && !isRainy(G.day)) return null;
+  if (/給料日後/.test(t) && !hasFlag(p, 'DID_BAITO')) return null;
+  if (/アルバイト開始後|アルバイト中|アルバイト終了後/.test(t) && !hasFlag(p, 'DID_BAITO')) return null;
+  const ck = charFromText(t);
+  if (ck && /知り合っていること/.test(t) && !p.met[ck]) return null;
+  let phase = null, ctx = null;
+  if (/登校時|朝/.test(t)) phase = 'morning';
+  else if (/昼休み|授業中|授業後|体育/.test(t)) phase = 'noon';
+  else if (/夜/.test(t)) phase = 'night';
+  else if (/放課後/.test(t)) phase = 'after';
+  if (/イオソ/.test(t)) ctx = 'shop';
+  else if (/アルバイト/.test(t)) ctx = 'baito';
+  else if (/帰宅途中|帰宅時/.test(t)) ctx = 'home';
+  else if (/軽音楽部/.test(t)) ctx = 'keion';
+  else if (/テニスコート|テニス部/.test(t)) ctx = 'tennis';
+  return { phase, ctx };
+}
+function pickDaily(phase, ctxAction){
+  const p = me();
+  const cand = Object.values(EVENTS).filter(e => {
+    if (!/^DAILY_/.test(e.id) || eventDone(p, e.id)) return false;
+    const s = dailySlot(e); if (!s || s.phase !== phase) return false;
+    if (phase === 'after' && s.ctx && s.ctx !== ctxAction) return false;
+    return true;
+  });
+  if (!cand.length) return null;
+  const r = rng(G.seed + '|daily|' + G.day + '|' + phase + '|' + (ctxAction || ''));
+  return cand[Math.floor(r() * cand.length)];
+}
+/* ランダムイベント選定 */
+function pickRandom(phase, action){
+  const p = me(); const di = dayInfo(G.day);
+  const cand = Object.values(EVENTS).filter(e => {
+    if (!/^R\d/.test(e.id) || eventDone(p, e.id)) return false;
+    const t = e.conditions || '';
+    if (/7月以降/.test(t) && di.month < 7) return false;
+    if (/9月/.test(t)) return false;
+    if (/雨の日/.test(t) && !isRainy(G.day)) return false;
+    const ck = charFromText(t);
+    if (ck && /知り合っていること/.test(t) && !p.met[ck]) return false;
+    if (/図書室/.test(t) && action !== 'library') return false;
+    if (/デパート|買い物/.test(t) && action !== 'shop' && action !== 'home') return false;
+    if (/帰宅/.test(t) && action !== 'home') return false;
+    if (/昼休み/.test(t) && phase !== 'noon') return false;
+    if (/放課後|放課前/.test(t) && phase !== 'after') return false;
+    if (/昼/.test(t) && phase !== 'noon' && phase !== 'after') return false;
+    return true;
+  });
+  if (!cand.length) return null;
+  const r = rng(G.seed + '|rnd|' + G.day + '|' + phase + '|' + (action || '') + '|' + p.doneEvents.length);
+  const tier = cand[0].id.slice(0, 3);
+  const prob = tier === 'R02' ? 0.12 : (tier === 'R04' || tier === 'R05') ? 0.05 : 0.08;
+  if (r() > prob) return null;
+  return cand[Math.floor(r() * cand.length)];
+}
+/* TALK選定 */
+function talkContext(cond){
+  const t = cond || '';
+  if (/買い物を選択|イオソ/.test(t)) return 'shop';
+  if (/図書室/.test(t)) return 'library';
+  if (/バイトを選択/.test(t)) return 'baito';
+  if (/筋トレ/.test(t)) return 'gym';
+  if (/テニス部活動日/.test(t)) return 'tennis';
+  if (/軽音楽部活動日/.test(t)) return 'keion';
+  if (/帰宅を選択/.test(t)) return 'home';
+  if (/会いに行く/.test(t)) return 'visit';
+  if (/昼/.test(t)) return 'noon';
+  return null;
+}
+function pickTalk(charKey, ctx){
+  const p = me();
+  const all = Object.values(EVENTS).filter(e => e.heroine === charKey && /_TALK_/.test(e.id));
+  const ok = all.filter(e => {
+    const c = e.conditions || '';
+    if (/7月20日/.test(c) && G.day >= 49) return false;
+    if (/7月7日より前/.test(c) && G.day >= 36) return false;
+    if (/雨の日/.test(c) && !isRainy(G.day)) return false;
+    if (/Rank中/.test(c) && p.rank[charKey] < 4) return false;
+    if (/期末試験の前週/.test(c) && !(G.day >= 42 && G.day <= 48)) return false;
+    if (/七夕の前日まで/.test(c) && G.day > 35) return false;
+    if (/[A-E]_FIRST/.test(c) && !eventDone(p, c.match(/[A-E]_FIRST/)[0])) return false;
+    if (/[A-E]_RANK_01/.test(c) && !eventDone(p, c.match(/[A-E]_RANK_01/)[0])) return false;
+    const tc = talkContext(c);
+    if (ctx && tc && tc !== ctx) return false;
+    if (ctx === 'visit' && tc && tc !== 'visit') return false;
+    return true;
+  });
+  const fresh = ok.filter(e => !eventDone(p, e.id));
+  const pool = fresh.length ? fresh : ok;
+  if (!pool.length) return null;
+  const r = rng(G.seed + '|talk|' + G.day + '|' + charKey + '|' + p.doneEvents.length);
+  return pool[Math.floor(r() * pool.length)];
+}
+function rankEventFor(charKey){
+  const p = me();
+  const pre = { karen: 'A', maria: 'B', natsu: 'C', mashiro: 'D', rin: 'E' }[charKey];
+  if (!p.met[charKey] || !G.targets.includes(charKey)) return null;
+  if (p.rank[charKey] === 0 && p.affection[charKey] >= 5) return EVENTS[pre + '_RANK_01'];
+  if (p.rank[charKey] === 1 && p.affection[charKey] >= (RANK2_AFF[charKey] || 15) && charKey !== 'natsu') return EVENTS[pre + '_RANK_02'];
+  return null;
+}
+
+/* ---------------- ショップ＆プレゼント ---------------- */
+function openShop(){
+  return new Promise(res => {
+    const p = me(); let sel = 0, qty = 1;
+    const wrap = $('#modal-wrap'), modal = $('#modal');
+    function render(){
+      modal.innerHTML = `<h2>デパート「イオソ」</h2>
+      <p class="kv">所持金 ¥${p.money.toLocaleString()}</p>
+      <div class="shop-flex"><div class="shop-list">${CATALOG.map((it, i) =>
+        `<div class="shop-item ${i === sel ? 'sel' : ''}" data-i="${i}"><span>${it.name}</span><span>¥${it.price.toLocaleString()}</span></div>`).join('')}
+      </div>
+      <div class="shop-detail">
+        <img src="assets/extracted/shop/item_${String(sel).padStart(2, '0')}.webp" alt="">
+        <h3>${CATALOG[sel].name}</h3><p>${CATALOG[sel].desc}</p>
+        <p style="color:#c2185b;font-weight:bold;">¥${CATALOG[sel].price.toLocaleString()}</p>
+        <div class="qty-ctl"><button id="q-minus">−</button><span>${qty} 個</span><button id="q-plus">＋</button></div>
+        <p>合計 ¥${(CATALOG[sel].price * qty).toLocaleString()}</p>
+        <button class="go-btn" id="buy-btn">購入する</button>
+      </div></div>
+      <div class="close-row"><button class="small-btn" id="shop-close">買わずに帰る</button></div>`;
+      modal.querySelectorAll('.shop-item').forEach(el => el.onclick = () => { sel = +el.dataset.i; qty = 1; render(); });
+      modal.querySelector('#q-minus').onclick = () => { qty = Math.max(1, qty - 1); render(); };
+      modal.querySelector('#q-plus').onclick = () => { qty = Math.min(9, qty + 1); render(); };
+      modal.querySelector('#buy-btn').onclick = () => {
+        const cost = CATALOG[sel].price * qty;
+        if (p.money < cost){ toast('お金が足りない'); return; }
+        p.money -= cost;
+        const id = 'item_' + sel;
+        p.items[id] = (p.items[id] || 0) + qty;
+        toast(`${CATALOG[sel].name} を買った`); updateHud(); render();
+      };
+      modal.querySelector('#shop-close').onclick = () => { wrap.classList.remove('open'); res(); };
+    }
+    render(); wrap.classList.add('open');
+  });
+}
+async function offerGift(charKey){
+  const p = me();
+  const owned = Object.keys(p.items).filter(id => p.items[id] > 0);
+  if (!owned.length) return;
+  const opts = owned.map(id => { const idx = +id.split('_')[1]; return { text: `${CATALOG[idx].name} を渡す`, idx }; });
+  opts.push({ text: '渡さない', idx: -1 });
+  const ci = await showChoices(opts);
+  if (opts[ci].idx < 0) return;
+  const it = CATALOG[opts[ci].idx];
+  p.items['item_' + opts[ci].idx]--;
+  const gain = it.target === charKey || it.target === 'all' ? it.aff : 1;
+  p.affection[charKey] += gain;
+  toast(`${CHARS[charKey].short}に${it.name}を渡した（好感度+${gain}）`);
+  await banner(`${CHARS[charKey].short}は${it.name}を受け取った`, 1100);
+}
+
+/* ---------------- 試験 ---------------- */
+const EXAM_SECTIONS = { 3: [9, 14], 2: [16, 21], 1: [23, 27], 0: [29, 34] };
+const EXAM_REWARD = { 0: { '学力': 2 }, 1: { '学力': 4 }, 2: { '学力': 6, '魅力': 1 }, 3: { '学力': 8, '魅力': 3, '勇気': 2 } };
+async function runExam(){
+  const ev = EVENTS['EXAM_DAY_01'];
+  await playEvent(ev, { noEffects: true, nodes: [{ lines: ev.script[0].lines.slice(0, 8) }] });
+  let score = 0;
+  for (const qid of ['EXAM1_Q1', 'EXAM1_Q2', 'EXAM1_Q3']){
+    const q = EVENTS[qid];
+    await banner(q.name, 900);
+    const qline = q.script[0].lines[0];
+    await playLines([qline], q, { n: 0 });
+    const ans = (q.fields['正解'] || 'A').trim();
+    const ci = await showChoices(q.script[q.script.length - 1].choice.map(o => ({ text: o.text })));
+    const chosenLetter = 'ABCD'[ci];
+    if (chosenLetter === ans) score++;
+    await banner(chosenLetter === ans ? '正解！' : `正解は ${ans}`, 800);
+  }
+  G.examScore = score;
+  const sec = EXAM_SECTIONS[score];
+  await playEvent(ev, { noEffects: true, nodes: [{ lines: ev.script[0].lines.slice(sec[0], sec[1] + 1) }] });
+  const notes = applyEffects(me(), { stats: EXAM_REWARD[score], affection: {}, money: 0 }, false);
+  notes.forEach(t => toast(t));
+  addFlag(me(), 'EXAM1_DONE'); me().doneEvents.push('EXAM_DAY_01'); markRead('EXAM_DAY_01');
+  updateHud();
+}
+
+/* ---------------- 週間予定 ---------------- */
+function weekDays(mondayIdx){
+  const days = [];
+  for (let i = 0; i < 7; i++){ const idx = mondayIdx + i; if (idx >= 0 && idx <= LAST_DAY) days.push(idx); }
+  return days;
+}
+function availDaysFor(weekMon, charKey){
+  const r = rng(G.seed + '|avail|' + weekMon + '|' + charKey);
+  const pool = weekDays(weekMon).filter(idx => { const wd = dayInfo(idx).wd; return wd >= 1 && wd <= 6; });
+  const out = [];
+  while (out.length < Math.min(2, pool.length)){
+    const c = pool[Math.floor(r() * pool.length)];
+    if (!out.includes(c)) out.push(c);
+  }
+  return out;
+}
+function actionAvailable(p, idx, actionId){
+  const di = dayInfo(idx);
+  if (idx === 0) return { ok: false, why: '転校初日' };
+  if (idx === 49) return { ok: false, why: '期末試験の日' };
+  if (idx === 60) return { ok: false, why: '夏祭りの日' };
+  if (actionId === 'tennis' || actionId === 'keion'){
+    if (!CLUB_DAYS[actionId].includes(di.wd)) return { ok: false, why: '部活のない曜日' };
+    if (idx >= 30 && p.club){ // 7/1の所属決定以降
+      if (p.club !== actionId) return { ok: false, why: p.club === 'none' ? '帰宅部' : '自分の部活ではない' };
+    } else {
+      // 6月第3週までは体験入部可、それ以前は不可
+      if (idx < 13) return { ok: false, why: '体験入部は6月第3週から' };
+    }
+  }
+  if (actionId === 'visit'){
+    const anyMet = CHAR_KEYS.some(ck => p.met[ck]);
+    if (!anyMet) return { ok: false, why: 'まだ誰とも出会っていない' };
+  }
+  return { ok: true };
+}
+function visitTargetsFor(p, idx, weekMon){
+  return CHAR_KEYS.filter(ck => p.met[ck] && availDaysFor(weekMon, ck).includes(idx));
+}
+let planDraft = {};
+function renderPlanner(weekMon){
+  showScreen('screen-planner');
+  const days = weekDays(weekMon);
+  $('#planner-title').textContent = `週間予定（${dayInfo(days[0]).month}月${dayInfo(days[0]).day}日の週）`;
+  planDraft = {};
+  days.forEach(idx => { planDraft[idx] = { action: 'home', target: null }; });
+  const box = $('#planner-days'); box.innerHTML = '';
+  days.forEach(idx => {
+    const di = dayInfo(idx); const p = me();
+    const card = document.createElement('div'); card.className = 'day-card';
+    const fixed = [];
+    DATE_EVENTS.filter(x => x.day === idx).forEach(x => fixed.push(EVENTS[x.id] ? EVENTS[x.id].name : ''));
+    if (idx === 49) fixed.push('期末試験');
+    if (idx === 60) fixed.push('夏祭り');
+    if (idx === 36) fixed.push('七夕');
+    card.innerHTML = `<h3>${di.month}月${di.day}日（${di.wdLabel}）${isRainy(idx) ? ' ☂雨の予報' : ''}</h3>
+      ${fixed.length ? `<div class="fixed">固定イベント：${fixed.join('／')}</div>` : ''}
+      <div class="act-grid"></div><div class="target-sel"></div>`;
+    const grid = card.querySelector('.act-grid');
+    const tsel = card.querySelector('.target-sel');
+    ACTIONS.forEach((a, ai) => {
+      const av = actionAvailable(p, idx, a.id);
+      const b = document.createElement('button'); b.className = 'act-btn' + (planDraft[idx].action === a.id ? ' sel' : '');
+      b.disabled = !av.ok; b.title = av.why || '';
+      b.innerHTML = `<img src="assets/extracted/icons/action_${ai}.webp" alt=""><span>${a.label}</span>${av.ok ? '' : `<span style="font-size:10px;color:#a13d63;">${av.why}</span>`}`;
+      b.onclick = () => {
+        planDraft[idx].action = a.id; planDraft[idx].target = null;
+        grid.querySelectorAll('.act-btn').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
+        renderTargets();
+      };
+      grid.appendChild(b);
+    });
+    function renderTargets(){
+      if (planDraft[idx].action !== 'visit'){ tsel.classList.remove('open'); tsel.innerHTML = ''; return; }
+      const tlist = visitTargetsFor(p, idx, weekMon);
+      tsel.classList.add('open');
+      tsel.innerHTML = '<span class="kv">誰に会いに行く？（会える日のみ）</span><br>' +
+        (tlist.length ? '' : '<span class="kv">この日に会える相手はいません（帰宅に変更されます）</span>');
+      tlist.forEach(ck => {
+        const tb = document.createElement('button'); tb.textContent = CHARS[ck].name;
+        if (planDraft[idx].target === ck) tb.classList.add('sel');
+        tb.onclick = () => { planDraft[idx].target = ck; renderTargets(); };
+        tsel.appendChild(tb);
+      });
+    }
+    box.appendChild(card);
+  });
+}
+
+/* ---------------- CPU ---------------- */
+const PERSONALITIES = ['study', 'club', 'baito', 'social', 'balance'];
+function cpuPlanWeek(p, weekMon){
+  const r = rng(G.seed + '|cpuplan|' + p.name + '|' + weekMon);
+  weekDays(weekMon).forEach(idx => {
+    if (idx === 0 || idx === 49 || idx === 60){ p.plan[idx] = { action: 'home', target: null }; return; }
+    const di = dayInfo(idx);
+    const weights = { home: 1, library: 1, baito: 1, shop: 0.6, gym: 0.8, visit: 0 };
+    if (p.personality === 'study') weights.library += 3;
+    if (p.personality === 'baito'){ weights.baito += 3; weights.shop += 0.5; }
+    if (p.personality === 'club'){ weights.gym += 1; }
+    if (p.personality === 'social') weights.home += 1;
+    if (p.personality === 'balance'){ weights.library += 1; weights.baito += 1; }
+    // 部活（体験含む）
+    const clubToday = [];
+    if (CLUB_DAYS.tennis.includes(di.wd)) clubToday.push('tennis');
+    if (CLUB_DAYS.keion.includes(di.wd)) clubToday.push('keion');
+    clubToday.forEach(c => {
+      const av = actionAvailable(p, idx, c);
+      if (av.ok) weights[c] = (p.personality === 'club' ? 4 : 1.6);
+    });
+    // 会いに行く
+    const vt = visitTargetsFor(p, idx, weekMon);
+    if (vt.length) weights.visit = p.personality === 'social' ? 4.5 : 2.2;
+    let total = 0; for (const k in weights) total += weights[k];
+    let x = r() * total, action = 'home';
+    for (const k in weights){ x -= weights[k]; if (x <= 0){ action = k; break; } }
+    let target = null;
+    if (action === 'visit' && vt.length){
+      vt.sort((a, b) => (p.affection[b] || 0) - (p.affection[a] || 0));
+      target = r() < 0.75 ? vt[0] : vt[Math.floor(r() * vt.length)];
+    }
+    p.plan[idx] = { action, target };
+  });
+}
+function cpuResolveDay(p, idx, contests){
+  const plan = p.plan[idx] || { action: 'home' };
+  const a = plan.action;
+  // 出会い（抽象化）
+  if (a === 'home'){ if (!p.met.karen && idx <= 20) { p.met.karen = true; p.affection.karen += 5; } else if (!p.met.mashiro && idx >= 3){ p.met.mashiro = true; p.affection.mashiro += 5; } }
+  if (a === 'library' && !p.met.maria){ p.met.maria = true; p.affection.maria += 5; }
+  if (a === 'tennis' && idx >= 13 && !p.met.natsu){ p.met.natsu = true; p.affection.natsu += 5; }
+  if (a === 'keion' && idx >= 13 && !p.met.rin){ p.met.rin = true; p.affection.rin += 5; }
+  if (a === 'baito' && !hasFlag(p, 'DID_BAITO')) addFlag(p, 'DID_BAITO');
+  const eff = ACTION_EFFECT[a];
+  if (eff) applyEffects(p, { stats: eff.stats || {}, affection: {}, money: eff.money || 0 }, true);
+  if (a === 'visit' && plan.target){
+    if (contests && contests[plan.target] !== undefined && contests[plan.target] !== G.players.indexOf(p)){
+      // 争奪に負けた
+    } else {
+      p.affection[plan.target] += 4;
+      if (p.rank[plan.target] === 0 && p.affection[plan.target] >= 5) p.rank[plan.target] = 1;
+      else if (p.rank[plan.target] === 1 && p.affection[plan.target] >= 18) p.rank[plan.target] = 2;
+    }
+  }
+  if (a === 'shop'){ const r = rng(G.seed + '|cpushop|' + p.name + idx); if (r() < 0.4){ const ck = CHAR_KEYS[Math.floor(r() * 5)]; if (p.met[ck]) p.affection[ck] += 2; } }
+}
+function computeContests(idx){
+  const contests = {};
+  CHAR_KEYS.forEach(ck => {
+    const visitors = G.players.map((p, pi) => ({ p, pi })).filter(({ p }) => {
+      const pl = p.plan[idx]; return pl && pl.action === 'visit' && pl.target === ck;
+    });
+    if (visitors.length > 1){
+      const r = rng(G.seed + '|contest|' + idx + '|' + ck);
+      let total = 0; visitors.forEach(v => total += (v.p.affection[ck] || 0) + 10);
+      let x = r() * total, winner = visitors[0].pi;
+      for (const v of visitors){ x -= (v.p.affection[ck] || 0) + 10; if (x <= 0){ winner = v.pi; break; } }
+      contests[ck] = winner;
+    } else if (visitors.length === 1) contests[ck] = visitors[0].pi;
+  });
+  return contests;
+}
+function computeRumor(idx){
+  if (G.rumorCount >= 4 || idx < 6) return null;
+  const r = rng(G.seed + '|rumor|' + idx);
+  if (r() > 0.3) return null;
+  const cand = [];
+  G.players.forEach((p, pi) => { if (pi !== G.myIndex) CHAR_KEYS.forEach(ck => { if (p.met[ck] && p.affection[ck] >= 15) cand.push({ pi, ck }); }); });
+  if (!cand.length) return null;
+  const c = cand[Math.floor(r() * cand.length)];
+  return { playerIdx: c.pi, charKey: c.ck };
+}
+
+/* ---------------- 1日の進行 ---------------- */
+let DayCtx = { contests: {}, rumor: null };
+async function shortNarration(text){
+  await playLines([{ speaker: '地の文', text, expr: 'normal', bg: '' }], { id: '_sys', script: [] }, { n: 0 });
+}
+async function visitContent(charKey){
+  const p = me();
+  if (G.day === 36){ // 七夕当日
+    const ev = EVENTS[{ karen: 'A', maria: 'B', natsu: 'C', mashiro: 'D', rin: 'E' }[charKey] + '_TANABATA'];
+    if (ev && !eventDone(p, ev.id)){ await playEvent(ev); await offerGift(charKey); return; }
+  }
+  const rankEv = rankEventFor(charKey);
+  if (rankEv && !eventDone(p, rankEv.id)){ await playEvent(rankEv); await offerGift(charKey); return; }
+  const talk = pickTalk(charKey, 'visit');
+  if (talk) await playEvent(talk);
+  else await shortNarration(`${CHARS[charKey].name}と他愛ない話をして過ごした。`);
+  await offerGift(charKey);
+}
+async function executeMyAction(contests){
+  const p = me(); const idx = G.day;
+  const plan = p.plan[idx] || { action: 'home', target: null };
+  const a = plan.action;
+  const pre = { karen: 'A', maria: 'B', natsu: 'C', mashiro: 'D', rin: 'E' };
+  const rivalSame = (actId) => G.players.some((q, qi) => qi !== G.myIndex && q.plan[idx] && q.plan[idx].action === actId);
+  if (a === 'home'){
+    if (!p.met.karen && idx <= 20 && EVENTS['A_FIRST']){ await playEvent(EVENTS['A_FIRST']); return; }
+    if (!p.met.mashiro && EVENTS['D_FIRST']){ await playEvent(EVENTS['D_FIRST']); return; }
+    const d = pickDaily('after', 'home'); if (d && rng(G.seed + 'dh' + idx)() < 0.6){ await playEvent(d); return; }
+    const r = pickRandom('after', 'home'); if (r){ await playEvent(r); return; }
+    const notes = applyEffects(p, { stats: {}, affection: {}, money: 0 }, true);
+    await shortNarration('家でゆっくり過ごした。');
+  }
+  else if (a === 'library'){
+    if (!p.met.maria && EVENTS['B_FIRST']){ await playEvent(EVENTS['B_FIRST']); return; }
+    const notes = applyEffects(p, { stats: { '学力': 3 }, affection: {}, money: 0 }, true); notes.forEach(t => toast(t));
+    if (rivalSame('library') && EVENTS['RIVAL_ACT_LIBRARY'] && !eventDone(p, 'RIVAL_ACT_LIBRARY') && rng(G.seed + 'ra' + idx)() < 0.5){ await playEvent(EVENTS['RIVAL_ACT_LIBRARY']); return; }
+    const talk = pickTalk('maria', 'library');
+    if (talk && p.met.maria && rng(G.seed + 'tl' + idx)() < 0.45){ await playEvent(talk); return; }
+    const r = pickRandom('after', 'library'); if (r){ await playEvent(r); return; }
+    await shortNarration('図書室で静かに勉強した。');
+  }
+  else if (a === 'gym'){
+    const notes = applyEffects(p, { stats: { '魅力': 3 }, affection: {}, money: 0 }, true); notes.forEach(t => toast(t));
+    const talk = pickTalk('natsu', 'gym');
+    if (talk && p.met.natsu && rng(G.seed + 'tg' + idx)() < 0.4){ await playEvent(talk); return; }
+    await shortNarration('ジムで汗を流した。');
+  }
+  else if (a === 'baito'){
+    addFlag(p, 'DID_BAITO');
+    if (p.met.natsu && p.rank.natsu === 1 && G.targets.includes('natsu') && EVENTS['C_RANK_02'] && !eventDone(p, 'C_RANK_02')){
+      await playEvent(EVENTS['C_RANK_02']);
+      const notes = applyEffects(p, { stats: { '勇気': 1 }, affection: {}, money: 0 }, true); notes.forEach(t => toast(t));
+      return;
+    }
+    const notes = applyEffects(p, { stats: { '勇気': 1 }, affection: {}, money: 2000 }, true); notes.forEach(t => toast(t));
+    if (rivalSame('baito') && EVENTS['RIVAL_ACT_BAITO'] && !eventDone(p, 'RIVAL_ACT_BAITO') && rng(G.seed + 'rb' + idx)() < 0.5){ await playEvent(EVENTS['RIVAL_ACT_BAITO']); return; }
+    const d = pickDaily('after', 'baito'); if (d && rng(G.seed + 'db' + idx)() < 0.55){ await playEvent(d); return; }
+    const talk = pickTalk('natsu', 'baito');
+    if (talk && p.met.natsu && rng(G.seed + 'tb' + idx)() < 0.4){ await playEvent(talk); return; }
+    await shortNarration('居酒屋「酔ってきな」で働いた。');
+  }
+  else if (a === 'tennis' || a === 'keion'){
+    const isT = a === 'tennis';
+    if (isT && !p.met.natsu && idx >= 13 && EVENTS['C_FIRST']){ await playEvent(EVENTS['C_FIRST']); return; }
+    if (!isT && !p.met.rin && idx >= 13 && EVENTS['E_FIRST']){ await playEvent(EVENTS['E_FIRST']); return; }
+    const eff = isT ? { '魅力': 1, '勇気': 2 } : { '学力': 1, '勇気': 2 };
+    const notes = applyEffects(p, { stats: eff, affection: {}, money: 0 }, true); notes.forEach(t => toast(t));
+    if (rivalSame(a) && EVENTS['RIVAL_ACT_CLUB'] && !eventDone(p, 'RIVAL_ACT_CLUB') && rng(G.seed + 'rc' + idx)() < 0.4){ await playEvent(EVENTS['RIVAL_ACT_CLUB']); return; }
+    const ck = isT ? 'natsu' : (rng(G.seed + 'ck' + idx)() < 0.6 ? 'rin' : 'mashiro');
+    const talk = pickTalk(ck, a);
+    if (talk && p.met[ck] && rng(G.seed + 'tc' + idx)() < 0.45){ await playEvent(talk); return; }
+    await shortNarration(isT ? 'テニス部の練習に参加した。' : '軽音楽部の練習に参加した。');
+  }
+  else if (a === 'shop'){
+    await openShop(); updateHud();
+    if (rivalSame('shop') && EVENTS['RIVAL_ACT_IOSO'] && !eventDone(p, 'RIVAL_ACT_IOSO') && rng(G.seed + 'rs' + idx)() < 0.5){ await playEvent(EVENTS['RIVAL_ACT_IOSO']); return; }
+    const d = pickDaily('after', 'shop'); if (d && rng(G.seed + 'ds' + idx)() < 0.5){ await playEvent(d); return; }
+    const ck = CHAR_KEYS[Math.floor(rng(G.seed + 'sh' + idx)() * 5)];
+    const talk = pickTalk(ck, 'shop');
+    if (talk && p.met[ck] && rng(G.seed + 'ts' + idx)() < 0.35){ await playEvent(talk); return; }
+  }
+  else if (a === 'visit'){
+    const ck = plan.target;
+    if (!ck || !p.met[ck]){ await shortNarration('会いに行く相手が決まらず、帰宅した。'); return; }
+    const winner = contests[ck];
+    if (winner !== undefined && winner !== G.myIndex){
+      const rev = EVENTS['RIVAL_' + pre[ck] + '_LOSE'];
+      if (rev && !eventDone(p, rev.id)) await playEvent(rev, { replacements: { rival: G.players[winner].name } });
+      else await shortNarration(`${CHARS[ck].name}のところには、${G.players[winner].name}が来ていた。今日は譲ることにした。`);
+      return;
+    }
+    const anyRival = G.players.some((q, qi) => qi !== G.myIndex && q.plan[idx] && q.plan[idx].action === 'visit' && q.plan[idx].target === ck);
+    if (anyRival){
+      const rev = EVENTS['RIVAL_' + pre[ck] + '_WIN'];
+      if (rev && !eventDone(p, rev.id)) await playEvent(rev, { replacements: { rival: (G.players.find((q, qi) => qi !== G.myIndex && q.plan[idx] && q.plan[idx].target === ck) || {}).name || 'ライバル' } });
+    }
+    await visitContent(ck);
+  }
+}
+async function clubDecision(){
+  const p = me();
+  if (p.club) return;
+  const ci = await showChoices([{ text: 'テニス部に入部する' }, { text: '軽音楽部に入部する' }, { text: '帰宅部にする' }]);
+  p.club = ['tennis', 'keion', 'none'][ci];
+  G.clubDecided = true;
+  await banner(p.club === 'none' ? '帰宅部として過ごすことにした' : `${p.club === 'tennis' ? 'テニス部' : '軽音楽部'}への入部が決まった`, 1300);
+  G.players.forEach(q => { if (q.isCPU && !q.club) q.club = q.personality === 'club' ? (rng(G.seed + 'cc' + q.name)() < 0.5 ? 'tennis' : 'keion') : (rng(G.seed + 'cc2' + q.name)() < 0.4 ? 'none' : (rng(G.seed + 'cc3' + q.name)() < 0.5 ? 'tennis' : 'keion')); });
+  // 予定の不整合を補正（他部活を予定していたら帰宅に）
+  for (let d = 30; d <= LAST_DAY; d++){
+    const pl = p.plan[d];
+    if (pl && (pl.action === 'tennis' || pl.action === 'keion') && p.club !== pl.action) p.plan[d] = { action: 'home', target: null };
+  }
+}
+async function festivalInvite(){
+  const p = me();
+  const cand = CHAR_KEYS.filter(ck => p.met[ck] && G.targets.includes(ck));
+  if (!cand.length){ await shortNarration('夏祭りは、友達と回ることになりそうだ。'); return; }
+  const opts = cand.map(ck => ({ text: `${CHARS[ck].name}を誘う`, ck }));
+  opts.push({ text: '誰も誘わない', ck: null });
+  await banner('夏祭りの前日。誰かを誘ってみようか。', 1200);
+  const ci = await showChoices(opts);
+  const ck = opts[ci].ck;
+  if (!ck) return;
+  const ev = EVENTS[{ karen: 'A', maria: 'B', natsu: 'C', mashiro: 'D', rin: 'E' }[ck] + '_SUMMER_FESTIVAL'];
+  const ok = p.affection[ck] >= FEST_INVITE_AFF;
+  await playEvent(ev, { gateMode: 'invite', inviteOk: ok, noEffects: true, nodes: ev.script.slice(0, 1) });
+  if (ok){ p.festInvite = ck; await banner('約束できた。明日が楽しみだ。', 1100); }
+  else await banner('……今回は、うまくいかなかった。', 1100);
+  // CPUの誘い
+  G.players.forEach(q => {
+    if (q.isCPU){
+      const cc = CHAR_KEYS.filter(x => q.met[x] && G.targets.includes(x)).sort((a, b) => q.affection[b] - q.affection[a])[0];
+      if (cc && q.affection[cc] >= FEST_INVITE_AFF) q.festInvite = cc;
+    }
+  });
+}
+async function festivalDay(){
+  const p = me();
+  await playEvent(EVENTS['FLOW_FEST_GROUP']);
+  // 分かれ目：誘いに成功したプレイヤー同士で抽選
+  const winners = {};
+  CHAR_KEYS.forEach(ck => {
+    const pickers = G.players.map((q, qi) => ({ q, qi })).filter(({ q }) => q.festInvite === ck);
+    if (!pickers.length) return;
+    if (pickers.length === 1){ winners[ck] = pickers[0].qi; return; }
+    const r = rng(G.seed + '|fest|' + ck);
+    let total = 0; pickers.forEach(v => total += (v.q.affection[ck] || 0) + 10);
+    let x = r() * total, w = pickers[0].qi;
+    for (const v of pickers){ x -= (v.q.affection[ck] || 0) + 10; if (x <= 0){ w = v.qi; break; } }
+    winners[ck] = w;
+  });
+  G.players.forEach((q, qi) => { if (q.festInvite && winners[q.festInvite] === qi) q.festPartner = q.festInvite; });
+  if (p.festPartner){
+    const ev = EVENTS[{ karen: 'A', maria: 'B', natsu: 'C', mashiro: 'D', rin: 'E' }[p.festPartner] + '_SUMMER_FESTIVAL'];
+    await playEvent(ev, { gateMode: 'main', nodes: ev.script.slice(1) });
+  } else {
+    if (EVENTS['RESCUE_FEST']) await playEvent(EVENTS['RESCUE_FEST']);
+  }
+}
+async function runDay(idx){
+  G.day = idx;
+  if (idx > 0) await transitionCalendar(idx);
+  showScreen('screen-game');
+  clearStage();
+  // 朝
+  await setPhase('morning', false);
+  for (const ev of fixedEventsFor(idx, 'morning')) if (!eventDone(me(), ev.id)) await playEvent(ev);
+  if (idx >= 13 && eventDone(me(), 'RIVAL_INTRO_01') && EVENTS['RIVAL_INTRO_02'] && !eventDone(me(), 'RIVAL_INTRO_02') && rng(G.seed + 'ri2' + idx)() < 0.25) await playEvent(EVENTS['RIVAL_INTRO_02']);
+  if (DayCtx.rumor){
+    const rev = EVENTS['RUMOR_E' + (G.rumorCount + 1)];
+    if (rev){ await playEvent(rev, { replacements: { rival: G.players[DayCtx.rumor.playerIdx].name, heroineName: CHARS[DayCtx.rumor.charKey].name } }); G.rumorCount++; }
+    DayCtx.rumor = null;
+  }
+  { const d = pickDaily('morning', null); if (d && rng(G.seed + 'dm' + idx)() < 0.4) await playEvent(d); }
+  if (idx === 30 && !me().club) await clubDecision();
+  if (idx === 49){ // 試験日
+    await setPhase('noon', true);
+    await runExam();
+    await setPhase('night', true);
+    return;
+  }
+  if (idx === 60){ // 夏祭り当日
+    await setPhase('noon', true);
+    await setPhase('after', true);
+    await festivalDay();
+    await setPhase('night', true);
+    return;
+  }
+  // 昼
+  await setPhase('noon', true);
+  for (const ev of fixedEventsFor(idx, 'noon')) if (!eventDone(me(), ev.id)) await playEvent(ev);
+  { const d = pickDaily('noon', null); if (d && rng(G.seed + 'dn' + idx)() < 0.35) await playEvent(d); }
+  { const r = pickRandom('noon', null); if (r) await playEvent(r); }
+  // 放課後
+  await setPhase('after', true);
+  for (const ev of fixedEventsFor(idx, 'after')) if (!eventDone(me(), ev.id)) await playEvent(ev);
+  await executeMyAction(DayCtx.contests);
+  // 夜
+  await setPhase('night', true);
+  for (const ev of fixedEventsFor(idx, 'night')) if (!eventDone(me(), ev.id)) await playEvent(ev);
+  if (idx === 59) await festivalInvite();
+  { const d = pickDaily('night', null); if (d && rng(G.seed + 'dnt' + idx)() < 0.4) await playEvent(d); }
+  clearStage();
+}
+async function showEnding(){
+  const p = me();
+  const rows = CHAR_KEYS.map(ck => `<tr><td>${CHARS[ck].name}</td><td>${p.met[ck] ? 'Rank ' + Math.max(1, p.rank[ck]) : '未出会い'}</td></tr>`).join('');
+  openModal(`<h2>序盤版はここまで――「続く」</h2>
+    <p>7月31日、夏祭りの夜が終わった。</p>
+    <table class="stat-table"><tr><th>能力</th><th>値</th></tr>
+    <tr><td>学力</td><td>${p.stats['学力']}</td></tr><tr><td>魅力</td><td>${p.stats['魅力']}</td></tr><tr><td>勇気</td><td>${p.stats['勇気']}</td></tr>
+    <tr><td>所持金</td><td>¥${p.money.toLocaleString()}</td></tr>
+    <tr><td>期末試験</td><td>${G.examScore === null ? '―' : G.examScore + ' / 3 問正解'}</td></tr></table>
+    <table class="stat-table"><tr><th>ヒロイン</th><th>関係</th></tr>${rows}</table>
+    <p class="note">感触が良ければ、8月以降（全編版）へ拡張予定です。セーブデータはこのまま引き継げる形式になっています。</p>
+    <div class="close-row"><button class="small-btn" onclick="closeModal();location.reload();">タイトルに戻る</button></div>`);
+  G.ended = true;
+}
+
+/* ---------------- モーダル ---------------- */
+function openModal(html){ $('#modal').innerHTML = html; $('#modal-wrap').classList.add('open'); }
+function closeModal(){ $('#modal-wrap').classList.remove('open'); }
+$('#btn-log').onclick = () => {
+  openModal('<h2>バックログ</h2>' + (Player.backlog.map(l => `<p class="log-line">${l.who ? `<span class="who">${l.who}</span>　` : ''}${l.text}</p>`).join('') || '<p>まだ何もありません</p>') + '<div class="close-row"><button class="small-btn" onclick="closeModal()">閉じる</button></div>');
+  $('#modal').scrollTop = $('#modal').scrollHeight;
+};
+$('#btn-option').onclick = () => {
+  openModal(`<h2>Option</h2>
+    <p><label>文字表示の間隔（小さいほど速い）： <b id="ts-val">${SETTINGS.textSpeed}</b></label><br>
+    <input type="range" id="ts-range" min="2" max="60" value="${SETTINGS.textSpeed}"></p>
+    <p><label>BGM音量： <b id="bv-val">${Math.round(SETTINGS.bgmVol * 100)}</b></label><br>
+    <input type="range" id="bv-range" min="0" max="100" value="${Math.round(SETTINGS.bgmVol * 100)}"></p>
+    <h3>セーブ</h3>
+    ${[1, 2, 3].map(i => { const s = saveSummary(i); return `<div class="save-row"><span class="grow">スロット${i}：${s ? s.label + '（' + s.when + '）' : '空き'}</span><button class="small-btn" data-save="${i}">セーブ</button><button class="small-btn" data-load="${i}" ${s ? '' : 'disabled'}>ロード</button></div>`; }).join('')}
+    <div class="close-row"><button class="small-btn" onclick="closeModal()">閉じる</button>
+    <button class="small-btn" onclick="if(confirm('タイトルに戻りますか？（保存されていない進行は失われます）'))location.reload();">タイトルに戻る</button></div>`);
+  $('#ts-range').oninput = e => { SETTINGS.textSpeed = +e.target.value; $('#ts-val').textContent = SETTINGS.textSpeed; saveSettings(); };
+  $('#bv-range').oninput = e => { SETTINGS.bgmVol = +e.target.value / 100; $('#bv-val').textContent = e.target.value; bgmAudio.volume = SETTINGS.bgmVol; saveSettings(); };
+  $$('#modal [data-save]').forEach(b => b.onclick = () => { serialize(+b.dataset.save); toast('セーブしました'); $('#btn-option').onclick(); });
+  $$('#modal [data-load]').forEach(b => b.onclick = () => { if (loadSave(+b.dataset.load)){ closeModal(); resumeCampaign(); } });
+};
+$('#btn-detail').onclick = () => {
+  const p = me();
+  const rows = CHAR_KEYS.map(ck => `<tr><td>${CHARS[ck].name}</td><td>${p.met[ck] ? '出会い済み' : 'まだ'}</td><td>${p.met[ck] ? 'Rank ' + Math.max(1, p.rank[ck]) : '―'}</td><td>${G.targets.includes(ck) ? '○' : '―'}</td></tr>`).join('');
+  const items = Object.keys(p.items).filter(id => p.items[id] > 0).map(id => `${CATALOG[+id.split('_')[1]].name} ×${p.items[id]}`).join('、') || 'なし';
+  openModal(`<h2>詳細</h2>
+    <table class="stat-table"><tr><th>能力</th><th>値</th></tr>
+    <tr><td>学力</td><td>${p.stats['学力']} / 300</td></tr><tr><td>魅力</td><td>${p.stats['魅力']} / 300</td></tr><tr><td>勇気</td><td>${p.stats['勇気']} / 300</td></tr>
+    <tr><td>所持金</td><td>¥${p.money.toLocaleString()}</td></tr>
+    <tr><td>所属</td><td>${p.club === 'tennis' ? 'テニス部' : p.club === 'keion' ? '軽音楽部' : p.club === 'none' ? '帰宅部' : '未定（体験入部中）'}</td></tr></table>
+    <table class="stat-table"><tr><th>ヒロイン</th><th>出会い</th><th>関係</th><th>攻略対象</th></tr>${rows}</table>
+    <p><b>持ち物：</b>${items}</p>
+    <p class="kv">好感度は表示されません。関係の深さはRankで表されます。</p>
+    <div class="close-row"><button class="small-btn" onclick="closeModal()">閉じる</button></div>`);
+};
+$('#btn-auto').onclick = () => { Player.auto = !Player.auto; $('#btn-auto').classList.toggle('on', Player.auto); if (Player.auto) advance(); };
+$('#btn-skip').onclick = () => { Player.skip = !Player.skip; $('#btn-skip').classList.toggle('on', Player.skip); if (Player.skip) advance(); };
+
+/* ---------------- 進行管理 ---------------- */
+let plannerResolve = null;
+function waitPlanner(){ return new Promise(r => plannerResolve = r); }
+$('#planner-submit').onclick = async () => {
+  const p = me();
+  for (const idx in planDraft){
+    const d = planDraft[idx];
+    if (d.action === 'visit' && !d.target) d.action = 'home';
+    p.plan[idx] = d;
+  }
+  if (Net.mode === 'guest'){ Net.send({ type: 'plan', weekMon: Net.currentWeek, plan: p.plan }); $('#planner-wait').style.display = 'block'; $('#planner-submit').disabled = true; }
+  if (plannerResolve){ const r = plannerResolve; plannerResolve = null; r(); }
+};
+async function doPlanning(mon){
+  Net.currentWeek = mon;
+  G.players.forEach(q => { if (q.isCPU) cpuPlanWeek(q, mon); });
+  renderPlanner(mon);
+  $('#planner-wait').style.display = 'none'; $('#planner-submit').disabled = false;
+  await waitPlanner();
+  if (Net.mode === 'host') await Net.hostCollectPlans(mon);
+  if (Net.mode === 'guest') await Net.guestWaitPlans();
+  G.planWeek = mon;
+  showScreen('screen-game');
+}
+async function campaign(){
+  showScreen('screen-game');
+  if (!G.started){
+    G.day = 0; await setPhase('morning', false); updateHud();
+    await playEvent(EVENTS['OP_001']);
+    for (let i = 0; i <= 12; i++){
+      const t = EVENTS['TUT_' + String(i).padStart(2, '0')];
+      if (t) await playEvent(t);
+    }
+    G.started = true; G.day = 1;
+    await banner('週間予定を立てよう', 1200);
+  }
+  let mon = weekMonday(G.day);
+  while (mon <= LAST_DAY){
+    if (G.planWeek !== mon){ serialize('auto'); await doPlanning(mon); }
+    for (const idx of weekDays(mon)){
+      if (idx < G.day) continue;
+      await Net.beforeDay(idx);
+      await runDay(idx);
+      if (Net.mode !== 'guest') G.players.forEach(q => { if (q.isCPU) cpuResolveDay(q, idx, DayCtx.contests); });
+      await Net.afterDay(idx);
+      if (G.day === idx) G.day = idx + 1;
+    }
+    mon += 7;
+  }
+  await showEnding();
+}
+function resumeCampaign(){
+  // ロード後は他プレイヤーをCPU化して単独進行する
+  G.players.forEach((q, qi) => { if (qi !== G.myIndex){ q.isCPU = true; if (!q.personality) q.personality = PERSONALITIES[qi % PERSONALITIES.length]; } });
+  Net.mode = 'cpu';
+  showScreen('screen-game'); updateHud();
+  campaign();
+}
+
+/* ---------------- オンライン（PeerJS・ホスト権威） ---------------- */
+const Net = {
+  mode: 'cpu', peer: null, code: null, conns: {}, hostConn: null, currentWeek: 0,
+  plansFrom: {}, plansWaiter: null, daySetup: {}, dayWaiter: null, summaries: {}, summaryWaiter: null,
+  send(obj){ if (this.hostConn && this.hostConn.open) this.hostConn.send(obj); },
+  broadcast(obj){ Object.values(this.conns).forEach(c => { if (c.open) c.send(obj); }); },
+  async beforeDay(idx){
+    if (this.mode === 'cpu'){ DayCtx.contests = computeContests(idx); DayCtx.rumor = computeRumor(idx); return; }
+    if (this.mode === 'host'){
+      DayCtx.contests = computeContests(idx); DayCtx.rumor = computeRumor(idx);
+      this.broadcast({ type: 'daysetup', day: idx, contests: DayCtx.contests, rumor: DayCtx.rumor });
+      return;
+    }
+    // guest
+    if (this.daySetup[idx]){ DayCtx.contests = this.daySetup[idx].contests; DayCtx.rumor = this.daySetup[idx].rumor; return; }
+    await new Promise(r => this.dayWaiter = { day: idx, res: r });
+    DayCtx.contests = this.daySetup[idx].contests; DayCtx.rumor = this.daySetup[idx].rumor;
+  },
+  async afterDay(idx){
+    if (this.mode === 'cpu') return;
+    if (this.mode === 'guest'){ this.send({ type: 'summary', day: idx, summary: mySummary() }); return; }
+    // host: 全ゲストのサマリを待つ
+    const need = Object.keys(this.conns).length;
+    if (!need) return;
+    const got = () => Object.keys(this.summaries).filter(k => this.summaries[k].day === idx).length;
+    if (got() >= need) return;
+    await new Promise(r => this.summaryWaiter = { day: idx, need, res: r });
+  },
+  async hostCollectPlans(mon){
+    const need = Object.keys(this.conns).length;
+    if (!need){ this.broadcastPlans(mon); return; }
+    const got = () => Object.keys(this.plansFrom).filter(k => this.plansFrom[k].weekMon === mon).length;
+    if (got() < need) await new Promise(r => this.plansWaiter = { weekMon: mon, need, res: r });
+    this.broadcastPlans(mon);
+  },
+  broadcastPlans(mon){
+    const plans = {}; G.players.forEach((q, qi) => plans[qi] = q.plan);
+    this.broadcast({ type: 'plans', weekMon: mon, plans });
+  },
+  async guestWaitPlans(){
+    if (this.plansApplied === Net.currentWeek) return;
+    await new Promise(r => this.plansWaiterGuest = r);
+  },
+};
+function mySummary(){
+  const p = me();
+  return { affection: p.affection, rank: p.rank, met: p.met, flags: p.flags, stats: p.stats, money: p.money, club: p.club };
+}
+function applySummary(pi, s){
+  const q = G.players[pi]; if (!q || !s) return;
+  q.affection = s.affection; q.rank = s.rank; q.met = s.met; q.stats = s.stats; q.money = s.money; q.club = s.club;
+  (s.flags || []).forEach(f => addFlag(q, f));
+}
+function wireGuestConn(conn){
+  conn.on('data', msg => {
+    if (!msg || !msg.type) return;
+    if (msg.type === 'yourindex'){ Net.myAssignedIndex = msg.index; }
+    if (msg.type === 'start'){
+      const defs = msg.defs.map(d => newPlayer(d.name, d.isCPU, d.personality));
+      G = newGame(msg.seed, defs, Net.myAssignedIndex || 0);
+      Net.mode = 'guest';
+      $('#lobby-wait').textContent = 'ゲームを開始します…';
+      setTimeout(() => campaign(), 600);
+    }
+    if (msg.type === 'plans'){
+      Object.entries(msg.plans).forEach(([pi, plan]) => { if (G.players[+pi]) G.players[+pi].plan = plan; });
+      Net.plansApplied = msg.weekMon;
+      if (Net.plansWaiterGuest){ const r = Net.plansWaiterGuest; Net.plansWaiterGuest = null; r(); }
+    }
+    if (msg.type === 'daysetup'){
+      Net.daySetup[msg.day] = { contests: msg.contests, rumor: msg.rumor };
+      if (Net.dayWaiter && Net.dayWaiter.day === msg.day){ const r = Net.dayWaiter.res; Net.dayWaiter = null; r(); }
+    }
+  });
+}
+function hostHandleData(pi, msg){
+  if (!msg || !msg.type) return;
+  if (msg.type === 'plan'){
+    Net.plansFrom[pi] = { weekMon: msg.weekMon, plan: msg.plan };
+    if (G && G.players[pi]) G.players[pi].plan = msg.plan;
+    if (Net.plansWaiter && Object.keys(Net.plansFrom).filter(k => Net.plansFrom[k].weekMon === Net.plansWaiter.weekMon).length >= Net.plansWaiter.need){ const r = Net.plansWaiter.res; Net.plansWaiter = null; r(); }
+  }
+  if (msg.type === 'summary'){
+    Net.summaries[pi] = { day: msg.day, summary: msg.summary };
+    applySummary(pi, msg.summary);
+    if (Net.summaryWaiter && Object.keys(Net.summaries).filter(k => Net.summaries[k].day === Net.summaryWaiter.day).length >= Net.summaryWaiter.need){ const r = Net.summaryWaiter.res; Net.summaryWaiter = null; r(); }
+  }
+}
+
+/* ---------------- タイトル／ロビー ---------------- */
+const CREDIT_TEXT = `『隣の焚火は青春い』序盤版
+
+BGM: フリーBGM・音楽素材MusMus https://musmus.main.jp
+作曲: watson
+（一部の場面では参考ゲームから抽出したBGMも使用しています）
+
+シナリオ・立ち絵：本作のために制作された素材を使用
+オンライン対戦：PeerJS（公開リレーサーバ経由）`;
+$('#credit-text').textContent = CREDIT_TEXT;
+$$('#title-main [data-menu]').forEach(b => b.onclick = () => {
+  $$('.panel').forEach(p => p.classList.remove('open'));
+  const id = 'panel-' + b.dataset.menu;
+  const el = document.getElementById(id);
+  if (el) el.classList.add('open');
+  if (b.dataset.menu === 'load') renderSaveList();
+});
+function renderSaveList(){
+  const box = $('#save-list'); box.innerHTML = '';
+  ['auto', 1, 2, 3].forEach(slot => {
+    const s = saveSummary(slot);
+    const row = document.createElement('div'); row.className = 'save-row';
+    row.innerHTML = `<span class="grow">${slot === 'auto' ? 'オートセーブ' : 'スロット' + slot}：${s ? s.label + '（' + s.when + '）' : '空き'}</span>`;
+    if (s){ const b = document.createElement('button'); b.className = 'small-btn'; b.textContent = 'ロード';
+      b.onclick = () => { if (loadSave(slot)) resumeCampaign(); };
+      row.appendChild(b); }
+    box.appendChild(row);
+  });
+}
+function startCpuGame(){
+  const name = ($('#cpu-name').value || '').trim().slice(0, 10) || '主人公';
+  const count = +$('#cpu-count').value;
+  const defs = [newPlayer(name, false, null)];
+  for (let i = 1; i < count; i++) defs.push(newPlayer('転校生' + (i + 1), true, PERSONALITIES[(i - 1) % PERSONALITIES.length]));
+  const seed = 'takibi-' + Date.now().toString(36);
+  G = newGame(seed, defs, 0);
+  Net.mode = 'cpu';
+  playBgm('title');
+  campaign();
+}
+$('#go-cpu').onclick = startCpuGame;
+function lobbyShow(html, members){
+  $$('.panel').forEach(p => p.classList.remove('open'));
+  $('#panel-lobby').classList.add('open');
+  $('#lobby-info').innerHTML = html;
+  $('#lobby-members').innerHTML = (members || []).map(m => `<div class="lobby-member">${m}</div>`).join('');
+}
+$('#go-host').onclick = () => {
+  const name = ($('#host-name').value || '').trim().slice(0, 10) || '主人公';
+  const total = +$('#host-count').value, cpuN = +$('#host-cpu').value;
+  if (typeof Peer === 'undefined'){ alert('PeerJSの読み込みに失敗しました。通信環境を確認してください。'); return; }
+  Net.code = String(Math.floor(1000 + Math.random() * 9000));
+  Net.peer = new Peer('takibi-room-' + Net.code);
+  Net.roster = [{ name, conn: null }];
+  Net.totalWanted = total; Net.cpuWanted = cpuN;
+  Net.peer.on('open', () => {
+    lobbyShow(`部屋コード：<b style="font-size:22px;">${Net.code}</b>　（参加者 ${1 + cpuN}〜${total}人。ホストが開始します）`, [name + '（ホスト）']);
+    $('#go-start').style.display = 'block';
+  });
+  Net.peer.on('connection', conn => {
+    conn.on('data', msg => {
+      if (msg && msg.type === 'join'){
+        if (Net.roster.length - 1 + 1 > Net.totalWanted - Net.cpuWanted){ conn.send({ type: 'full' }); return; }
+        const pi = Net.roster.length;
+        Net.roster.push({ name: (msg.name || '転校生').slice(0, 10), conn });
+        Net.conns[pi] = conn;
+        conn.on('data', m2 => hostHandleData(pi, m2));
+        conn.send({ type: 'yourindex', index: pi });
+        const members = Net.roster.map((r, i) => r.name + (i === 0 ? '（ホスト）' : ''));
+        for (let i = 0; i < Net.cpuWanted; i++) members.push('CPU（自動）');
+        lobbyShow(`部屋コード：<b style="font-size:22px;">${Net.code}</b>`, members);
+      }
+    });
+  });
+  Net.peer.on('error', e => alert('接続エラー: ' + e.type));
+};
+$('#go-start').onclick = () => {
+  const humans = Net.roster.length;
+  const total = Math.max(2, Math.min(6, humans + Net.cpuWanted));
+  const defs = Net.roster.map((r, i) => newPlayer(r.name, false, null));
+  while (defs.length < total) defs.push(newPlayer('転校生' + (defs.length + 1), true, PERSONALITIES[(defs.length - 1) % PERSONALITIES.length]));
+  const seed = 'takibi-' + Net.code + '-' + Date.now().toString(36);
+  G = newGame(seed, defs, 0);
+  Net.mode = 'host';
+  Net.broadcast({ type: 'start', seed, defs: defs.map(d => ({ name: d.name, isCPU: d.isCPU, personality: d.personality })) });
+  playBgm('title');
+  campaign();
+};
+$('#go-join').onclick = () => {
+  const name = ($('#join-name').value || '').trim().slice(0, 10) || '転校生';
+  const code = ($('#join-code').value || '').trim();
+  if (!/^\d{4}$/.test(code)){ alert('4桁の部屋コードを入力してください'); return; }
+  if (typeof Peer === 'undefined'){ alert('PeerJSの読み込みに失敗しました。通信環境を確認してください。'); return; }
+  Net.peer = new Peer();
+  Net.peer.on('open', () => {
+    const conn = Net.peer.connect('takibi-room-' + code, { reliable: true });
+    Net.hostConn = conn;
+    conn.on('open', () => { conn.send({ type: 'join', name }); wireGuestConn(conn);
+      lobbyShow(`部屋 ${code} に参加しました。ホストの開始を待っています…`, [name]); });
+    conn.on('data', () => {});
+  });
+  Net.peer.on('error', e => alert('接続エラー: ' + e.type));
+};
+
+/* ---------------- 起動 ---------------- */
+loadData().then(() => {
+  playBgm('title');
+}).catch(e => {
+  document.querySelector('.game-sub').textContent = 'データの読み込みに失敗しました。ローカルサーバ経由で開いてください（例：python3 -m http.server）。' + e;
+});
+</script>
+</body>
+</html>
+</body>
+</html>
+</body>
+</html>

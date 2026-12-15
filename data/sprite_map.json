@@ -1,0 +1,299 @@
+{
+ "karen": {
+  "uniform": {
+   "angry": "assets/sprites/karen/A_karen_angry.png",
+   "blush": "assets/sprites/karen/A_karen_blush.png",
+   "closed": "assets/sprites/karen/A_karen_closed.png",
+   "glance": "assets/sprites/karen/A_karen_glance.png",
+   "normal": "assets/sprites/karen/A_karen_normal.png",
+   "sad": "assets/sprites/karen/A_karen_sad.png",
+   "serious": "assets/sprites/karen/A_karen_serious.png",
+   "smile": "assets/sprites/karen/A_karen_smile.png",
+   "surprise": "assets/sprites/karen/A_karen_surprise.png",
+   "teary": "assets/sprites/karen/A_karen_teary.png",
+   "tsun": "assets/sprites/karen/A_karen_tsun.png"
+  },
+  "apron": {
+   "normal": "assets/sprites/karen/A_karen_apron.png",
+   "blush": "assets/sprites/karen/A_karen_apron_blush.png",
+   "smile": "assets/sprites/karen/A_karen_apron_smile.png"
+  },
+  "casual_summer": {
+   "normal": "assets/sprites/karen/A_karen_casual_summer.png",
+   "blush": "assets/sprites/karen/A_karen_casual_summer_blush.png",
+   "smile": "assets/sprites/karen/A_karen_casual_summer_smile.png",
+   "surprise": "assets/sprites/karen/A_karen_casual_summer_surprise.png"
+  },
+  "casual_winter": {
+   "normal": "assets/sprites/karen/A_karen_casual_winter.png",
+   "blush": "assets/sprites/karen/A_karen_casual_winter_blush.png",
+   "smile": "assets/sprites/karen/A_karen_casual_winter_smile.png",
+   "surprise": "assets/sprites/karen/A_karen_casual_winter_surprise.png"
+  },
+  "halloween": {
+   "normal": "assets/sprites/karen/A_karen_halloween.png",
+   "blush": "assets/sprites/karen/A_karen_halloween_blush.png",
+   "smile": "assets/sprites/karen/A_karen_halloween_smile.png"
+  },
+  "roomwear": {
+   "normal": "assets/sprites/karen/A_karen_roomwear.png",
+   "blush": "assets/sprites/karen/A_karen_roomwear_blush.png",
+   "smile": "assets/sprites/karen/A_karen_roomwear_smile.png"
+  },
+  "swimsuit": {
+   "normal": "assets/sprites/karen/A_karen_swimsuit.png",
+   "blush": "assets/sprites/karen/A_karen_swimsuit_blush.png",
+   "smile": "assets/sprites/karen/A_karen_swimsuit_smile.png",
+   "surprise": "assets/sprites/karen/A_karen_swimsuit_surprise.png"
+  },
+  "yukata": {
+   "normal": "assets/sprites/karen/A_karen_yukata.png",
+   "blush": "assets/sprites/karen/A_karen_yukata_blush.png",
+   "smile": "assets/sprites/karen/A_karen_yukata_smile.png",
+   "surprise": "assets/sprites/karen/A_karen_yukata_surprise.png"
+  }
+ },
+ "maria": {
+  "uniform": {
+   "angry": "assets/sprites/maria/B_maria_angry.png",
+   "blush": "assets/sprites/maria/B_maria_blush.png",
+   "closed": "assets/sprites/maria/B_maria_closed.png",
+   "normal": "assets/sprites/maria/B_maria_normal.png",
+   "puzzled": "assets/sprites/maria/B_maria_puzzled.png",
+   "sad": "assets/sprites/maria/B_maria_sad.png",
+   "serious": "assets/sprites/maria/B_maria_serious.png",
+   "smile": "assets/sprites/maria/B_maria_smile.png",
+   "sparkle": "assets/sprites/maria/B_maria_sparkle.png",
+   "strict": "assets/sprites/maria/B_maria_strict.png",
+   "surprise": "assets/sprites/maria/B_maria_surprise.png",
+   "teary": "assets/sprites/maria/B_maria_teary.png"
+  },
+  "armband": {
+   "normal": "assets/sprites/maria/B_maria_armband.png",
+   "blush": "assets/sprites/maria/B_maria_armband_blush.png",
+   "smile": "assets/sprites/maria/B_maria_armband_smile.png"
+  },
+  "casual_summer": {
+   "normal": "assets/sprites/maria/B_maria_casual_summer.png",
+   "blush": "assets/sprites/maria/B_maria_casual_summer_blush.png",
+   "smile": "assets/sprites/maria/B_maria_casual_summer_smile.png",
+   "surprise": "assets/sprites/maria/B_maria_casual_summer_surprise.png"
+  },
+  "casual_winter": {
+   "normal": "assets/sprites/maria/B_maria_casual_winter.png",
+   "blush": "assets/sprites/maria/B_maria_casual_winter_blush.png",
+   "smile": "assets/sprites/maria/B_maria_casual_winter_smile.png",
+   "surprise": "assets/sprites/maria/B_maria_casual_winter_surprise.png"
+  },
+  "halloween": {
+   "normal": "assets/sprites/maria/B_maria_halloween.png",
+   "blush": "assets/sprites/maria/B_maria_halloween_blush.png",
+   "smile": "assets/sprites/maria/B_maria_halloween_smile.png"
+  },
+  "roomwear": {
+   "normal": "assets/sprites/maria/B_maria_roomwear.png",
+   "blush": "assets/sprites/maria/B_maria_roomwear_blush.png",
+   "smile": "assets/sprites/maria/B_maria_roomwear_smile.png"
+  },
+  "swimsuit": {
+   "normal": "assets/sprites/maria/B_maria_swimsuit.png",
+   "blush": "assets/sprites/maria/B_maria_swimsuit_blush.png",
+   "smile": "assets/sprites/maria/B_maria_swimsuit_smile.png",
+   "surprise": "assets/sprites/maria/B_maria_swimsuit_surprise.png"
+  },
+  "yukata": {
+   "normal": "assets/sprites/maria/B_maria_yukata.png",
+   "blush": "assets/sprites/maria/B_maria_yukata_blush.png",
+   "smile": "assets/sprites/maria/B_maria_yukata_smile.png",
+   "surprise": "assets/sprites/maria/B_maria_yukata_surprise.png"
+  }
+ },
+ "natsu": {
+  "uniform": {
+   "angry": "assets/sprites/natsu/C_natsu_angry.png",
+   "blush": "assets/sprites/natsu/C_natsu_blush.png",
+   "closed": "assets/sprites/natsu/C_natsu_closed.png",
+   "eat_happy": "assets/sprites/natsu/C_natsu_eat_happy.png",
+   "flustered": "assets/sprites/natsu/C_natsu_flustered.png",
+   "laugh": "assets/sprites/natsu/C_natsu_laugh.png",
+   "normal": "assets/sprites/natsu/C_natsu_normal.png",
+   "sad": "assets/sprites/natsu/C_natsu_sad.png",
+   "serious": "assets/sprites/natsu/C_natsu_serious.png",
+   "smile": "assets/sprites/natsu/C_natsu_smile.png",
+   "surprise": "assets/sprites/natsu/C_natsu_surprise.png",
+   "teary": "assets/sprites/natsu/C_natsu_teary.png"
+  },
+  "apron": {
+   "normal": "assets/sprites/natsu/C_natsu_apron.png",
+   "blush": "assets/sprites/natsu/C_natsu_apron_blush.png",
+   "smile": "assets/sprites/natsu/C_natsu_apron_smile.png"
+  },
+  "casual_summer": {
+   "normal": "assets/sprites/natsu/C_natsu_casual_summer.png",
+   "blush": "assets/sprites/natsu/C_natsu_casual_summer_blush.png",
+   "smile": "assets/sprites/natsu/C_natsu_casual_summer_smile.png",
+   "surprise": "assets/sprites/natsu/C_natsu_casual_summer_surprise.png"
+  },
+  "casual_winter": {
+   "normal": "assets/sprites/natsu/C_natsu_casual_winter.png",
+   "blush": "assets/sprites/natsu/C_natsu_casual_winter_blush.png",
+   "smile": "assets/sprites/natsu/C_natsu_casual_winter_smile.png",
+   "surprise": "assets/sprites/natsu/C_natsu_casual_winter_surprise.png"
+  },
+  "halloween": {
+   "normal": "assets/sprites/natsu/C_natsu_halloween.png",
+   "blush": "assets/sprites/natsu/C_natsu_halloween_blush.png",
+   "smile": "assets/sprites/natsu/C_natsu_halloween_smile.png"
+  },
+  "roomwear": {
+   "normal": "assets/sprites/natsu/C_natsu_roomwear.png",
+   "blush": "assets/sprites/natsu/C_natsu_roomwear_blush.png",
+   "smile": "assets/sprites/natsu/C_natsu_roomwear_smile.png"
+  },
+  "swimsuit": {
+   "normal": "assets/sprites/natsu/C_natsu_swimsuit.png",
+   "blush": "assets/sprites/natsu/C_natsu_swimsuit_blush.png",
+   "smile": "assets/sprites/natsu/C_natsu_swimsuit_smile.png",
+   "surprise": "assets/sprites/natsu/C_natsu_swimsuit_surprise.png"
+  },
+  "tennis": {
+   "normal": "assets/sprites/natsu/C_natsu_tennis.png",
+   "blush": "assets/sprites/natsu/C_natsu_tennis_blush.png",
+   "smile": "assets/sprites/natsu/C_natsu_tennis_smile.png"
+  },
+  "work": {
+   "normal": "assets/sprites/natsu/C_natsu_work.png",
+   "blush": "assets/sprites/natsu/C_natsu_work_blush.png",
+   "smile": "assets/sprites/natsu/C_natsu_work_smile.png"
+  },
+  "yukata": {
+   "normal": "assets/sprites/natsu/C_natsu_yukata.png",
+   "blush": "assets/sprites/natsu/C_natsu_yukata_blush.png",
+   "smile": "assets/sprites/natsu/C_natsu_yukata_smile.png",
+   "surprise": "assets/sprites/natsu/C_natsu_yukata_surprise.png"
+  }
+ },
+ "mashiro": {
+  "uniform": {
+   "angry": "assets/sprites/mashiro/D_mashiro_angry.png",
+   "blush": "assets/sprites/mashiro/D_mashiro_blush.png",
+   "closed": "assets/sprites/mashiro/D_mashiro_closed.png",
+   "drained": "assets/sprites/mashiro/D_mashiro_drained.png",
+   "focus": "assets/sprites/mashiro/D_mashiro_focus.png",
+   "normal": "assets/sprites/mashiro/D_mashiro_normal.png",
+   "sad": "assets/sprites/mashiro/D_mashiro_sad.png",
+   "sleepy": "assets/sprites/mashiro/D_mashiro_sleepy.png",
+   "smile": "assets/sprites/mashiro/D_mashiro_smile.png",
+   "surprise": "assets/sprites/mashiro/D_mashiro_surprise.png",
+   "teary": "assets/sprites/mashiro/D_mashiro_teary.png"
+  },
+  "casual_summer": {
+   "normal": "assets/sprites/mashiro/D_mashiro_casual_summer.png",
+   "blush": "assets/sprites/mashiro/D_mashiro_casual_summer_blush.png",
+   "smile": "assets/sprites/mashiro/D_mashiro_casual_summer_smile.png",
+   "surprise": "assets/sprites/mashiro/D_mashiro_casual_summer_surprise.png"
+  },
+  "casual_winter": {
+   "normal": "assets/sprites/mashiro/D_mashiro_casual_winter.png",
+   "blush": "assets/sprites/mashiro/D_mashiro_casual_winter_blush.png",
+   "smile": "assets/sprites/mashiro/D_mashiro_casual_winter_smile.png",
+   "surprise": "assets/sprites/mashiro/D_mashiro_casual_winter_surprise.png"
+  },
+  "halloween": {
+   "normal": "assets/sprites/mashiro/D_mashiro_halloween.png",
+   "blush": "assets/sprites/mashiro/D_mashiro_halloween_blush.png",
+   "smile": "assets/sprites/mashiro/D_mashiro_halloween_smile.png"
+  },
+  "roomwear": {
+   "normal": "assets/sprites/mashiro/D_mashiro_roomwear.png",
+   "blush": "assets/sprites/mashiro/D_mashiro_roomwear_blush.png",
+   "smile": "assets/sprites/mashiro/D_mashiro_roomwear_smile.png"
+  },
+  "swimsuit": {
+   "normal": "assets/sprites/mashiro/D_mashiro_swimsuit.png"
+  },
+  "swimsuit2": {
+   "normal": "assets/sprites/mashiro/D_mashiro_swimsuit2.png",
+   "blush": "assets/sprites/mashiro/D_mashiro_swimsuit2_blush.png",
+   "smile": "assets/sprites/mashiro/D_mashiro_swimsuit2_smile.png",
+   "surprise": "assets/sprites/mashiro/D_mashiro_swimsuit2_surprise.png"
+  },
+  "yukata": {
+   "normal": "assets/sprites/mashiro/D_mashiro_yukata.png",
+   "blush": "assets/sprites/mashiro/D_mashiro_yukata_blush.png",
+   "smile": "assets/sprites/mashiro/D_mashiro_yukata_smile.png",
+   "surprise": "assets/sprites/mashiro/D_mashiro_yukata_surprise.png"
+  }
+ },
+ "rin": {
+  "uniform": {
+   "angry": "assets/sprites/rin/E_rin_angry.png",
+   "blush": "assets/sprites/rin/E_rin_blush.png",
+   "closed": "assets/sprites/rin/E_rin_closed.png",
+   "normal": "assets/sprites/rin/E_rin_normal.png",
+   "sad": "assets/sprites/rin/E_rin_sad.png",
+   "serious": "assets/sprites/rin/E_rin_serious.png",
+   "shy_smile": "assets/sprites/rin/E_rin_shy_smile.png",
+   "smile": "assets/sprites/rin/E_rin_smile.png",
+   "surprise": "assets/sprites/rin/E_rin_surprise.png",
+   "teary": "assets/sprites/rin/E_rin_teary.png",
+   "troubled_smile": "assets/sprites/rin/E_rin_troubled_smile.png"
+  },
+  "apron": {
+   "normal": "assets/sprites/rin/E_rin_apron.png",
+   "blush": "assets/sprites/rin/E_rin_apron_blush.png",
+   "smile": "assets/sprites/rin/E_rin_apron_smile.png"
+  },
+  "casual_summer": {
+   "normal": "assets/sprites/rin/E_rin_casual_summer.png",
+   "blush": "assets/sprites/rin/E_rin_casual_summer_blush.png",
+   "smile": "assets/sprites/rin/E_rin_casual_summer_smile.png",
+   "surprise": "assets/sprites/rin/E_rin_casual_summer_surprise.png"
+  },
+  "casual_winter": {
+   "normal": "assets/sprites/rin/E_rin_casual_winter.png",
+   "blush": "assets/sprites/rin/E_rin_casual_winter_blush.png",
+   "smile": "assets/sprites/rin/E_rin_casual_winter_smile.png",
+   "surprise": "assets/sprites/rin/E_rin_casual_winter_surprise.png"
+  },
+  "halloween": {
+   "normal": "assets/sprites/rin/E_rin_halloween.png",
+   "blush": "assets/sprites/rin/E_rin_halloween_blush.png",
+   "smile": "assets/sprites/rin/E_rin_halloween_smile.png"
+  },
+  "swimsuit": {
+   "normal": "assets/sprites/rin/E_rin_swimsuit.png",
+   "blush": "assets/sprites/rin/E_rin_swimsuit_blush.png",
+   "smile": "assets/sprites/rin/E_rin_swimsuit_smile.png",
+   "surprise": "assets/sprites/rin/E_rin_swimsuit_surprise.png"
+  },
+  "yukata": {
+   "normal": "assets/sprites/rin/E_rin_yukata.png",
+   "blush": "assets/sprites/rin/E_rin_yukata_blush.png",
+   "smile": "assets/sprites/rin/E_rin_yukata_smile.png",
+   "surprise": "assets/sprites/rin/E_rin_yukata_surprise.png"
+  }
+ },
+ "sub": {
+  "kawakita": {
+   "normal": "assets/sprites/sub/sub_kawakita_normal.png",
+   "sigh": "assets/sprites/sub/sub_kawakita_sigh.png",
+   "surprise": "assets/sprites/sub/sub_kawakita_surprise.png"
+  },
+  "shinohara": {
+   "eat": "assets/sprites/sub/sub_shinohara_eat.png",
+   "laugh": "assets/sprites/sub/sub_shinohara_laugh.png",
+   "normal": "assets/sprites/sub/sub_shinohara_normal.png"
+  },
+  "usuha": {
+   "normal": "assets/sprites/sub/sub_usuha_normal.png",
+   "smile": "assets/sprites/sub/sub_usuha_smile.png",
+   "sparkle": "assets/sprites/sub/sub_usuha_sparkle.png"
+  },
+  "yutani": {
+   "grin": "assets/sprites/sub/sub_yutani_grin.png",
+   "normal": "assets/sprites/sub/sub_yutani_normal.png",
+   "serious": "assets/sprites/sub/sub_yutani_serious.png"
+  }
+ }
+}
