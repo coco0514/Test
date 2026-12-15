@@ -2,23 +2,23 @@
  "rules": [
   [
    "カレン宅",
-   "自宅.webp"
+   "western_house.webp"
   ],
   [
    "マリア宅",
-   "自宅.webp"
+   "house_exterior.webp"
   ],
   [
    "ナツ宅",
-   "自宅.webp"
+   "house_exterior.webp"
   ],
   [
    "マシロ宅",
-   "自宅.webp"
+   "house_exterior.webp"
   ],
   [
    "リン宅",
-   "自宅.webp"
+   "house_exterior.webp"
   ],
   [
    "水族館",
@@ -30,183 +30,203 @@
   ],
   [
    "文化祭喫茶",
-   "店内.webp"
-  ],
-  [
-   "テニスコート",
-   null
-  ],
-  [
-   "音楽室",
-   "教室.webp"
-  ],
-  [
-   "軽音楽部",
-   "教室.webp"
-  ],
-  [
-   "図書室",
-   "図書室.webp"
-  ],
-  [
-   "居酒屋",
-   "店内.webp"
-  ],
-  [
-   "酔ってきな",
-   "店内.webp"
-  ],
-  [
-   "イオソ",
-   "店内.webp"
-  ],
-  [
-   "デパート",
-   "店内.webp"
-  ],
-  [
-   "店内",
-   "店内.webp"
-  ],
-  [
-   "ジム",
-   null
-  ],
-  [
-   "グラウンド",
-   null
-  ],
-  [
-   "校庭",
-   null
-  ],
-  [
-   "校門",
-   "校門.webp"
-  ],
-  [
-   "教室",
-   "教室.webp"
-  ],
-  [
-   "生徒会室",
-   "教室.webp"
-  ],
-  [
-   "石浜",
-   "海岸.webp"
-  ],
-  [
-   "海沿い",
-   "海岸.webp"
-  ],
-  [
-   "海岸",
-   "海岸.webp"
-  ],
-  [
-   "海",
-   "海岸.webp"
-  ],
-  [
-   "自室",
-   "自室.webp"
-  ],
-  [
-   "主人公の家",
-   "自宅.webp"
-  ],
-  [
-   "祖母の家",
-   "自宅.webp"
-  ],
-  [
-   "自宅",
-   "自宅.webp"
-  ],
-  [
-   "商店街",
-   "街並み.webp"
-  ],
-  [
-   "街並み",
-   "街並み.webp"
-  ],
-  [
-   "住宅街",
-   "街並み.webp"
-  ],
-  [
-   "通学路",
-   "街並み.webp"
-  ],
-  [
-   "帰り道",
-   "街並み.webp"
-  ],
-  [
-   "帰宅途中",
-   "街並み.webp"
-  ],
-  [
-   "神社",
-   null
-  ],
-  [
-   "境内",
-   null
-  ],
-  [
-   "石段",
-   null
-  ],
-  [
-   "屋台",
-   null
+   "shop.webp"
   ],
   [
    "花火",
-   null
+   "fireworks.webp"
   ],
   [
-   "公園",
-   null
+   "屋台",
+   "festival.webp"
   ],
   [
-   "廊下",
-   null
+   "石段",
+   "shrine_steps.webp"
   ],
   [
-   "屋上",
-   null
+   "テニスコート",
+   "tennis_court.webp"
   ],
   [
-   "駅",
-   null
+   "音楽室",
+   "music_room.webp"
   ],
   [
-   "体育館",
-   null
+   "軽音楽部",
+   "music_room.webp"
   ],
   [
-   "空き地",
-   null
+   "図書室",
+   "library.webp"
   ],
   [
-   "夜空",
-   null
+   "居酒屋",
+   "izakaya.webp"
+  ],
+  [
+   "酔ってきな",
+   "izakaya.webp"
+  ],
+  [
+   "イオソ",
+   "dept_store.webp"
+  ],
+  [
+   "デパート",
+   "dept_store.webp"
+  ],
+  [
+   "店内",
+   "shop.webp"
+  ],
+  [
+   "ジム",
+   "training_gym.webp"
+  ],
+  [
+   "グラウンド",
+   "ground.webp"
+  ],
+  [
+   "校庭",
+   "ground.webp"
+  ],
+  [
+   "校門",
+   "school_gate.webp"
+  ],
+  [
+   "生徒会室",
+   "council_room.webp"
   ],
   [
    "職員室",
-   "教室.webp"
+   "staff_room.webp"
+  ],
+  [
+   "教室",
+   "classroom.webp"
+  ],
+  [
+   "石浜",
+   "coast.webp"
+  ],
+  [
+   "海岸",
+   "coast.webp"
+  ],
+  [
+   "海沿い",
+   "coast_road.webp"
+  ],
+  [
+   "海",
+   "coast.webp"
+  ],
+  [
+   "自室",
+   "my_room.webp"
+  ],
+  [
+   "リビング",
+   "living_room.webp"
+  ],
+  [
+   "主人公の家",
+   "house_exterior.webp"
+  ],
+  [
+   "祖母の家",
+   "house_exterior.webp"
+  ],
+  [
+   "自宅",
+   "house_exterior.webp"
+  ],
+  [
+   "商店街",
+   "shopping_street.webp"
+  ],
+  [
+   "街並み",
+   "residential.webp"
+  ],
+  [
+   "住宅街",
+   "residential.webp"
+  ],
+  [
+   "神社",
+   "shrine.webp"
+  ],
+  [
+   "境内",
+   "shrine.webp"
+  ],
+  [
+   "廊下",
+   "corridor.webp"
   ],
   [
    "部室",
-   null
+   "corridor.webp"
+  ],
+  [
+   "公園",
+   "park.webp"
+  ],
+  [
+   "空き地",
+   "vacant_lot.webp"
+  ],
+  [
+   "夜空",
+   "night_sky.webp"
+  ],
+  [
+   "通学路",
+   "coast_road.webp"
+  ],
+  [
+   "帰り道",
+   "coast_road.webp"
+  ],
+  [
+   "帰宅途中",
+   "coast_road.webp"
+  ],
+  [
+   "屋上",
+   "rooftop.webp"
+  ],
+  [
+   "外階段",
+   "rooftop.webp"
+  ],
+  [
+   "駅",
+   "station.webp"
+  ],
+  [
+   "体育館",
+   "gym.webp"
+  ],
+  [
+   "体育倉庫",
+   "back_school.webp"
+  ],
+  [
+   "校舎裏",
+   "back_school.webp"
+  ],
+  [
+   "フェンス際",
+   "back_school.webp"
   ],
   [
    "校舎",
-   null
+   "ground.webp"
   ]
  ],
  "gradients": {
@@ -231,5 +251,5 @@
   "校庭": "court",
   "ジム": "gymhall"
  },
- "dir": "assets/extracted/bg/"
+ "dir": "assets/bg_new/"
 }

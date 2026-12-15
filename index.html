@@ -48,31 +48,32 @@ button{font-family:inherit;cursor:pointer;}
 /* ---------- game screen ---------- */
 #screen-game{position:fixed;inset:0;overflow:hidden;background:#101418;}
 #stage-scale{position:absolute;width:1280px;height:720px;left:50%;top:50%;transform:translate(-50%,-50%);transform-origin:center center;overflow:hidden;background:#000;box-shadow:0 0 60px rgba(0,0,0,.65);}
-#bg-layer{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity .5s;}
-#bg-grad{position:absolute;inset:0;background:linear-gradient(180deg,#aee3ff,#e8f7ff 55%,#cfe8c9);}
-#stage{position:absolute;inset:0;pointer-events:none;}
+#bg-layer{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity .5s;z-index:0;}
+#bg-grad{position:absolute;inset:0;background:linear-gradient(180deg,#aee3ff,#e8f7ff 55%,#cfe8c9);z-index:0;}
+#stage{position:absolute;inset:0;pointer-events:none;z-index:2;}
 .sprite{position:absolute;bottom:0;height:92%;transform:translateX(-50%);transition:filter .25s,left .35s,opacity .3s;filter:drop-shadow(0 0 6px rgba(0,0,0,.25));}
 .sprite.dim{filter:brightness(.62) drop-shadow(0 0 6px rgba(0,0,0,.25));}
 .sprite.mini{height:46%;bottom:24%;}
-#hud-date{position:absolute;top:0;left:0;background:linear-gradient(135deg,var(--season),var(--season-dark));color:#fff;padding:10px 64px 12px 16px;border-radius:0 0 18px 0;box-shadow:0 3px 10px rgba(0,0,0,.3);min-width:230px;}
+.sprite.leaving{opacity:0;}
+#hud-date{position:absolute;top:0;left:0;z-index:20;background:linear-gradient(135deg,var(--season),var(--season-dark));color:#fff;padding:10px 64px 12px 16px;border-radius:0 0 18px 0;box-shadow:0 3px 10px rgba(0,0,0,.3);min-width:230px;}
 #hud-date .d1{font-size:24px;font-weight:bold;line-height:1.15;}
 #hud-date .d2{font-size:20px;font-weight:bold;}
-#clock{position:absolute;top:8px;left:196px;width:86px;height:86px;background:#fff;border-radius:50%;box-shadow:0 3px 10px rgba(0,0,0,.35);}
-#hud-status{position:absolute;top:0;right:0;background:var(--panel);border-radius:0 0 0 18px;padding:10px 16px;display:flex;gap:16px;align-items:center;box-shadow:0 3px 10px rgba(0,0,0,.25);font-size:17px;}
+#clock{position:absolute;top:8px;left:196px;z-index:20;width:86px;height:86px;background:#fff;border-radius:50%;box-shadow:0 3px 10px rgba(0,0,0,.35);}
+#hud-status{position:absolute;top:0;right:0;z-index:20;background:var(--panel);border-radius:0 0 0 18px;padding:10px 16px;display:flex;gap:16px;align-items:center;box-shadow:0 3px 10px rgba(0,0,0,.25);font-size:17px;}
 #hud-status .money{background:#fff;border:2px solid #d7ccc8;border-radius:20px;padding:3px 14px;font-weight:bold;}
 #hud-status b{color:#a13d63;font-size:20px;}
-#bgm-label{position:absolute;top:64px;right:12px;background:rgba(38,50,56,.85);color:#eceff1;border-radius:26px;padding:6px 16px 6px 7px;font-size:15px;display:flex;gap:10px;align-items:center;max-width:340px;}
+#bgm-label{position:absolute;top:64px;right:12px;z-index:20;background:rgba(38,50,56,.85);color:#eceff1;border-radius:26px;padding:6px 16px 6px 7px;font-size:15px;display:flex;gap:10px;align-items:center;max-width:340px;}
 .record{width:46px;height:46px;flex:none;border-radius:50%;position:relative;background:repeating-radial-gradient(circle at center,#141414 0 2px,#2f2f2f 2px 3px,#141414 3px 5px);box-shadow:0 2px 8px rgba(0,0,0,.5),inset 0 0 0 2px #000;}
 .record-core{position:absolute;left:50%;top:50%;width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-radius:50%;background:var(--season);box-shadow:inset 0 0 0 3px rgba(255,255,255,.28);}
 .record-core::after{content:'';position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:#eceff1;}
 .record.spin{animation:spin 2.6s linear infinite;}
 @keyframes spin{to{transform:rotate(360deg)}}
-#textbox{position:absolute;left:3%;right:170px;bottom:18px;background:rgba(255,255,255,.96);border-radius:18px;min-height:148px;padding:30px 30px 18px;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer;}
+#textbox{position:absolute;left:3%;right:170px;bottom:18px;z-index:25;background:rgba(255,255,255,.96);border-radius:18px;min-height:148px;padding:30px 30px 18px;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer;}
 #nameplate{position:absolute;top:-20px;left:22px;color:#fff;font-weight:bold;font-size:19px;padding:7px 30px;border-radius:20px;background:#78909c;box-shadow:0 2px 6px rgba(0,0,0,.3);display:none;}
 #msg{font-size:19px;line-height:1.75;white-space:pre-wrap;min-height:100px;}
 #next-mark{position:absolute;right:22px;bottom:10px;color:#f9a825;font-size:20px;animation:bob 1s infinite;display:none;}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
-#side-btns{position:absolute;right:18px;bottom:18px;display:flex;flex-direction:column;gap:9px;}
+#side-btns{position:absolute;right:18px;bottom:18px;display:flex;flex-direction:column;gap:9px;z-index:25;}
 #side-btns button{width:132px;padding:11px 0;font-size:16px;border-radius:11px;border:2px solid #b0bec5;background:rgba(255,255,255,.94);color:#37474f;}
 #side-btns button.on{background:#ffe082;}
 #choice-layer{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(10,20,30,.35);z-index:30;}
@@ -556,9 +557,17 @@ function sceneIdOf(bgText, phase){
   return r.img ? 'img:' + r.img : 'grad:' + r.grad;
 }
 let bgToken = 0;
+const PHASE_TINT = { // 時間帯の色調フィルター（画像・グラデーション双方に適用）
+  morning: 'brightness(1.06) saturate(1.08)',
+  noon: '',
+  after: 'sepia(.32) hue-rotate(-10deg) brightness(.97) saturate(1.05)',
+  night: 'brightness(.6) hue-rotate(6deg) saturate(.82)',
+};
 function setBg(bgText, phase){
   const r = resolveBg(bgText, phase);
   const layer = $('#bg-layer'), grad = $('#bg-grad');
+  const tint = PHASE_TINT[phase] || '';
+  layer.style.filter = tint; grad.style.filter = tint;
   const token = ++bgToken;
   if (r.img){
     const im = new Image();
@@ -607,6 +616,7 @@ function renderStage(activeKey){
     img.classList.toggle('dim', !!activeKey && ck !== activeKey);
   });
   Array.from(stage.querySelectorAll('img')).forEach(img => {
+    if (img.classList.contains('leaving')) return; // 退場フェード中の画像は触らない
     if (!stageState.chars.includes(img.dataset.char)) img.remove();
   });
 }
@@ -620,6 +630,21 @@ function showChar(charKey, costume, expr, active){
   if (img){ img.src = p; img.classList.toggle('mini', charKey === 'mini'); if (active) img.classList.remove('dim'); }
 }
 function clearStage(){ stageState.chars = []; $('#stage').innerHTML = ''; if (typeof Player !== 'undefined') Player.sceneKey = null; }
+/* 退場タグ（[退場：名前]）: シナリオ側タグで指定されたキャラをその場でフェードアウトさせる */
+function exitCharByName(name){
+  const ck = SPEAKER_CHAR[name] || SPEAKER_SUB[name] || (name === 'ミニ油谷' ? 'mini' : null);
+  if (!ck) return;
+  const i = stageState.chars.indexOf(ck);
+  if (i < 0) return; // ステージにいないキャラの退場は無害な no-op
+  stageState.chars.splice(i, 1);
+  const img = $('#stage').querySelector(`img[data-char="${ck}"]`);
+  if (img){ img.classList.add('leaving'); setTimeout(() => img.remove(), 360); }
+  renderStage(undefined);
+}
+function applyExits(names){
+  if (!names || !names.length) return;
+  for (const n of names) exitCharByName(n);
+}
 
 /* ---------------- ノベルプレイヤー ---------------- */
 const Player = {
@@ -716,7 +741,7 @@ function lineToDisplay(line, ev, slotCtx){
   let charKey = SPEAKER_CHAR[sp] || null;
   let subKey = SPEAKER_SUB[sp] || null;
   if (sp === 'ミニ油谷') charKey = 'mini';
-  return { speaker: sp, text, charKey: charKey || subKey, isSub: !!subKey, expr: line.expr || 'normal', bg: line.bg };
+  return { speaker: sp, text, charKey: charKey || subKey, isSub: !!subKey, expr: line.expr || 'normal', bg: line.bg, exit: line.exit || null };
 }
 function typewrite(text){
   return new Promise(res => {
@@ -831,6 +856,7 @@ async function playLines(lines, ev, slotCtx){
     const disp = lineToDisplay(raw, ev, slotCtx);
     if (!disp) continue;
     await showLine(disp, ev);
+    if (disp.exit) applyExits(disp.exit); // その行を読み終えた時点で退場タグを適用
     if (!Player.playing) return;
   }
 }

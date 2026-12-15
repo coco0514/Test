@@ -128,4 +128,4 @@
 
 ## 軽量版zip
 
-- ~/workspace/proactivity/takibi_game_prologue_light.zip を新しい内容で再作成（トップフォルダ takibi_game_light/ 構成）。立ち絵・ミニ油谷は WebP 化、BGM は 128kbps 再エンコード、背景は実ファイル9点を含む。作業用の中間JSON（events_full 等）は同梱しない。
+- ~/workspace/proactivity/takibi_game_prologue_light.zip を新しい内容で再作成（58MB、トップフォルダ takibi_game_light/ 構成、ファイル267点）。立ち絵195点・ミニ油谷・タイトルキービジュアルは WebP 化、BGM は 128kbps 再エンコード、背景は実ファイル9点を含む。作業用の中間JSON（events_full 等）は同梱しない。zip 内の index.html に MQTT 実装が含まれ、PeerJS の残存がないことを確認済み。
