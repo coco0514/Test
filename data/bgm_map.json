@@ -62,5 +62,9 @@
  "ex_date": {
   "file": "assets/extracted/bgm/date.m4a",
   "title": "（抽出BGM）date"
+ },
+ "ex_night": {
+  "file": "assets/extracted/bgm/night.m4a",
+  "title": "展望書庫にて"
  }
 }
