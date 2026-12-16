@@ -353,10 +353,7 @@
     "speaker": "川北先生",
     "text": "転校生を紹介する。……じゃ、どうぞ。",
     "expr": "normal",
-    "bg": "classroom",
-    "exit": [
-     "川北先生"
-    ]
+    "bg": "classroom"
    },
    {
     "speaker": "地の文",
@@ -393,7 +390,10 @@
     "speaker": "川北先生",
     "text": "……はい、よろしくね。じゃ、席は……あそこ、窓際の空いてるやつ。",
     "expr": "normal",
-    "bg": "classroom"
+    "bg": "classroom",
+    "exit": [
+     "川北先生"
+    ]
    },
    {
     "speaker": "主人公",
@@ -429,7 +429,10 @@
     "speaker": "川北先生",
     "text": "……まあ、町の名前だしね。席は窓際の空いてるやつ。",
     "expr": "normal",
-    "bg": "classroom"
+    "bg": "classroom",
+    "exit": [
+     "川北先生"
+    ]
    },
    {
     "speaker": "主人公",
@@ -459,7 +462,10 @@
     "speaker": "川北先生",
     "text": "……はいはい。席は窓際の空いてるやつね。",
     "expr": "normal",
-    "bg": "classroom"
+    "bg": "classroom",
+    "exit": [
+     "川北先生"
+    ]
    },
    {
     "speaker": "主人公",
@@ -721,7 +727,14 @@
    "BGM": "日常、穏やか"
   },
   "notes_field": "",
-  "source_file": "revised-vol01-opening-first-meetings.md"
+  "source_file": "revised-vol01-opening-first-meetings.md",
+  "cond": {
+   "dateFrom": "6/1",
+   "dateTo": "6/1",
+   "phases": [
+    "morning"
+   ]
+  }
  },
  {
   "id": "A_FIRST",
@@ -1059,7 +1072,23 @@
    "BGM": "日常、コミカル"
   },
   "notes_field": "",
-  "source_file": "revised-vol01-opening-first-meetings.md"
+  "source_file": "revised-vol01-opening-first-meetings.md",
+  "cond": {
+   "months": [
+    6
+   ],
+   "jun": "上旬",
+   "actions": [
+    "home"
+   ],
+   "notMet": [
+    "karen"
+   ],
+   "phases": [
+    "after",
+    "noon"
+   ]
+  }
  },
  {
   "id": "B_FIRST",
@@ -1352,7 +1381,19 @@
    "BGM": "日常、静か"
   },
   "notes_field": "",
-  "source_file": "revised-vol01-opening-first-meetings.md"
+  "source_file": "revised-vol01-opening-first-meetings.md",
+  "cond": {
+   "months": [
+    6
+   ],
+   "jun": "上旬",
+   "notMet": [
+    "maria"
+   ],
+   "actions": [
+    "library"
+   ]
+  }
  },
  {
   "id": "C_FIRST",
@@ -1607,7 +1648,22 @@
    "BGM": "日常、スポーティ"
   },
   "notes_field": "",
-  "source_file": "revised-vol01-opening-first-meetings.md"
+  "source_file": "revised-vol01-opening-first-meetings.md",
+  "cond": {
+   "months": [
+    6
+   ],
+   "week": 3,
+   "notMet": [
+    "natsu"
+   ],
+   "actions": [
+    "tennis"
+   ],
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "D_FIRST",
@@ -1903,7 +1959,25 @@
    "BGM": "日常、穏やか"
   },
   "notes_field": "",
-  "source_file": "revised-vol01-opening-first-meetings.md"
+  "source_file": "revised-vol01-opening-first-meetings.md",
+  "cond": {
+   "months": [
+    6
+   ],
+   "jun": "上旬",
+   "notMet": [
+    "mashiro"
+   ],
+   "phases": [
+    "after"
+   ],
+   "actions": [
+    "home"
+   ],
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "E_FIRST",
@@ -2193,7 +2267,19 @@
    "BGM": "日常、穏やか"
   },
   "notes_field": "",
-  "source_file": "revised-vol01-opening-first-meetings.md"
+  "source_file": "revised-vol01-opening-first-meetings.md",
+  "cond": {
+   "months": [
+    6
+   ],
+   "week": 3,
+   "notMet": [
+    "rin"
+   ],
+   "actions": [
+    "keion"
+   ]
+  }
  },
  {
   "id": "A_RANK_01",
@@ -2590,7 +2676,15 @@
    "BGM": "日常"
   },
   "notes_field": "",
-  "source_file": "revised-vol02-karen-rank.md"
+  "source_file": "revised-vol02-karen-rank.md",
+  "cond": {
+   "flags": [
+    "A_FIRST"
+   ],
+   "actions": [
+    "visit"
+   ]
+  }
  },
  {
   "id": "A_RANK_02",
@@ -2963,7 +3057,15 @@
    "BGM": "日常、穏やか"
   },
   "notes_field": "",
-  "source_file": "revised-vol02-karen-rank.md"
+  "source_file": "revised-vol02-karen-rank.md",
+  "cond": {
+   "flags": [
+    "A_RANK_01"
+   ],
+   "actions": [
+    "visit"
+   ]
+  }
  },
  {
   "id": "B_RANK_01",
@@ -3286,7 +3388,16 @@
    "BGM": "日常、静か"
   },
   "notes_field": "",
-  "source_file": "revised-vol03-maria-rank.md"
+  "source_file": "revised-vol03-maria-rank.md",
+  "cond": {
+   "flags": [
+    "B_FIRST"
+   ],
+   "actions": [
+    "library",
+    "visit"
+   ]
+  }
  },
  {
   "id": "B_RANK_02",
@@ -3660,7 +3771,12 @@
    "BGM": "日常"
   },
   "notes_field": "",
-  "source_file": "revised-vol03-maria-rank.md"
+  "source_file": "revised-vol03-maria-rank.md",
+  "cond": {
+   "flags": [
+    "B_RANK_01"
+   ]
+  }
  },
  {
   "id": "C_RANK_01",
@@ -4047,7 +4163,24 @@
    "BGM": "日常、スポーティ"
   },
   "notes_field": "",
-  "source_file": "revised-vol04-natsu-rank.md"
+  "source_file": "revised-vol04-natsu-rank.md",
+  "cond": {
+   "flags": [
+    "C_FIRST"
+   ],
+   "actions": [
+    "tennis",
+    "visit"
+   ],
+   "weekdays": [
+    "月",
+    "水",
+    "金"
+   ],
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "C_RANK_02",
@@ -4422,7 +4555,13 @@
    "BGM": "日常、賑やか"
   },
   "notes_field": "",
-  "source_file": "revised-vol04-natsu-rank.md"
+  "source_file": "revised-vol04-natsu-rank.md",
+  "cond": {
+   "rankMin": 1,
+   "actions": [
+    "baito"
+   ]
+  }
  },
  {
   "id": "D_RANK_01",
@@ -4795,7 +4934,18 @@
    "BGM": "日常、穏やか"
   },
   "notes_field": "",
-  "source_file": "revised-vol05-mashiro-rank.md"
+  "source_file": "revised-vol05-mashiro-rank.md",
+  "cond": {
+   "flags": [
+    "D_FIRST"
+   ],
+   "actions": [
+    "visit"
+   ],
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "D_RANK_02",
@@ -5147,7 +5297,18 @@
    "BGM": "日常、穏やか"
   },
   "notes_field": "",
-  "source_file": "revised-vol05-mashiro-rank.md"
+  "source_file": "revised-vol05-mashiro-rank.md",
+  "cond": {
+   "flags": [
+    "D_RANK_01"
+   ],
+   "actions": [
+    "visit"
+   ],
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "E_RANK_01",
@@ -5562,7 +5723,12 @@
    "BGM": "日常、穏やか"
   },
   "notes_field": "",
-  "source_file": "revised-vol06-rin-rank.md"
+  "source_file": "revised-vol06-rin-rank.md",
+  "cond": {
+   "flags": [
+    "E_FIRST"
+   ]
+  }
  },
  {
   "id": "E_RANK_02",
@@ -5944,7 +6110,20 @@
    "BGM": "日常、穏やか"
   },
   "notes_field": "",
-  "source_file": "revised-vol06-rin-rank.md"
+  "source_file": "revised-vol06-rin-rank.md",
+  "cond": {
+   "flags": [
+    "E_RANK_01"
+   ],
+   "actions": [
+    "keion"
+   ],
+   "weekdays": [
+    "火",
+    "木",
+    "土"
+   ]
+  }
  },
  {
   "id": "FLOW_TANABATA_PRE1",
@@ -6114,7 +6293,14 @@
    "BGM": "日常、コミカル"
   },
   "notes_field": "",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "dateFrom": "7/3",
+   "dateTo": "7/3",
+   "phases": [
+    "noon"
+   ]
+  }
  },
  {
   "id": "FLOW_TANABATA_PRE2",
@@ -6272,7 +6458,14 @@
    "BGM": "日常、穏やか"
   },
   "notes_field": "",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "dateFrom": "7/6",
+   "dateTo": "7/6",
+   "phases": [
+    "after"
+   ]
+  }
  },
  {
   "id": "A_TANABATA",
@@ -6883,7 +7076,18 @@
    "BGM": "日常、穏やか"
   },
   "notes_field": "",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "dateFrom": "7/7",
+   "dateTo": "7/7",
+   "phases": [
+    "after",
+    "noon"
+   ],
+   "met": [
+    "karen"
+   ]
+  }
  },
  {
   "id": "B_TANABATA",
@@ -7251,7 +7455,21 @@
    "BGM": "日常、静か"
   },
   "notes_field": "",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "dateFrom": "7/7",
+   "dateTo": "7/7",
+   "phases": [
+    "after",
+    "noon"
+   ],
+   "met": [
+    "maria"
+   ],
+   "actions": [
+    "library"
+   ]
+  }
  },
  {
   "id": "C_TANABATA",
@@ -7750,7 +7968,17 @@
    "BGM": "日常、コミカル"
   },
   "notes_field": "",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "dateFrom": "7/7",
+   "dateTo": "7/7",
+   "phases": [
+    "noon"
+   ],
+   "met": [
+    "natsu"
+   ]
+  }
  },
  {
   "id": "D_TANABATA",
@@ -8106,7 +8334,20 @@
    "BGM": "日常、穏やか"
   },
   "notes_field": "",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "dateFrom": "7/7",
+   "dateTo": "7/7",
+   "phases": [
+    "after"
+   ],
+   "met": [
+    "mashiro"
+   ],
+   "actions": [
+    "home"
+   ]
+  }
  },
  {
   "id": "E_TANABATA",
@@ -8615,7 +8856,18 @@
    "BGM": "日常、穏やか"
   },
   "notes_field": "",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "dateFrom": "7/7",
+   "dateTo": "7/7",
+   "phases": [
+    "after",
+    "noon"
+   ],
+   "met": [
+    "rin"
+   ]
+  }
  },
  {
   "id": "FLOW_TANABATA_POST1",
@@ -8758,7 +9010,14 @@
    "BGM": "日常"
   },
   "notes_field": "",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "dateFrom": "7/8",
+   "dateTo": "7/8",
+   "phases": [
+    "noon"
+   ]
+  }
  },
  {
   "id": "FLOW_EXAM1_PRE1",
@@ -8931,7 +9190,17 @@
    "BGM": "日常、コミカル"
   },
   "notes_field": "",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "periods": [
+    "試験一週間前"
+   ],
+   "dateFrom": "7/13",
+   "dateTo": "7/13",
+   "phases": [
+    "noon"
+   ]
+  }
  },
  {
   "id": "FLOW_EXAM1_PRE2",
@@ -9107,7 +9376,20 @@
    "BGM": "日常"
   },
   "notes_field": "",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "periods": [
+    "試験4日前"
+   ],
+   "dateFrom": "7/16",
+   "dateTo": "7/16",
+   "phases": [
+    "after"
+   ],
+   "flags": [
+    "FLOW_EXAM_BUZZ"
+   ]
+  }
  },
  {
   "id": "FLOW_EXAM1_STUDY",
@@ -9500,7 +9782,21 @@
    "BGM": "日常、穏やか、コミカル"
   },
   "notes_field": "",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "dateFrom": "7/17",
+   "dateTo": "7/17",
+   "phases": [
+    "after",
+    "pm"
+   ],
+   "periods": [
+    "試験前日"
+   ],
+   "flags": [
+    "FLOW_EXAM1_PRE2"
+   ]
+  }
  },
  {
   "id": "FLOW_EXAM1_POST1",
@@ -9649,7 +9945,14 @@
    "BGM": "日常、コミカル"
   },
   "notes_field": "",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "periods": [
+    "夏休み"
+   ],
+   "dateFrom": "7/21",
+   "dateTo": "7/21"
+  }
  },
  {
   "id": "FLOW_FEST_PRE1",
@@ -9804,7 +10107,14 @@
    "BGM": "日常、コミカル"
   },
   "notes_field": "",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "dateFrom": "7/24",
+   "dateTo": "7/24",
+   "phases": [
+    "night"
+   ]
+  }
  },
  {
   "id": "FLOW_FEST_PRE2",
@@ -9972,7 +10282,14 @@
    "BGM": "日常、穏やか"
   },
   "notes_field": "",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "dateFrom": "7/30",
+   "dateTo": "7/30",
+   "phases": [
+    "after"
+   ]
+  }
  },
  {
   "id": "FLOW_FEST_GROUP",
@@ -10423,7 +10740,17 @@
    "BGM": "日常、コミカル、穏やか"
   },
   "notes_field": "個別イベントへの接続注記：- A_SUMMER_FESTIVAL（カレン）：解散後、屋台通りの静かな方へ向かったカレンを追う形で接続する。個別イベント前段の誘い場面（イオソでの誘いと翌日の返事）と待ち合わせ場面は省略し、綿あめ・射的以降の本文をそのまま使用する。カレンの浴衣への第一声の反応は本シーンで済ませているため、個別イベント側の浴衣の選択肢は「改めて二人きりで見た感想」として読む。- B_SUMMER_FESTIVAL（マリア）：解散後、金魚すくいの屋台へ向かったマリアに合流する形で接続する。前段の誘い場面（図書室での誘いと見回り交代の報告）は省略する。マリアが「客として来た」ことは本シーンで明示済みのため、個別イベント本文の金魚すくい以降をそのまま使用する。- C_SUMMER_FESTIVAL（ナツ）：解散後、輪投げの屋台へ向かったナツに合流する形で接続する。前段の誘い場面（居酒屋／教室での誘い）は省略する。ナツが私服で来た経緯は本シーンと FLOW_FEST_PRE1 で描かれているため、個別イベント冒頭の「浴衣じゃないんだな」のやり取りは短縮してよい。- D_SUMMER_FESTIVAL（マシロ）：解散後、境内の隅の石段に座るマシロの隣に行く形で接続する。前段の誘い場面（帰宅途中の公園での誘い）は省略する。マシロが祭りに来た理由は、本シーンでは「皆で行くから」としているため、個別イベントの待ち合わせ場面のセリフは本シーンに合わせて読み替える。- E_SUMMER_FESTIVAL（リン）：解散後、祭囃子の演奏場所へ向かったリンに合流する形で接続する。前段の誘い場面（教室での誘い）は省略する。迷子の子供の場面以降の本文をそのまま使用する。- いずれの個別イベントにも進まなかった場合は、油谷・篠原と合流して花火を見る共通エンド（新規の短い場面を実装側で用意するか、FLOW_FEST_POST1 へ直行する）とする。---",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "dateFrom": "7/31",
+   "dateTo": "7/31",
+   "phases": [
+    "after"
+   ],
+   "flags": [
+    "FLOW_FEST_MEETING"
+   ]
+  }
  },
  {
   "id": "A_SUMMER_FESTIVAL",
@@ -11891,7 +12218,18 @@
    "BGM": "日常、コミカル、恋愛"
   },
   "notes_field": "",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "dateFrom": "7/31",
+   "dateTo": "7/31",
+   "phases": [
+    "after",
+    "night"
+   ],
+   "met": [
+    "karen"
+   ]
+  }
  },
  {
   "id": "B_SUMMER_FESTIVAL",
@@ -12527,7 +12865,18 @@
    "BGM": "日常、コミカル、恋愛"
   },
   "notes_field": "",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "dateFrom": "7/31",
+   "dateTo": "7/31",
+   "phases": [
+    "after",
+    "night"
+   ],
+   "met": [
+    "maria"
+   ]
+  }
  },
  {
   "id": "C_SUMMER_FESTIVAL",
@@ -13215,7 +13564,18 @@
    "BGM": "日常、コミカル、恋愛"
   },
   "notes_field": "",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "dateFrom": "7/31",
+   "dateTo": "7/31",
+   "phases": [
+    "after",
+    "night"
+   ],
+   "met": [
+    "natsu"
+   ]
+  }
  },
  {
   "id": "D_SUMMER_FESTIVAL",
@@ -13859,7 +14219,18 @@
    "BGM": "日常、コミカル、恋愛"
   },
   "notes_field": "",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "dateFrom": "7/31",
+   "dateTo": "7/31",
+   "phases": [
+    "after",
+    "night"
+   ],
+   "met": [
+    "mashiro"
+   ]
+  }
  },
  {
   "id": "E_SUMMER_FESTIVAL",
@@ -14492,7 +14863,18 @@
    "BGM": "日常、穏やか、恋愛"
   },
   "notes_field": "",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "dateFrom": "7/31",
+   "dateTo": "7/31",
+   "phases": [
+    "after",
+    "night"
+   ],
+   "met": [
+    "rin"
+   ]
+  }
  },
  {
   "id": "RESCUE_FEST",
@@ -14899,7 +15281,18 @@
    "BGM": "日常、コミカル／花火の場面は穏やか"
   },
   "notes_field": "",
-  "source_file": "vol07-summer-integrated.md"
+  "source_file": "vol07-summer-integrated.md",
+  "cond": {
+   "dateFrom": "7/31",
+   "dateTo": "7/31",
+   "phases": [
+    "night"
+   ],
+   "flags": [
+    "E_SUMMER_FESTIVAL",
+    "FLOW_FEST_GROUP"
+   ]
+  }
  },
  {
   "id": "CLASS_01",
@@ -15029,7 +15422,13 @@
    "BGM": "日常"
   },
   "notes_field": "制作メモ：試験に出る知識＝「水は（1気圧では）100℃で沸騰する」。対応問題は EXAM1_Q1。---## EVENT",
-  "source_file": "revised-vol16-lessons-exams.md"
+  "source_file": "revised-vol16-lessons-exams.md",
+  "cond": {
+   "months": [
+    7
+   ],
+   "jun": "上旬"
+  }
  },
  {
   "id": "CLASS_02",
@@ -15159,7 +15558,13 @@
    "BGM": "日常、コミカル"
   },
   "notes_field": "制作メモ：試験に出る知識＝「日本で一番長い川は信濃川」。対応問題は EXAM1_Q2。---## EVENT",
-  "source_file": "revised-vol16-lessons-exams.md"
+  "source_file": "revised-vol16-lessons-exams.md",
+  "cond": {
+   "months": [
+    7
+   ],
+   "jun": "上旬"
+  }
  },
  {
   "id": "CLASS_03",
@@ -15295,7 +15700,13 @@
    "BGM": "日常"
   },
   "notes_field": "制作メモ：試験に出る知識＝「三角形の内角の和は180度」。対応問題は EXAM1_Q3。---## 第1回試験 問題（7月20日・期末試験）### EXAM1_Q1（対応授業：CLASS_01）[背景：classroom] / 問題文：ある三角形の2つの角が60度と70度だった。残りの1つの角は何度か。 / 正解：B---## EVENT",
-  "source_file": "revised-vol16-lessons-exams.md"
+  "source_file": "revised-vol16-lessons-exams.md",
+  "cond": {
+   "months": [
+    7
+   ],
+   "jun": "中旬"
+  }
  },
  {
   "id": "EXAM_DAY_01",
@@ -15356,12 +15767,6 @@
     "bg": "classroom"
    },
    {
-    "speaker": "注記",
-    "text": "【セクション】本文（結果・3問正解）",
-    "expr": "normal",
-    "bg": "classroom"
-   },
-   {
     "speaker": "地の文",
     "text": "答案を出し終えたとき、手応えがあった。",
     "expr": "normal",
@@ -15394,12 +15799,6 @@
    {
     "speaker": "地の文",
     "text": "主人公の内心：（勉強しておいてよかった。素直に、そう思えた。）",
-    "expr": "normal",
-    "bg": "classroom"
-   },
-   {
-    "speaker": "注記",
-    "text": "【セクション】本文（結果・2問正解）",
     "expr": "normal",
     "bg": "classroom"
    },
@@ -15443,12 +15842,6 @@
     "bg": "classroom"
    },
    {
-    "speaker": "注記",
-    "text": "【セクション】本文（結果・1問正解）",
-    "expr": "normal",
-    "bg": "classroom"
-   },
-   {
     "speaker": "地の文",
     "text": "ペンを置いたとき、ため息が出た。",
     "expr": "normal",
@@ -15478,12 +15871,6 @@
    {
     "speaker": "油谷",
     "text": "まあ、夏休みに取り返せばいいって。な？",
-    "expr": "normal",
-    "bg": "classroom"
-   },
-   {
-    "speaker": "注記",
-    "text": "【セクション】本文（結果・0問正解）",
     "expr": "normal",
     "bg": "classroom"
    },
@@ -15551,7 +15938,11 @@
    "BGM": "日常、緊張感"
   },
   "notes_field": "",
-  "source_file": "revised-vol16-lessons-exams.md"
+  "source_file": "revised-vol16-lessons-exams.md",
+  "cond": {
+   "dateFrom": "7/20",
+   "dateTo": "7/20"
+  }
  },
  {
   "id": "EXAM1_Q1",
@@ -15634,7 +16025,15 @@
    "正解": "C"
   },
   "notes_field": "",
-  "source_file": "revised-vol16-lessons-exams.md"
+  "source_file": "revised-vol16-lessons-exams.md",
+  "cond": {
+   "dateFrom": "7/20",
+   "dateTo": "7/20",
+   "flags": [
+    "EXAM_DAY_01",
+    "CLASS_01"
+   ]
+  }
  },
  {
   "id": "EXAM1_Q2",
@@ -15717,7 +16116,15 @@
    "正解": "B"
   },
   "notes_field": "",
-  "source_file": "revised-vol16-lessons-exams.md"
+  "source_file": "revised-vol16-lessons-exams.md",
+  "cond": {
+   "dateFrom": "7/20",
+   "dateTo": "7/20",
+   "flags": [
+    "EXAM_DAY_01",
+    "CLASS_02"
+   ]
+  }
  },
  {
   "id": "EXAM1_Q3",
@@ -15800,7 +16207,15 @@
    "正解": "B"
   },
   "notes_field": "",
-  "source_file": "revised-vol16-lessons-exams.md"
+  "source_file": "revised-vol16-lessons-exams.md",
+  "cond": {
+   "dateFrom": "7/20",
+   "dateTo": "7/20",
+   "flags": [
+    "EXAM_DAY_01",
+    "CLASS_03"
+   ]
+  }
  },
  {
   "id": "TUT_00",
@@ -15860,7 +16275,12 @@
    "発生条件": "OP_001終了後、自動発生（チュートリアル全体の導入）"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "flags": [
+    "OP_001"
+   ]
+  }
  },
  {
   "id": "TUT_01",
@@ -15927,7 +16347,12 @@
    "説明項目": "週間予定の設定方法"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "flags": [
+    "TUT_00"
+   ]
+  }
  },
  {
   "id": "TUT_02",
@@ -15988,7 +16413,12 @@
    "説明項目": "放課後の行動の種類"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "flags": [
+    "TUT_01"
+   ]
+  }
  },
  {
   "id": "TUT_03",
@@ -16055,7 +16485,12 @@
    "説明項目": "能力値（学力／魅力／勇気）"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "flags": [
+    "TUT_02"
+   ]
+  }
  },
  {
   "id": "TUT_04",
@@ -16122,7 +16557,12 @@
    "説明項目": "所持金とアルバイト"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "flags": [
+    "TUT_03"
+   ]
+  }
  },
  {
   "id": "TUT_05",
@@ -16189,7 +16629,12 @@
    "説明項目": "ヒロインとの出会い方"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "flags": [
+    "TUT_04"
+   ]
+  }
  },
  {
   "id": "TUT_06",
@@ -16256,7 +16701,12 @@
    "説明項目": "好感度（非公開）と関係ランク Rank 1〜10"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "flags": [
+    "TUT_05"
+   ]
+  }
  },
  {
   "id": "TUT_07",
@@ -16323,7 +16773,12 @@
    "説明項目": "ランクアップイベントの発生"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "flags": [
+    "TUT_06"
+   ]
+  }
  },
  {
   "id": "TUT_08",
@@ -16396,7 +16851,12 @@
    "説明項目": "他プレイヤーとの競合と抽選"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "flags": [
+    "TUT_07"
+   ]
+  }
  },
  {
   "id": "TUT_09",
@@ -16457,7 +16917,12 @@
    "説明項目": "イオソでの買い物とプレゼント"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "flags": [
+    "TUT_08"
+   ]
+  }
  },
  {
   "id": "TUT_10",
@@ -16518,7 +16983,12 @@
    "説明項目": "デートの約束と発生"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "flags": [
+    "TUT_09"
+   ]
+  }
  },
  {
   "id": "TUT_11",
@@ -16591,7 +17061,12 @@
    "説明項目": "3月9日の告白"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "flags": [
+    "TUT_10"
+   ]
+  }
  },
  {
   "id": "TUT_12",
@@ -16664,7 +17139,12 @@
    "説明項目": "最終得点と順位"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "flags": [
+    "TUT_11"
+   ]
+  }
  },
  {
   "id": "RIVAL_INTRO_01",
@@ -16788,7 +17268,17 @@
    "発生条件": "6月上旬、朝の教室。ライバル未接触の場合に1回のみ。"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "months": [
+    6
+   ],
+   "jun": "上旬",
+   "phases": [
+    "morning"
+   ],
+   "once": true
+  }
  },
  {
   "id": "RIVAL_INTRO_02",
@@ -16902,7 +17392,19 @@
    "発生条件": "6月中旬以降の朝、登校時。RIVAL_INTRO_01発生済みの場合に低確率で発生。"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "months": [
+    6
+   ],
+   "jun": "中旬",
+   "phases": [
+    "morning"
+   ],
+   "flags": [
+    "RIVAL_INTRO_01"
+   ]
+  }
  },
  {
   "id": "RIVAL_A_WIN",
@@ -18185,7 +18687,13 @@
    "発生条件": "部活（軽音楽部／テニス部）の活動日に、ライバルと同じ部活を選択している場合に低確率で発生。"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "actions": [
+    "keion",
+    "tennis"
+   ]
+  }
  },
  {
   "id": "RIVAL_ACT_LIBRARY",
@@ -18275,7 +18783,12 @@
    "発生条件": "図書室で勉強を選択した日、ライバルも同じ行動を選んでいた場合に低確率で発生。"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "actions": [
+    "library"
+   ]
+  }
  },
  {
   "id": "RIVAL_ACT_IOSO",
@@ -18365,110 +18878,13 @@
    "発生条件": "デパート「イオソ」で買い物を選択した日、ライバルも同じ行動を選んでいた場合に低確率で発生。"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
- },
- {
-  "id": "RIVAL_ACT_BAITO",
-  "name": "居酒屋バイトで鉢合わせ",
-  "type": "",
-  "date": "",
-  "conditions": "居酒屋「大衆居酒屋 酔ってきな」でアルバイトを選択した日、ライバルが客として来店した場合に低確率で発生。",
-  "cast": "",
-  "background": "izakaya",
-  "bgm": "",
-  "lines": [
-   {
-    "speaker": "地の文",
-    "text": "バイト中。『酔ってきな』の暖簾をくぐって入ってきた客を見て、思わず声が出た。",
-    "expr": "normal",
-    "bg": "izakaya"
-   },
-   {
-    "speaker": "主人公",
-    "text": "いらっしゃいませ……って、お前か。",
-    "expr": "normal",
-    "bg": "izakaya"
-   },
-   {
-    "speaker": "（ライバル名）",
-    "text": "やあ。バイト姿、似合ってるね。",
-    "expr": "normal",
-    "bg": "izakaya"
-   },
-   {
-    "speaker": "（ライバル名）",
-    "text": "この店、転校生の間で評判なんだ。美味しいし、店員さんが面白いって。",
-    "expr": "normal",
-    "bg": "izakaya"
-   },
-   {
-    "speaker": "地の文",
-    "text": "主人公の内心：（店員さんって、ナツのことか、俺のことか……。）",
-    "expr": "normal",
-    "bg": "izakaya"
-   },
-   {
-    "speaker": "（ライバル名）",
-    "text": "おすすめは？　バイトの君に聞くのが一番だと思うんだけど。",
-    "expr": "normal",
-    "bg": "izakaya"
-   },
-   {
-    "speaker": "主人公",
-    "text": "唐揚げだな。……二段は出てこないけど。",
-    "expr": "normal",
-    "bg": "izakaya"
-   },
-   {
-    "speaker": "（ライバル名）",
-    "text": "はは、注文するよ。あと……これ、差し入れ。厨房の人にも、どうぞ。",
-    "expr": "normal",
-    "bg": "izakaya"
-   },
-   {
-    "speaker": "地の文",
-    "text": "彼は小さな袋を置いた。中身は、店のスタッフ向けのお菓子だった。",
-    "expr": "normal",
-    "bg": "izakaya"
-   },
-   {
-    "speaker": "ナツ",
-    "text": "お、気が利くじゃん！　ありがとね！",
-    "expr": "normal",
-    "bg": "izakaya",
-    "exit": [
-     "ナツ"
-    ]
-   },
-   {
-    "speaker": "（ライバル名）",
-    "text": "働く人は応援したくなるから。……特に、頑張ってる人ほどね。",
-    "expr": "normal",
-    "bg": "izakaya"
-   },
-   {
-    "speaker": "地の文",
-    "text": "主人公の内心：（客として来て、差し入れまでして……。抜け目のないやつだ。）",
-    "expr": "normal",
-    "bg": "izakaya"
-   }
-  ],
-  "choices": [],
-  "rewards": "勇気＋1、所持金は通常バイト分",
-  "flags": [
-   "RIVAL_BAITO_ONCE---"
-  ],
-  "flags_canonical": [
-   "RIVAL_BAITO_ONCE---"
-  ],
-  "flags_raw": "RIVAL_BAITO_ONCE---",
-  "followups": "",
-  "fields": {
-   "イベントID": "RIVAL_ACT_BAITO",
-   "発生条件": "居酒屋「大衆居酒屋 酔ってきな」でアルバイトを選択した日、ライバルが客として来店した場合に低確率で発生。"
-  },
-  "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "actions": [
+    "shop",
+    "home"
+   ]
+  }
  },
  {
   "id": "RUMOR_E1",
@@ -18537,7 +18953,12 @@
    "発生条件": "序盤の朝。いずれかのライバルが（対象ヒロイン名）と親しくなっている場合。"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "phases": [
+    "morning"
+   ]
+  }
  },
  {
   "id": "RUMOR_E2",
@@ -18609,7 +19030,12 @@
    "発生条件": "序盤の朝。複数のライバルが（対象ヒロイン名）を巡って競合している場合。"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "phases": [
+    "morning"
+   ]
+  }
  },
  {
   "id": "RUMOR_E3",
@@ -18684,7 +19110,12 @@
    "発生条件": "序盤の朝。いずれかのライバルが（対象ヒロイン名）へのアプローチで手痛く玉砕した場合。"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "phases": [
+    "morning"
+   ]
+  }
  },
  {
   "id": "RUMOR_E4",
@@ -18756,7 +19187,12 @@
    "発生条件": "序盤の朝。いずれかのライバルと（対象ヒロイン名）の距離が早くも近づいている場合（早期の行事イベント等で進展した場合）。"
   },
   "notes_field": "",
-  "source_file": "revised-vol17-system-scenes.md"
+  "source_file": "revised-vol17-system-scenes.md",
+  "cond": {
+   "phases": [
+    "morning"
+   ]
+  }
  },
  {
   "id": "A_TALK_01",
@@ -18858,7 +19294,18 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12a-karen-talk.md"
+  "source_file": "revised-vol12a-karen-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "flags": [
+    "A_FIRST"
+   ]
+  }
  },
  {
   "id": "A_TALK_02",
@@ -18987,7 +19434,19 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12a-karen-talk.md"
+  "source_file": "revised-vol12a-karen-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "weather": [
+    "rain",
+    "thunder"
+   ]
+  }
  },
  {
   "id": "A_TALK_03",
@@ -19077,7 +19536,18 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12a-karen-talk.md"
+  "source_file": "revised-vol12a-karen-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "actions": [
+    "shop"
+   ]
+  }
  },
  {
   "id": "A_TALK_04",
@@ -19179,7 +19649,15 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12a-karen-talk.md"
+  "source_file": "revised-vol12a-karen-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3
+  }
  },
  {
   "id": "A_TALK_05",
@@ -19287,7 +19765,18 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12a-karen-talk.md"
+  "source_file": "revised-vol12a-karen-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "actions": [
+    "library"
+   ]
+  }
  },
  {
   "id": "A_TALK_06",
@@ -19389,7 +19878,15 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12a-karen-talk.md"
+  "source_file": "revised-vol12a-karen-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3
+  }
  },
  {
   "id": "A_TALK_07",
@@ -19491,7 +19988,18 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12a-karen-talk.md"
+  "source_file": "revised-vol12a-karen-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 4,
+   "rankMax": 6,
+   "periods": [
+    "試験一週間前"
+   ]
+  }
  },
  {
   "id": "A_TALK_08",
@@ -19578,7 +20086,18 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12a-karen-talk.md"
+  "source_file": "revised-vol12a-karen-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 4,
+   "rankMax": 6,
+   "actions": [
+    "shop"
+   ]
+  }
  },
  {
   "id": "A_TALK_09",
@@ -19674,7 +20193,15 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12a-karen-talk.md"
+  "source_file": "revised-vol12a-karen-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3
+  }
  },
  {
   "id": "A_TALK_10",
@@ -19776,7 +20303,16 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12a-karen-talk.md"
+  "source_file": "revised-vol12a-karen-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 4,
+   "rankMax": 6,
+   "dateTo": "7/6"
+  }
  },
  {
   "id": "B_TALK_01",
@@ -19878,7 +20414,12 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12b-maria-talk.md"
+  "source_file": "revised-vol12b-maria-talk.md",
+  "cond": {
+   "flags": [
+    "B_FIRST"
+   ]
+  }
  },
  {
   "id": "B_TALK_02",
@@ -19979,7 +20520,16 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12b-maria-talk.md"
+  "source_file": "revised-vol12b-maria-talk.md",
+  "cond": {
+   "weather": [
+    "rain",
+    "thunder"
+   ],
+   "flags": [
+    "B_FIRST"
+   ]
+  }
  },
  {
   "id": "B_TALK_03",
@@ -20069,7 +20619,12 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12b-maria-talk.md"
+  "source_file": "revised-vol12b-maria-talk.md",
+  "cond": {
+   "flags": [
+    "B_RANK_01"
+   ]
+  }
  },
  {
   "id": "B_TALK_04",
@@ -20159,7 +20714,12 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12b-maria-talk.md"
+  "source_file": "revised-vol12b-maria-talk.md",
+  "cond": {
+   "flags": [
+    "B_FIRST"
+   ]
+  }
  },
  {
   "id": "B_TALK_05",
@@ -20240,7 +20800,12 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12b-maria-talk.md"
+  "source_file": "revised-vol12b-maria-talk.md",
+  "cond": {
+   "flags": [
+    "B_RANK_01"
+   ]
+  }
  },
  {
   "id": "B_TALK_06",
@@ -20328,7 +20893,12 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12b-maria-talk.md"
+  "source_file": "revised-vol12b-maria-talk.md",
+  "cond": {
+   "flags": [
+    "B_FIRST"
+   ]
+  }
  },
  {
   "id": "B_TALK_07",
@@ -20412,7 +20982,10 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12b-maria-talk.md"
+  "source_file": "revised-vol12b-maria-talk.md",
+  "cond": {
+   "dateTo": "7/19"
+  }
  },
  {
   "id": "B_TALK_08",
@@ -20506,7 +21079,15 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12b-maria-talk.md"
+  "source_file": "revised-vol12b-maria-talk.md",
+  "cond": {
+   "flags": [
+    "B_FIRST"
+   ],
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "B_TALK_09",
@@ -20711,7 +21292,10 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12b-maria-talk.md"
+  "source_file": "revised-vol12b-maria-talk.md",
+  "cond": {
+   "dateTo": "7/6"
+  }
  },
  {
   "id": "C_TALK_01",
@@ -20840,7 +21424,18 @@
    "好感度変化の目安": "＋3"
   },
   "notes_field": "参照フラグ：なし---",
-  "source_file": "revised-vol12c-natsu-talk.md"
+  "source_file": "revised-vol12c-natsu-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "actions": [
+    "visit"
+   ]
+  }
  },
  {
   "id": "C_TALK_02",
@@ -20987,7 +21582,23 @@
    "好感度変化の目安": "＋3"
   },
   "notes_field": "参照フラグ：なし---",
-  "source_file": "revised-vol12c-natsu-talk.md"
+  "source_file": "revised-vol12c-natsu-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "actions": [
+    "tennis"
+   ],
+   "weekdays": [
+    "月",
+    "水",
+    "金"
+   ]
+  }
  },
  {
   "id": "C_TALK_03",
@@ -21129,7 +21740,15 @@
    "好感度変化の目安": "＋3"
   },
   "notes_field": "参照フラグ：なし（ヒロイン同士の絡み）---",
-  "source_file": "revised-vol12c-natsu-talk.md"
+  "source_file": "revised-vol12c-natsu-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3
+  }
  },
  {
   "id": "C_TALK_04",
@@ -21292,7 +21911,22 @@
    "好感度変化の目安": "＋3"
   },
   "notes_field": "参照フラグ：なし---",
-  "source_file": "revised-vol12c-natsu-talk.md"
+  "source_file": "revised-vol12c-natsu-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "weather": [
+    "rain",
+    "thunder"
+   ],
+   "actions": [
+    "home"
+   ]
+  }
  },
  {
   "id": "C_TALK_05",
@@ -21431,7 +22065,18 @@
    "好感度変化の目安": "＋3"
   },
   "notes_field": "参照フラグ：NATSU_COWORKER（Vol.4で記録済みの場合は参照のみ）---",
-  "source_file": "revised-vol12c-natsu-talk.md"
+  "source_file": "revised-vol12c-natsu-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "actions": [
+    "baito"
+   ]
+  }
  },
  {
   "id": "C_TALK_06",
@@ -21566,7 +22211,18 @@
    "好感度変化の目安": "＋3、魅力＋1"
   },
   "notes_field": "参照フラグ：なし---",
-  "source_file": "revised-vol12c-natsu-talk.md"
+  "source_file": "revised-vol12c-natsu-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "actions": [
+    "gym"
+   ]
+  }
  },
  {
   "id": "C_TALK_07",
@@ -21698,7 +22354,18 @@
    "好感度変化の目安": "＋3"
   },
   "notes_field": "参照フラグ：なし---",
-  "source_file": "revised-vol12c-natsu-talk.md"
+  "source_file": "revised-vol12c-natsu-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "C_TALK_08",
@@ -21816,7 +22483,26 @@
    "好感度変化の目安": "＋3"
   },
   "notes_field": "参照フラグ：NATSU_HINT_PROTEIN（プロテインの好みを知った）---",
-  "source_file": "revised-vol12c-natsu-talk.md"
+  "source_file": "revised-vol12c-natsu-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 6,
+   "actions": [
+    "tennis"
+   ],
+   "weekdays": [
+    "月",
+    "水",
+    "金"
+   ],
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "C_TALK_09",
@@ -21955,7 +22641,18 @@
    "好感度変化の目安": "＋3"
   },
   "notes_field": "参照フラグ：なし---",
-  "source_file": "revised-vol12c-natsu-talk.md"
+  "source_file": "revised-vol12c-natsu-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 6,
+   "actions": [
+    "baito"
+   ]
+  }
  },
  {
   "id": "C_TALK_10",
@@ -22093,7 +22790,20 @@
    "好感度変化の目安": "＋4"
   },
   "notes_field": "参照フラグ：なし---",
-  "source_file": "revised-vol12c-natsu-talk.md"
+  "source_file": "revised-vol12c-natsu-talk.md",
+  "cond": {
+   "months": [
+    7
+   ],
+   "periods": [
+    "夏休み"
+   ],
+   "rankMin": 4,
+   "rankMax": 6,
+   "actions": [
+    "visit"
+   ]
+  }
  },
  {
   "id": "D_TALK_01",
@@ -22220,7 +22930,18 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12d-mashiro-talk.md"
+  "source_file": "revised-vol12d-mashiro-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "D_TALK_02",
@@ -22340,7 +23061,15 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12d-mashiro-talk.md"
+  "source_file": "revised-vol12d-mashiro-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3
+  }
  },
  {
   "id": "D_TALK_03",
@@ -22480,7 +23209,18 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12d-mashiro-talk.md"
+  "source_file": "revised-vol12d-mashiro-talk.md",
+  "cond": {
+   "months": [
+    6
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "weather": [
+    "rain",
+    "thunder"
+   ]
+  }
  },
  {
   "id": "D_TALK_04",
@@ -22597,7 +23337,17 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12d-mashiro-talk.md"
+  "source_file": "revised-vol12d-mashiro-talk.md",
+  "cond": {
+   "months": [
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "D_TALK_05",
@@ -22712,7 +23462,20 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12d-mashiro-talk.md"
+  "source_file": "revised-vol12d-mashiro-talk.md",
+  "cond": {
+   "monthFrom": 7,
+   "rankMin": 1,
+   "rankMax": 3,
+   "actions": [
+    "keion"
+   ],
+   "weekdays": [
+    "火",
+    "木",
+    "土"
+   ]
+  }
  },
  {
   "id": "D_TALK_06",
@@ -22838,7 +23601,19 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12d-mashiro-talk.md"
+  "source_file": "revised-vol12d-mashiro-talk.md",
+  "cond": {
+   "months": [
+    7,
+    8,
+    9
+   ],
+   "rankMin": 4,
+   "rankMax": 6,
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "D_TALK_07",
@@ -22893,12 +23668,6 @@
     "bg": "game_corner"
    },
    {
-    "speaker": "注記",
-    "text": "【セクション】本文（開示前版）",
-    "expr": "normal",
-    "bg": "game_corner"
-   },
-   {
     "speaker": "マシロ",
     "text": "……うち、ゲーム見るの好きだから。",
     "expr": "normal",
@@ -22925,12 +23694,6 @@
    {
     "speaker": "マシロ",
     "text": "先輩、あっち行こう。……静かな方。",
-    "expr": "normal",
-    "bg": "game_corner"
-   },
-   {
-    "speaker": "注記",
-    "text": "【セクション】本文（開示後版）",
     "expr": "normal",
     "bg": "game_corner"
    },
@@ -22989,7 +23752,28 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12d-mashiro-talk.md"
+  "source_file": "revised-vol12d-mashiro-talk.md",
+  "cond": {
+   "rankMin": 4,
+   "rankMax": 6,
+   "flags": [
+    "MASHIRO_SHIROMA_KNOWN"
+   ]
+  },
+  "branchSections": [
+   {
+    "start": 7,
+    "cond": {
+     "else": true
+    }
+   },
+   {
+    "start": 12,
+    "cond": {
+     "flag": "MASHIRO_SHIROMA_KNOWN"
+    }
+   }
+  ]
  },
  {
   "id": "D_TALK_08",
@@ -23106,7 +23890,17 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12d-mashiro-talk.md"
+  "source_file": "revised-vol12d-mashiro-talk.md",
+  "cond": {
+   "months": [
+    8
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "D_TALK_09",
@@ -23169,12 +23963,6 @@
    {
     "speaker": "マシロ",
     "text": "……約束、増えたね。うち、最近約束が増えてる。……悪くない。",
-    "expr": "normal",
-    "bg": "coast_road"
-   },
-   {
-    "speaker": "注記",
-    "text": "【セクション】本文（未参加版）",
     "expr": "normal",
     "bg": "coast_road"
    },
@@ -23257,7 +24045,28 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12d-mashiro-talk.md"
+  "source_file": "revised-vol12d-mashiro-talk.md",
+  "cond": {
+   "months": [
+    8
+   ],
+   "rankMin": 4,
+   "rankMax": 6
+  },
+  "branchSections": [
+   {
+    "start": 0,
+    "cond": {
+     "flag": "FES_WITH_MASHIRO"
+    }
+   },
+   {
+    "start": 9,
+    "cond": {
+     "else": true
+    }
+   }
+  ]
  },
  {
   "id": "D_TALK_10",
@@ -23368,7 +24177,14 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12d-mashiro-talk.md"
+  "source_file": "revised-vol12d-mashiro-talk.md",
+  "cond": {
+   "months": [
+    8
+   ],
+   "rankMin": 1,
+   "rankMax": 3
+  }
  },
  {
   "id": "E_TALK_01",
@@ -23504,7 +24320,22 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12e-rin-talk.md"
+  "source_file": "revised-vol12e-rin-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "weather": [
+    "rain",
+    "thunder"
+   ],
+   "actions": [
+    "visit"
+   ]
+  }
  },
  {
   "id": "E_TALK_02",
@@ -23627,7 +24458,18 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12e-rin-talk.md"
+  "source_file": "revised-vol12e-rin-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "phases": [
+    "noon"
+   ]
+  }
  },
  {
   "id": "E_TALK_03",
@@ -23742,7 +24584,23 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12e-rin-talk.md"
+  "source_file": "revised-vol12e-rin-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "actions": [
+    "keion"
+   ],
+   "weekdays": [
+    "火",
+    "木",
+    "土"
+   ]
+  }
  },
  {
   "id": "E_TALK_04",
@@ -23871,7 +24729,19 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12e-rin-talk.md"
+  "source_file": "revised-vol12e-rin-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "weather": [
+    "rain",
+    "thunder"
+   ]
+  }
  },
  {
   "id": "E_TALK_05",
@@ -23970,7 +24840,18 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12e-rin-talk.md"
+  "source_file": "revised-vol12e-rin-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "actions": [
+    "library"
+   ]
+  }
  },
  {
   "id": "E_TALK_06",
@@ -24082,7 +24963,18 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12e-rin-talk.md"
+  "source_file": "revised-vol12e-rin-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "actions": [
+    "shop"
+   ]
+  }
  },
  {
   "id": "E_TALK_07",
@@ -24169,7 +25061,23 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12e-rin-talk.md"
+  "source_file": "revised-vol12e-rin-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 4,
+   "rankMax": 6,
+   "actions": [
+    "keion"
+   ],
+   "weekdays": [
+    "火",
+    "木",
+    "土"
+   ]
+  }
  },
  {
   "id": "E_TALK_08",
@@ -24271,7 +25179,18 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12e-rin-talk.md"
+  "source_file": "revised-vol12e-rin-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 1,
+   "rankMax": 3,
+   "actions": [
+    "library"
+   ]
+  }
  },
  {
   "id": "E_TALK_09",
@@ -24285,13 +25204,7 @@
   "lines": [
    {
     "speaker": "地の文",
-    "text": "【プレゼント経験ありの場合】",
-    "expr": "normal",
-    "bg": "classroom"
-   },
-   {
-    "speaker": "地の文",
-    "text": "昼休み、リンが筆箱から何かを取り出した。",
+    "text": "昼休み、リンの荷物の中に、見覚えのあるものが見えた。",
     "expr": "normal",
     "bg": "classroom"
    },
@@ -24303,7 +25216,7 @@
    },
    {
     "speaker": "リン",
-    "text": "うん。大事に使ってるよ。……もらったものって、使うたびに思い出すんだね。",
+    "text": "うん。大事にしてるよ。……もらったものって、目に入るたびに思い出すんだね。",
     "expr": "normal",
     "bg": "classroom"
    },
@@ -24328,12 +25241,6 @@
    {
     "speaker": "地の文",
     "text": "彼女は少し照れたように笑った。",
-    "expr": "normal",
-    "bg": "classroom"
-   },
-   {
-    "speaker": "地の文",
-    "text": "【プレゼント経験なしの場合（代替本文）】",
     "expr": "normal",
     "bg": "classroom"
    },
@@ -24385,7 +25292,32 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12e-rin-talk.md"
+  "source_file": "revised-vol12e-rin-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "rankMin": 4,
+   "rankMax": 6,
+   "actions": [
+    "visit"
+   ]
+  },
+  "branchSections": [
+   {
+    "start": 0,
+    "cond": {
+     "flag": "PRESENT_RIN_ANY"
+    }
+   },
+   {
+    "start": 7,
+    "cond": {
+     "else": true
+    }
+   }
+  ]
  },
  {
   "id": "E_TALK_10",
@@ -24481,7 +25413,17 @@
   "followups": "",
   "fields": {},
   "notes_field": "参照フラグは発生条件側の参照（記録ではない）",
-  "source_file": "revised-vol12e-rin-talk.md"
+  "source_file": "revised-vol12e-rin-talk.md",
+  "cond": {
+   "months": [
+    6,
+    7
+   ],
+   "dateFrom": "7/7",
+   "dateTo": "7/7",
+   "rankMin": 4,
+   "rankMax": 6
+  }
  },
  {
   "id": "DAILY_001",
@@ -24552,7 +25494,19 @@
    "話題カテゴリ": "朝の噂・情報"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "months": [
+    6
+   ],
+   "jun": "上旬",
+   "phases": [
+    "morning"
+   ],
+   "notMet": [
+    "natsu"
+   ]
+  }
  },
  {
   "id": "DAILY_002",
@@ -24614,7 +25568,19 @@
    "話題カテゴリ": "朝の噂・情報"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "months": [
+    6
+   ],
+   "jun": "上旬",
+   "phases": [
+    "morning"
+   ],
+   "notMet": [
+    "karen"
+   ]
+  }
  },
  {
   "id": "DAILY_003",
@@ -24688,7 +25654,18 @@
    "話題カテゴリ": "朝の噂・情報"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "months": [
+    6
+   ],
+   "phases": [
+    "morning"
+   ],
+   "notMet": [
+    "maria"
+   ]
+  }
  },
  {
   "id": "DAILY_004",
@@ -24750,7 +25727,18 @@
    "話題カテゴリ": "朝の噂・情報"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "months": [
+    6
+   ],
+   "phases": [
+    "morning"
+   ],
+   "notMet": [
+    "mashiro"
+   ]
+  }
  },
  {
   "id": "DAILY_005",
@@ -24821,7 +25809,18 @@
    "話題カテゴリ": "朝の噂・情報"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "months": [
+    6
+   ],
+   "phases": [
+    "morning"
+   ],
+   "notMet": [
+    "rin"
+   ]
+  }
  },
  {
   "id": "DAILY_006",
@@ -24886,7 +25885,13 @@
    "話題カテゴリ": "朝の噂・情報（他プレイヤーの恋愛状況）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "monthFrom": 7,
+   "phases": [
+    "morning"
+   ]
+  }
  },
  {
   "id": "DAILY_007",
@@ -24954,7 +25959,12 @@
    "話題カテゴリ": "朝の噂・情報（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "morning"
+   ]
+  }
  },
  {
   "id": "DAILY_008",
@@ -25028,7 +26038,12 @@
    "話題カテゴリ": "朝の噂・情報（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "morning"
+   ]
+  }
  },
  {
   "id": "DAILY_009",
@@ -25102,7 +26117,19 @@
    "話題カテゴリ": "朝の噂・情報"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "months": [
+    6
+   ],
+   "jun": "下旬",
+   "phases": [
+    "morning"
+   ],
+   "met": [
+    "karen"
+   ]
+  }
  },
  {
   "id": "DAILY_010",
@@ -25176,7 +26203,18 @@
    "話題カテゴリ": "朝の噂・情報（出会い情報）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "months": [
+    6
+   ],
+   "phases": [
+    "morning"
+   ],
+   "actions": [
+    "baito"
+   ]
+  }
  },
  {
   "id": "DAILY_012",
@@ -25253,7 +26291,12 @@
    "話題カテゴリ": "朝の噂・情報（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "morning"
+   ]
+  }
  },
  {
   "id": "DAILY_014",
@@ -25315,7 +26358,12 @@
    "話題カテゴリ": "朝の噂・情報（出会い情報）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "morning"
+   ]
+  }
  },
  {
   "id": "DAILY_015",
@@ -25389,7 +26437,12 @@
    "話題カテゴリ": "朝の噂・情報（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "morning"
+   ]
+  }
  },
  {
   "id": "DAILY_016",
@@ -25472,7 +26525,12 @@
    "話題カテゴリ": "朝の噂・情報（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "morning"
+   ]
+  }
  },
  {
   "id": "DAILY_017",
@@ -25534,7 +26592,12 @@
    "話題カテゴリ": "朝の噂・情報（出会い情報）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "morning"
+   ]
+  }
  },
  {
   "id": "DAILY_019",
@@ -25623,7 +26686,18 @@
    "話題カテゴリ": "昼食・弁当・購買"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "months": [
+    6
+   ],
+   "phases": [
+    "noon"
+   ],
+   "met": [
+    "natsu"
+   ]
+  }
  },
  {
   "id": "DAILY_020",
@@ -25706,7 +26780,12 @@
    "話題カテゴリ": "昼食・弁当・購買"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "noon"
+   ]
+  }
  },
  {
   "id": "DAILY_021",
@@ -25780,7 +26859,15 @@
    "話題カテゴリ": "昼食・弁当・購買"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "noon"
+   ],
+   "met": [
+    "karen"
+   ]
+  }
  },
  {
   "id": "DAILY_022",
@@ -25863,7 +26950,15 @@
    "話題カテゴリ": "昼食・弁当・購買"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "noon"
+   ],
+   "met": [
+    "rin"
+   ]
+  }
  },
  {
   "id": "DAILY_023",
@@ -25946,7 +27041,12 @@
    "話題カテゴリ": "昼食・弁当・購買（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "noon"
+   ]
+  }
  },
  {
   "id": "DAILY_024",
@@ -26029,7 +27129,18 @@
    "話題カテゴリ": "昼食・弁当・購買"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "noon"
+   ],
+   "met": [
+    "mashiro"
+   ],
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "DAILY_025",
@@ -26109,7 +27220,12 @@
    "話題カテゴリ": "昼食・弁当・購買（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "noon"
+   ]
+  }
  },
  {
   "id": "DAILY_027",
@@ -26186,7 +27302,12 @@
    "話題カテゴリ": "昼食・弁当・購買"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "noon"
+   ]
+  }
  },
  {
   "id": "DAILY_028",
@@ -26272,7 +27393,12 @@
    "話題カテゴリ": "昼食・弁当・購買（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "noon"
+   ]
+  }
  },
  {
   "id": "DAILY_029",
@@ -26355,7 +27481,15 @@
    "話題カテゴリ": "昼食・弁当・購買"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "noon"
+   ],
+   "met": [
+    "maria"
+   ]
+  }
  },
  {
   "id": "DAILY_030",
@@ -26438,7 +27572,12 @@
    "話題カテゴリ": "昼食・弁当・購買（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "noon"
+   ]
+  }
  },
  {
   "id": "DAILY_031",
@@ -26518,7 +27657,15 @@
    "話題カテゴリ": "昼食・弁当・購買"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "noon"
+   ],
+   "met": [
+    "natsu"
+   ]
+  }
  },
  {
   "id": "DAILY_032",
@@ -26601,7 +27748,12 @@
    "話題カテゴリ": "昼食・弁当・購買（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "noon"
+   ]
+  }
  },
  {
   "id": "DAILY_033",
@@ -26669,7 +27821,13 @@
    "話題カテゴリ": "授業中の出来事"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "am",
+    "pm"
+   ]
+  }
  },
  {
   "id": "DAILY_034",
@@ -26737,7 +27895,13 @@
    "話題カテゴリ": "授業中の出来事"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "am",
+    "pm"
+   ]
+  }
  },
  {
   "id": "DAILY_035",
@@ -26820,7 +27984,13 @@
    "話題カテゴリ": "授業中の出来事（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "am",
+    "pm"
+   ]
+  }
  },
  {
   "id": "DAILY_036",
@@ -26897,7 +28067,16 @@
    "話題カテゴリ": "授業中の出来事"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "am",
+    "pm"
+   ],
+   "met": [
+    "rin"
+   ]
+  }
  },
  {
   "id": "DAILY_037",
@@ -26974,7 +28153,13 @@
    "話題カテゴリ": "授業中の出来事（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "am",
+    "pm"
+   ]
+  }
  },
  {
   "id": "DAILY_038",
@@ -27051,7 +28236,16 @@
    "話題カテゴリ": "授業中の出来事"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "am",
+    "pm"
+   ],
+   "met": [
+    "karen"
+   ]
+  }
  },
  {
   "id": "DAILY_039",
@@ -27134,7 +28328,13 @@
    "話題カテゴリ": "授業中の出来事（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "am",
+    "pm"
+   ]
+  }
  },
  {
   "id": "DAILY_040",
@@ -27214,7 +28414,16 @@
    "話題カテゴリ": "授業中の出来事"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "am",
+    "pm"
+   ],
+   "met": [
+    "rin"
+   ]
+  }
  },
  {
   "id": "DAILY_041",
@@ -27300,7 +28509,13 @@
    "話題カテゴリ": "授業中の出来事（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "am",
+    "pm"
+   ]
+  }
  },
  {
   "id": "DAILY_042",
@@ -27362,7 +28577,13 @@
    "話題カテゴリ": "授業中の出来事"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "am",
+    "pm"
+   ]
+  }
  },
  {
   "id": "DAILY_043",
@@ -27442,7 +28663,15 @@
    "話題カテゴリ": "授業中の出来事"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "noon"
+   ],
+   "met": [
+    "mashiro"
+   ]
+  }
  },
  {
   "id": "DAILY_044",
@@ -27519,7 +28748,12 @@
    "話題カテゴリ": "授業中の出来事（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "after"
+   ]
+  }
  },
  {
   "id": "DAILY_045",
@@ -27596,7 +28830,13 @@
    "話題カテゴリ": "授業中の出来事（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "am",
+    "pm"
+   ]
+  }
  },
  {
   "id": "DAILY_046",
@@ -27670,7 +28910,12 @@
    "話題カテゴリ": "授業中の出来事"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "weekdays": [
+    "金"
+   ]
+  }
  },
  {
   "id": "DAILY_047",
@@ -27741,7 +28986,15 @@
    "話題カテゴリ": "テスト前後"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "periods": [
+    "試験一週間前"
+   ],
+   "phases": [
+    "noon"
+   ]
+  }
  },
  {
   "id": "DAILY_048",
@@ -27818,7 +29071,18 @@
    "話題カテゴリ": "テスト前後"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "periods": [
+    "試験一週間前"
+   ],
+   "phases": [
+    "after"
+   ],
+   "met": [
+    "karen"
+   ]
+  }
  },
  {
   "id": "DAILY_049",
@@ -27886,7 +29150,18 @@
    "話題カテゴリ": "テスト前後"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "periods": [
+    "試験一週間前"
+   ],
+   "phases": [
+    "after"
+   ],
+   "met": [
+    "maria"
+   ]
+  }
  },
  {
   "id": "DAILY_050",
@@ -27960,7 +29235,15 @@
    "話題カテゴリ": "テスト前後"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "periods": [
+    "試験当日"
+   ],
+   "phases": [
+    "morning"
+   ]
+  }
  },
  {
   "id": "DAILY_051",
@@ -28046,7 +29329,15 @@
    "話題カテゴリ": "テスト前後"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "periods": [
+    "試験最終日"
+   ],
+   "phases": [
+    "after"
+   ]
+  }
  },
  {
   "id": "DAILY_052",
@@ -28123,7 +29414,15 @@
    "話題カテゴリ": "テスト前後"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "periods": [
+    "答案返却"
+   ],
+   "phases": [
+    "noon"
+   ]
+  }
  },
  {
   "id": "DAILY_053",
@@ -28200,7 +29499,15 @@
    "話題カテゴリ": "テスト前後（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "periods": [
+    "答案返却"
+   ],
+   "phases": [
+    "after"
+   ]
+  }
  },
  {
   "id": "DAILY_054",
@@ -28283,7 +29590,15 @@
    "話題カテゴリ": "テスト前後（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "periods": [
+    "試験終了直後"
+   ],
+   "phases": [
+    "morning"
+   ]
+  }
  },
  {
   "id": "DAILY_055",
@@ -28363,7 +29678,16 @@
    "話題カテゴリ": "部活動"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "months": [
+    6
+   ],
+   "week": 3,
+   "phases": [
+    "noon"
+   ]
+  }
  },
  {
   "id": "DAILY_056",
@@ -28446,7 +29770,20 @@
    "話題カテゴリ": "部活動"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "after"
+   ],
+   "weekdays": [
+    "火",
+    "木",
+    "土"
+   ],
+   "met": [
+    "rin"
+   ]
+  }
  },
  {
   "id": "DAILY_057",
@@ -28514,7 +29851,20 @@
    "話題カテゴリ": "部活動（出会い情報）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "after"
+   ],
+   "weekdays": [
+    "火",
+    "木",
+    "土"
+   ],
+   "notMet": [
+    "mashiro"
+   ]
+  }
  },
  {
   "id": "DAILY_058",
@@ -28597,7 +29947,23 @@
    "話題カテゴリ": "部活動"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "after"
+   ],
+   "weekdays": [
+    "月",
+    "水",
+    "金"
+   ],
+   "met": [
+    "natsu"
+   ],
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "DAILY_059",
@@ -28671,7 +30037,12 @@
    "話題カテゴリ": "部活動（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "after"
+   ]
+  }
  },
  {
   "id": "DAILY_060",
@@ -28756,7 +30127,23 @@
    "話題カテゴリ": "部活動"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "weather": [
+    "rain",
+    "thunder"
+   ],
+   "phases": [
+    "after"
+   ],
+   "weekdays": [
+    "火",
+    "木"
+   ],
+   "met": [
+    "rin"
+   ]
+  }
  },
  {
   "id": "DAILY_061",
@@ -28839,7 +30226,20 @@
    "話題カテゴリ": "部活動（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "after"
+   ],
+   "weekdays": [
+    "月",
+    "水",
+    "金"
+   ],
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "DAILY_063",
@@ -28913,7 +30313,18 @@
    "話題カテゴリ": "部活動"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "morning"
+   ],
+   "met": [
+    "natsu"
+   ],
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "DAILY_065",
@@ -28993,7 +30404,12 @@
    "話題カテゴリ": "アルバイト"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "periods": [
+    "アルバイト開始後"
+   ]
+  }
  },
  {
   "id": "DAILY_066",
@@ -29073,7 +30489,12 @@
    "話題カテゴリ": "アルバイト（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "periods": [
+    "アルバイト中"
+   ]
+  }
  },
  {
   "id": "DAILY_067",
@@ -29147,7 +30568,12 @@
    "話題カテゴリ": "アルバイト（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "periods": [
+    "アルバイト中"
+   ]
+  }
  },
  {
   "id": "DAILY_068",
@@ -29227,7 +30653,15 @@
    "話題カテゴリ": "アルバイト"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "periods": [
+    "給料日後"
+   ],
+   "phases": [
+    "morning"
+   ]
+  }
  },
  {
   "id": "DAILY_069",
@@ -29301,7 +30735,15 @@
    "話題カテゴリ": "アルバイト"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "periods": [
+    "アルバイト中"
+   ],
+   "met": [
+    "natsu"
+   ]
+  }
  },
  {
   "id": "DAILY_070",
@@ -29380,7 +30822,21 @@
    "話題カテゴリ": "アルバイト（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "periods": [
+    "アルバイト終了後"
+   ],
+   "phases": [
+    "night"
+   ],
+   "met": [
+    "natsu"
+   ],
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "DAILY_071",
@@ -29454,7 +30910,15 @@
    "話題カテゴリ": "放課後の寄り道・イオソ"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "after"
+   ],
+   "actions": [
+    "shop"
+   ]
+  }
  },
  {
   "id": "DAILY_072",
@@ -29540,7 +31004,15 @@
    "話題カテゴリ": "放課後の寄り道・イオソ（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "after"
+   ],
+   "actions": [
+    "shop"
+   ]
+  }
  },
  {
   "id": "DAILY_073",
@@ -29617,7 +31089,18 @@
    "話題カテゴリ": "放課後の寄り道・イオソ"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "after"
+   ],
+   "actions": [
+    "shop"
+   ],
+   "met": [
+    "karen"
+   ]
+  }
  },
  {
   "id": "DAILY_074",
@@ -29697,7 +31180,18 @@
    "話題カテゴリ": "放課後の寄り道・イオソ"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "after"
+   ],
+   "actions": [
+    "shop"
+   ],
+   "met": [
+    "mashiro"
+   ]
+  }
  },
  {
   "id": "DAILY_075",
@@ -29789,7 +31283,19 @@
    "話題カテゴリ": "放課後の寄り道・イオソ（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "weather": [
+    "rain",
+    "thunder"
+   ],
+   "phases": [
+    "after"
+   ],
+   "actions": [
+    "shop"
+   ]
+  }
  },
  {
   "id": "DAILY_076",
@@ -29872,7 +31378,15 @@
    "話題カテゴリ": "放課後の寄り道・イオソ（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "after"
+   ],
+   "actions": [
+    "shop"
+   ]
+  }
  },
  {
   "id": "DAILY_077",
@@ -29946,7 +31460,15 @@
    "話題カテゴリ": "放課後の寄り道・イオソ"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "after"
+   ],
+   "actions": [
+    "shop"
+   ]
+  }
  },
  {
   "id": "DAILY_078",
@@ -30026,7 +31548,18 @@
    "話題カテゴリ": "放課後の寄り道・イオソ（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "after"
+   ],
+   "actions": [
+    "home"
+   ],
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "DAILY_079",
@@ -30108,7 +31641,16 @@
    "話題カテゴリ": "天気"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "weather": [
+    "rain",
+    "thunder"
+   ],
+   "phases": [
+    "morning"
+   ]
+  }
  },
  {
   "id": "DAILY_080",
@@ -30197,7 +31739,19 @@
    "話題カテゴリ": "天気"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "weather": [
+    "rain",
+    "thunder"
+   ],
+   "phases": [
+    "after"
+   ],
+   "met": [
+    "mashiro"
+   ]
+  }
  },
  {
   "id": "DAILY_081",
@@ -30280,7 +31834,19 @@
    "話題カテゴリ": "天気"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "months": [
+    7
+   ],
+   "weather": [
+    "sunny"
+   ],
+   "phases": [
+    "am",
+    "pm"
+   ]
+  }
  },
  {
   "id": "DAILY_085",
@@ -30365,7 +31931,16 @@
    "話題カテゴリ": "天気（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "weather": [
+    "rain",
+    "thunder"
+   ],
+   "phases": [
+    "after"
+   ]
+  }
  },
  {
   "id": "DAILY_087",
@@ -30451,7 +32026,15 @@
    "話題カテゴリ": "休日の予定（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "after"
+   ],
+   "weekdays": [
+    "金"
+   ]
+  }
  },
  {
   "id": "DAILY_088",
@@ -30531,7 +32114,15 @@
    "話題カテゴリ": "休日の予定（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "weekdays": [
+    "金"
+   ],
+   "phases": [
+    "noon"
+   ]
+  }
  },
  {
   "id": "DAILY_089",
@@ -30611,7 +32202,18 @@
    "話題カテゴリ": "休日の予定"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "weekdays": [
+    "土"
+   ],
+   "actions": [
+    "keion"
+   ],
+   "met": [
+    "rin"
+   ]
+  }
  },
  {
   "id": "DAILY_090",
@@ -30691,7 +32293,13 @@
    "話題カテゴリ": "休日の予定（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "dayKind": "holiday",
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "DAILY_091",
@@ -30768,7 +32376,13 @@
    "話題カテゴリ": "休日の予定（純粋な日常）"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "phases": [
+    "morning"
+   ],
+   "dayKind": "holiday"
+  }
  },
  {
   "id": "DAILY_092",
@@ -30845,7 +32459,16 @@
    "話題カテゴリ": "季節イベントの予告"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "months": [
+    7
+   ],
+   "jun": "上旬",
+   "phases": [
+    "morning"
+   ]
+  }
  },
  {
   "id": "DAILY_093",
@@ -30913,7 +32536,16 @@
    "話題カテゴリ": "季節イベントの予告"
   },
   "notes_field": "",
-  "source_file": "revised-vol13-daily.md"
+  "source_file": "revised-vol13-daily.md",
+  "cond": {
+   "months": [
+    7
+   ],
+   "jun": "下旬",
+   "phases": [
+    "noon"
+   ]
+  }
  },
  {
   "id": "R02_01",
@@ -31051,7 +32683,10 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "dayKind": "weekday"
+  }
  },
  {
   "id": "R02_02",
@@ -31152,7 +32787,14 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "phases": [
+    "am",
+    "pm"
+   ],
+   "dayKind": "weekday"
+  }
  },
  {
   "id": "R02_03",
@@ -31265,7 +32907,13 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "phases": [
+    "noon"
+   ],
+   "dayKind": "weekday"
+  }
  },
  {
   "id": "R02_04",
@@ -31376,7 +33024,13 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "dayKind": "weekday",
+   "met": [
+    "karen"
+   ]
+  }
  },
  {
   "id": "R02_05",
@@ -31489,7 +33143,17 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "phases": [
+    "am",
+    "pm"
+   ],
+   "dayKind": "weekday",
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "R02_06",
@@ -31584,7 +33248,10 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "dayKind": "weekday"
+  }
  },
  {
   "id": "R02_07",
@@ -31683,7 +33350,17 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "phases": [
+    "after",
+    "noon"
+   ],
+   "dayKind": "weekday",
+   "met": [
+    "rin"
+   ]
+  }
  },
  {
   "id": "R02_08",
@@ -31792,7 +33469,19 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "weather": [
+    "rain",
+    "thunder"
+   ],
+   "phases": [
+    "after"
+   ],
+   "actions": [
+    "home"
+   ]
+  }
  },
  {
   "id": "R03_01",
@@ -31907,7 +33596,13 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "monthFrom": 7,
+   "actions": [
+    "library"
+   ]
+  }
  },
  {
   "id": "R03_02",
@@ -32018,7 +33713,14 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "monthFrom": 7,
+   "actions": [
+    "shop",
+    "home"
+   ]
+  }
  },
  {
   "id": "R03_03",
@@ -32120,7 +33822,15 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "monthFrom": 7,
+   "phases": [
+    "after",
+    "noon"
+   ],
+   "dayKind": "weekday"
+  }
  },
  {
   "id": "R04_01",
@@ -32379,7 +34089,19 @@
    "再発生": "不可（一度限り）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "monthFrom": 7,
+   "phases": [
+    "after"
+   ],
+   "dayKind": "weekday",
+   "actions": [
+    "shop",
+    "home"
+   ],
+   "once": true
+  }
  },
  {
   "id": "R05_01",
@@ -32588,7 +34310,18 @@
    "再発生": "不可（一度限り）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "monthFrom": 7,
+   "phases": [
+    "after"
+   ],
+   "dayKind": "weekday",
+   "actions": [
+    "home"
+   ],
+   "once": true
+  }
  },
  {
   "id": "R06_01",
@@ -32699,7 +34432,13 @@
    "再発生": "可（確率大幅低下）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "monthFrom": 7,
+   "actions": [
+    "library"
+   ]
+  }
  },
  {
   "id": "R07_01",
@@ -32795,7 +34534,10 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "monthFrom": 7
+  }
  },
  {
   "id": "R08_01",
@@ -32907,7 +34649,14 @@
    "再発生": "可（確率大幅低下）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "monthFrom": 7,
+   "actions": [
+    "shop",
+    "home"
+   ]
+  }
  },
  {
   "id": "R09_01",
@@ -33027,7 +34776,14 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "monthFrom": 7,
+   "phases": [
+    "after"
+   ],
+   "dayKind": "weekday"
+  }
  },
  {
   "id": "R09_02",
@@ -33138,7 +34894,14 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "monthFrom": 7,
+   "phases": [
+    "noon"
+   ],
+   "dayKind": "weekday"
+  }
  },
  {
   "id": "R09_03",
@@ -33262,7 +35025,17 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "monthFrom": 7,
+   "phases": [
+    "after"
+   ],
+   "dayKind": "weekday",
+   "actions": [
+    "home"
+   ]
+  }
  },
  {
   "id": "R10_01",
@@ -33359,7 +35132,13 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "monthFrom": 7,
+   "actions": [
+    "library"
+   ]
+  }
  },
  {
   "id": "R10_02",
@@ -33446,7 +35225,13 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "monthFrom": 7,
+   "actions": [
+    "library"
+   ]
+  }
  },
  {
   "id": "R10_03",
@@ -33536,7 +35321,14 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "monthFrom": 7,
+   "phases": [
+    "noon"
+   ],
+   "dayKind": "weekday"
+  }
  },
  {
   "id": "R11_01",
@@ -33635,7 +35427,21 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "met": [
+    "mashiro"
+   ],
+   "phases": [
+    "after"
+   ],
+   "actions": [
+    "home"
+   ],
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "R11_02",
@@ -33731,7 +35537,14 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "monthFrom": 9,
+   "phases": [
+    "after"
+   ],
+   "dayKind": "weekday"
+  }
  },
  {
   "id": "R11_03",
@@ -33836,7 +35649,24 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "months": [
+    9,
+    10,
+    11
+   ],
+   "phases": [
+    "after"
+   ],
+   "dayKind": "holiday",
+   "actions": [
+    "home"
+   ],
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "R11_04",
@@ -33929,7 +35759,17 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "months": [
+    11,
+    12
+   ],
+   "dayKind": "holiday",
+   "weather": [
+    "sunny"
+   ]
+  }
  },
  {
   "id": "R11_05",
@@ -34039,6 +35879,4171 @@
    "再発生": "可（確率低下あり）"
   },
   "notes_field": "",
-  "source_file": "revised-vol15-random.md"
+  "source_file": "revised-vol15-random.md",
+  "cond": {
+   "met": [
+    "natsu"
+   ],
+   "weather": [
+    "rain",
+    "thunder"
+   ],
+   "phases": [
+    "after"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_A_LOW_01",
+  "name": "ロイヤルミルクティー（専用・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "宮下カレン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "地の文",
+    "text": "帰り際、鞄から小さな缶を取り出した。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "宮下。これ、よかったら。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "……何？　あたしに？",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "イオソで見かけてさ。ロイヤルミルクティー。お前、紅茶にうるさいから、変なの渡したら怒られそうで、だいぶ迷った。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "……あら。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女は缶を手に取ると、裏の表示をじっくり読み始めた。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "茶葉はアッサム。……ミルクに負けない産地を選んでいるのね。缶の紅茶としては、まあ、筋は悪くないわ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "合格？",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "……『午後の紅茶』と比べれば、雲泥の差よ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "それに――",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女は缶を両手で包むように持った。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "あたしの趣味を覚えていて、選んだのでしょう？　……そういうのは、悪くないわ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "そりゃ、覚えてるよ。自販機の前で抗議してたの、忘れられるわけないだろ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "う、うるさい。……ありがとう、大事に飲むわ。",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋5",
+  "flags": [
+   "GIFT_KAREN_MILKTEA"
+  ],
+  "flags_canonical": [
+   "GIFT_KAREN_MILKTEA"
+  ],
+  "flags_raw": "GIFT_KAREN_MILKTEA",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_A_LOW_01",
+   "対象ヒロイン": "宮下カレン",
+   "商品": "ロイヤルミルクティー（専用・低価格）",
+   "好感度変化": "内部好感度＋5",
+   "記録フラグ": "GIFT_KAREN_MILKTEA"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_A_HIGH_01",
+  "name": "高級ティーカップ（専用・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "宮下カレン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "地の文",
+    "text": "箱を開けた瞬間、カレンの動きが止まった。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "……これ、本物？",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "イオソの食器売り場で、一番いいやつ。……前に夏祭りで取ったカップ、あれに合う紅茶を探すって言ってたろ。だったら、ちゃんとしたカップもいるかなって。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "…………。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女はカップをそっと持ち上げ、光にかざした。薄い磁器が、ほんのり透ける。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "……薄くて、軽くて、飲み口が滑らか。これ、紅茶の色が一番きれいに見える形よ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "お目に適った？",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "……適うどころじゃないわ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "地の文",
+    "text": "カレンはカップを胸の前で大事そうに抱えた。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "あたしの集めているカップの中でも、これは上位に入る。……でも、それ以上に。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "祭りのときの話を、あなたが覚えていたことが――……いえ、なんでもない。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "なんでもなくないだろ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "……うるさい。今度、あたしの家で紅茶を淹れてあげる。そのとき、このカップを使うわ。……感謝の印だから。勘違いしないで。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "はいはい。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "返事は一回！",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋12",
+  "flags": [
+   "GIFT_KAREN_TEACUP"
+  ],
+  "flags_canonical": [
+   "GIFT_KAREN_TEACUP"
+  ],
+  "flags_raw": "GIFT_KAREN_TEACUP",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_A_HIGH_01",
+   "対象ヒロイン": "宮下カレン",
+   "商品": "高級ティーカップ（専用・高価格）",
+   "好感度変化": "内部好感度＋12",
+   "記録フラグ": "GIFT_KAREN_TEACUP"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_B_LOW_01",
+  "name": "『規律規律規律』（本）（専用・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "星マリア",
+  "background": "library",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "地の文",
+    "text": "図書室を出る前に、本を一冊差し出した。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "主人公",
+    "text": "先輩、これ。書店で見つけて、先輩しか思い浮かばなかったんで。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "……『規律規律規律』。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女はタイトルを三度、声に出して読んだ。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "ふむ。……ふむふむ。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "主人公",
+    "text": "（怒るか笑うか、どっちだ……？）",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "いい本だ。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "主人公",
+    "text": "え、即決ですか。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "規律とは何か、なぜ人は規律を破るのか、どうすれば守れるのか。三部構成で、著者の姿勢が一貫している。……君は、私がこういう本を好むと、よく見ていたのだな。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "主人公",
+    "text": "まあ、先輩といえば、ですから。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "からかっているのか、褒めているのか分からんな。……だが、悪い気はしない。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "今夜から読む。感想は、後日きちんと伝えよう。ありがとう、（主人公名）。",
+    "expr": "normal",
+    "bg": "library"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋5",
+  "flags": [
+   "GIFT_MARIA_BOOK"
+  ],
+  "flags_canonical": [
+   "GIFT_MARIA_BOOK"
+  ],
+  "flags_raw": "GIFT_MARIA_BOOK",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_B_LOW_01",
+   "対象ヒロイン": "星マリア",
+   "商品": "『規律規律規律』（本）（専用・低価格）",
+   "好感度変化": "内部好感度＋5",
+   "記録フラグ": "GIFT_MARIA_BOOK"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_B_HIGH_01",
+  "name": "昆虫標本セット（専用・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "星マリア",
+  "background": "library",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "地の文",
+    "text": "箱を渡すと、マリアは珍しく、開ける手を止めた。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "……昆虫標本セット。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "主人公",
+    "text": "前に図書室で、甲虫図鑑から目が離せなくなってたじゃないですか。……あと、採集の話をしてくれたとき、先輩すごく楽しそうだったんで。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "…………。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女は箱の中の標本を、一つ一つ、丁寧に眺めた。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "……ツヤクワガタ。いい標本だ。展足も丁寧で、触角が折れていない。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "主人公",
+    "text": "（詳しい……！）",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "生徒会長が昆虫標本を喜ぶなど、他の生徒が知れば驚くだろうな。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "だが、君は驚かなかった。私の、そういうところまで見ていてくれた。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女は箱を両手でしっかりと抱えた。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "……大切にする。これは私の部屋の、一番いい場所に飾ろう。ありがとう。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "主人公",
+    "text": "喜んでもらえてよかったです。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "ああ。……今度、私のコレクションも見せよう。君になら、見せてもいいと思える。",
+    "expr": "normal",
+    "bg": "library"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋12",
+  "flags": [
+   "GIFT_MARIA_SPECIMEN"
+  ],
+  "flags_canonical": [
+   "GIFT_MARIA_SPECIMEN"
+  ],
+  "flags_raw": "GIFT_MARIA_SPECIMEN",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_B_HIGH_01",
+   "対象ヒロイン": "星マリア",
+   "商品": "昆虫標本セット（専用・高価格）",
+   "好感度変化": "内部好感度＋12",
+   "記録フラグ": "GIFT_MARIA_SPECIMEN"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_LOW_01",
+  "name": "パワーリスト（専用・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "百瀬ナツ",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "地の文",
+    "text": "練習の後、タオルと一緒にパワーリストを放った。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "ナツ、ほら。これやる。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "お、なになに……パワーリスト！",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女はその場で手首に巻き、ぐっと拳を握った。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "説明書き見て！　『つけるとこうげきの努力値が上がりそう』だって！　……上がり『そう』って、絶妙に自信ないのがいいよね！",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "お前なら本当に上がりそうだからな。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "ふふん、任せて。サーブの速度で証明してあげる！",
+    "expr": "smile",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "……って、ていうか。私が筋トレ好きなの、覚えててくれたんだ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "弁当二段の人のこと、忘れる方が難しい。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "それはそれ、これはこれ！　……ありがとう。次の練習から早速つける！",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋5",
+  "flags": [
+   "GIFT_NATSU_WRIST"
+  ],
+  "flags_canonical": [
+   "GIFT_NATSU_WRIST"
+  ],
+  "flags_raw": "GIFT_NATSU_WRIST",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_LOW_01",
+   "対象ヒロイン": "百瀬ナツ",
+   "商品": "パワーリスト（専用・低価格）",
+   "好感度変化": "内部好感度＋5",
+   "記録フラグ": "GIFT_NATSU_WRIST"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_HIGH_01",
+  "name": "高級プロテイン（専用・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "百瀬ナツ",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "地の文",
+    "text": "大きな袋を渡すと、ナツは両手で受け止めて目を丸くした。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "うわっ、重……！　これ、高級プロテインじゃん！　しかも一番大きいサイズ！",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "大会が近いんだろ。体作りに使えると思って。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "……知ってるよ、これ。部員のみんなで『いつか買おう』って話してたやつ。高いから、誰も買えてなかったの。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "じゃあ、エースが最初に使うといい。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "……っ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女は袋をぎゅっと抱きしめた。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "あんたさ、私の試合のこと、ちゃんと気にかけてくれてたんだ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "そりゃ、同じクラスのエースだし。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "……ありがとう。これ飲んで、新人戦、絶対いいとこまで行くから。……見ててね。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "地の文",
+    "text": "最後の「見ててね」だけ、少し小さな声だった。",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋12",
+  "flags": [
+   "GIFT_NATSU_PROTEIN"
+  ],
+  "flags_canonical": [
+   "GIFT_NATSU_PROTEIN"
+  ],
+  "flags_raw": "GIFT_NATSU_PROTEIN",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_HIGH_01",
+   "対象ヒロイン": "百瀬ナツ",
+   "商品": "高級プロテイン（専用・高価格）",
+   "好感度変化": "内部好感度＋12",
+   "記録フラグ": "GIFT_NATSU_PROTEIN"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_D_LOW_01",
+  "name": "純正コントローラー（専用・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "蓮見マシロ",
+  "background": "park",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "地の文",
+    "text": "帰り道のベンチで、箱を差し出した。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "主人公",
+    "text": "マシロ、これ。コントローラー。純正のやつ。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "んなー……。先輩、うちに？",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女は箱を裏返して、説明書きを読んだ。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "『とりあえず何かの純正。純正なんだから買って間違いないだろう』……。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "……この説明、適当なのに、間違ってないのがすごい。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "主人公",
+    "text": "だろ。お前にぴったりだと思って。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "純正はね、入力遅延が少ないの。サイファイ6だと、1フレームの差が勝敗を分けるから……。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女はコントローラーを両手で持ち、ボタンをカチカチと押した。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "……感触、いい。先輩、うちがゲーム好きなの、覚えててくれたんだ。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "主人公",
+    "text": "忘れるわけないだろ。初対面のときから言ってたし。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "……じゃあ、今度これで対戦しよ。手加減は、しないけど。",
+    "expr": "normal",
+    "bg": "park"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋5",
+  "flags": [
+   "GIFT_MASHIRO_CONTROLLER"
+  ],
+  "flags_canonical": [
+   "GIFT_MASHIRO_CONTROLLER"
+  ],
+  "flags_raw": "GIFT_MASHIRO_CONTROLLER",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_D_LOW_01",
+   "対象ヒロイン": "蓮見マシロ",
+   "商品": "純正コントローラー（専用・低価格）",
+   "好感度変化": "内部好感度＋5",
+   "記録フラグ": "GIFT_MASHIRO_CONTROLLER"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_D_HIGH_01",
+  "name": "PS6（専用・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "蓮見マシロ",
+  "background": "park",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "地の文",
+    "text": "大きな箱を差し出すと、マシロの目が、今日一番大きく開いた。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "……PS6。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "主人公",
+    "text": "発売日に並んだ。お前、配信でも使えるって言ってたろ。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "んなー……。先輩、これ、高いやつ……。うちなんかに、いいの……？",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "主人公",
+    "text": "いいから、受け取れ。シロマのファン代表として投資だ。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "…………。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女は箱を抱えたまま、しばらく黙っていた。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "……うちの配信、見てくれてるんだ。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "主人公",
+    "text": "たまに、な。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "顔出しなしだから、誰が見てるか全然わからないのに。……なんか、変な感じ。嬉しい、変な感じ。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "……ありがとう。大事に使う。新しい大会の練習も、これでやる。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "あー……。じゃあ、お礼に。今度の配信、先輩だけに分かる合図、送るね。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "主人公",
+    "text": "（ファン冥利に尽きるやつだ……。）",
+    "expr": "normal",
+    "bg": "park"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋12",
+  "flags": [
+   "GIFT_MASHIRO_PS6"
+  ],
+  "flags_canonical": [
+   "GIFT_MASHIRO_PS6"
+  ],
+  "flags_raw": "GIFT_MASHIRO_PS6",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_D_HIGH_01",
+   "対象ヒロイン": "蓮見マシロ",
+   "商品": "PS6（専用・高価格）",
+   "好感度変化": "内部好感度＋12",
+   "記録フラグ": "GIFT_MASHIRO_PS6"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_E_LOW_01",
+  "name": "楽譜集（専用・低価格）※シナリオ側提案品",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "一ノ瀬リン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "地の文",
+    "text": "練習の帰り、楽譜集を取り出した。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "一ノ瀬、これ。ピアノの楽譜集。前に『新しい曲にも挑戦したい』って言ってたろ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "え……私に？",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女は表紙をなぞり、それからぱらぱらとページをめくった。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "……この曲集、私、楽器店で何度も手に取ってたの。でも、自分のためだけに買うのは後回しでいいかなって。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "たまには自分のために使えよ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "……ふふ。ありがとう。（主人公名）くん、私の話、よく覚えてるね。",
+    "expr": "smile",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "そりゃ、教えてもらってる立場だし。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "じゃあ、今度この中から一曲弾くね。（主人公名）くんがくれた楽譜の、最初の曲。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "……楽しみにしてて。",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋5",
+  "flags": [
+   "GIFT_RIN_SCORE"
+  ],
+  "flags_canonical": [
+   "GIFT_RIN_SCORE"
+  ],
+  "flags_raw": "GIFT_RIN_SCORE",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_E_LOW_01",
+   "対象ヒロイン": "一ノ瀬リン",
+   "商品": "楽譜集（専用・低価格）※シナリオ側提案品",
+   "好感度変化": "内部好感度＋5",
+   "記録フラグ": "GIFT_RIN_SCORE"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_E_HIGH_01",
+  "name": "本革楽譜ケース（専用・高価格）※シナリオ側提案品",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "一ノ瀬リン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "地の文",
+    "text": "ケースを渡すと、リンは両手で受け取って、革の感触を確かめるように撫でた。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "……本革の、楽譜ケース。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "お前の楽譜、いつもクリアファイルに入れて持ち歩いてるだろ。雨の日とか、折れそうで見てるこっちが心配でさ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "…………。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "……そんなところまで、見ててくれたんだ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "まあ、同じ部活だし。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "ううん。それだけじゃないと思う。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女はケースを胸に抱えて、小さく笑った。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "私、いつも人のことばかり気にしてて、自分の持ち物は後回しにしがちなの。……それを、直そうとしてくれたみたいで、嬉しい。",
+    "expr": "smile",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "ありがとう。大事に使うね。……このケースを持ってステージに立つときは、きっと（主人公名）くんのことを思い出すと思う。",
+    "expr": "smile",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "（……なんだか、すごいものをもらった気分だ。）",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋12",
+  "flags": [
+   "GIFT_RIN_CASE"
+  ],
+  "flags_canonical": [
+   "GIFT_RIN_CASE"
+  ],
+  "flags_raw": "GIFT_RIN_CASE",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_E_HIGH_01",
+   "対象ヒロイン": "一ノ瀬リン",
+   "商品": "本革楽譜ケース（専用・高価格）※シナリオ側提案品",
+   "好感度変化": "内部好感度＋12",
+   "記録フラグ": "GIFT_RIN_CASE"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_X_KAREN_WRIST",
+  "name": "パワーリスト（ナツ専用・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "宮下カレン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "カレン",
+    "text": "……何、これ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "パワーリスト。ほら、運動するときに――",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "あたしに、運動用品？",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女はパワーリストを指先でつまみ上げた。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "言っておくけれど、あたしは運動が大の苦手なの。体育の成績がどうだったか、想像がつくでしょう？",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "す、すまん……。選ぶの失敗した。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "……まあ、選ぼうとしたこと自体は、認めてあげる。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "でも次は、もう少し相手のことを考えて選びなさい。……紅茶の話、あれだけしたのに。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "（次は絶対、紅茶にする……。）",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度0",
+  "flags": [
+   "GIFT_X_KAREN_WRIST"
+  ],
+  "flags_canonical": [
+   "GIFT_X_KAREN_WRIST"
+  ],
+  "flags_raw": "GIFT_X_KAREN_WRIST",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_X_KAREN_WRIST",
+   "対象ヒロイン": "宮下カレン",
+   "商品": "パワーリスト（ナツ専用・低価格）",
+   "好感度変化": "内部好感度0",
+   "記録フラグ": "GIFT_X_KAREN_WRIST"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_X_KAREN_INSECT",
+  "name": "昆虫標本セット（マリア専用・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "宮下カレン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "地の文",
+    "text": "箱の蓋を開けた瞬間、カレンの顔から血の気が引いた。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "ひっ……！",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "ど、どうした！？",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "む、虫……！　標本とはいえ、虫は虫でしょう……！",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女は箱から三歩分、後ずさった。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "ごめん！　カレンが苦手だって、考えてなかった……。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "……あなた、あたしの何を見ていたの……？",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "……ふう。……まあ、高かったのでしょう、これ。気持ちだけは、受け取っておくわ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "ただし！　その箱は今すぐ閉じなさい。……そして二度と、あたしの前で開けないこと。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "はい……。",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度−1（微減の目安）",
+  "flags": [
+   "GIFT_X_KAREN_INSECT"
+  ],
+  "flags_canonical": [
+   "GIFT_X_KAREN_INSECT"
+  ],
+  "flags_raw": "GIFT_X_KAREN_INSECT",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_X_KAREN_INSECT",
+   "対象ヒロイン": "宮下カレン",
+   "商品": "昆虫標本セット（マリア専用・高価格）",
+   "好感度変化": "内部好感度−1（微減の目安）",
+   "記録フラグ": "GIFT_X_KAREN_INSECT"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_X_KAREN_CONTROLLER",
+  "name": "純正コントローラー（マシロ専用・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "宮下カレン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "カレン",
+    "text": "……コントローラー？　あたし、ゲームはしないのだけれど。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "だよな……。いや、なんか『純正』って書いてあって、いいものなのかなって。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "『とりあえず何かの純正』……。説明まで適当なのね。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女はくすっと笑った。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "あたしの好みではないけれど、選んでくれたことは分かるわ。……蓮見さんに渡したら、きっと喜ぶと思う。",
+    "expr": "smile",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "気持ちだけ、ありがたく受け取るわね。",
+    "expr": "smile",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋1",
+  "flags": [
+   "GIFT_X_KAREN_CONTROLLER"
+  ],
+  "flags_canonical": [
+   "GIFT_X_KAREN_CONTROLLER"
+  ],
+  "flags_raw": "GIFT_X_KAREN_CONTROLLER",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_X_KAREN_CONTROLLER",
+   "対象ヒロイン": "宮下カレン",
+   "商品": "純正コントローラー（マシロ専用・低価格）",
+   "好感度変化": "内部好感度＋1",
+   "記録フラグ": "GIFT_X_KAREN_CONTROLLER"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_X_KAREN_SCORE",
+  "name": "楽譜集（リン専用・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "宮下カレン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "カレン",
+    "text": "楽譜集……。あたしは楽器は弾けないのよ？",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "あ、だよな。なんか表紙が上品で、カレンっぽいなと思って。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "……見た目で選んだのね。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女は呆れたようにため息をついたが、ページは丁寧にめくった。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "……まあ、譜面というのは眺める分には美しいものだわ。一ノ瀬さんなら、もっと喜ぶでしょうけれど。",
+    "expr": "angry",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "気持ちは受け取るわ。ありがとう。",
+    "expr": "angry",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋1",
+  "flags": [
+   "GIFT_X_KAREN_SCORE"
+  ],
+  "flags_canonical": [
+   "GIFT_X_KAREN_SCORE"
+  ],
+  "flags_raw": "GIFT_X_KAREN_SCORE",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_X_KAREN_SCORE",
+   "対象ヒロイン": "宮下カレン",
+   "商品": "楽譜集（リン専用・低価格）",
+   "好感度変化": "内部好感度＋1",
+   "記録フラグ": "GIFT_X_KAREN_SCORE"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_X_MARIA_MILKTEA",
+  "name": "ロイヤルミルクティー（カレン専用・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "星マリア",
+  "background": "library",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "マリア",
+    "text": "ロイヤルミルクティー。……私に、紅茶か。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "主人公",
+    "text": "生徒会の仕事で疲れてるかなって。たまには甘いのもどうですか。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "ふむ。……正直、私は紅茶の銘柄には詳しくない。宮下の方が、よほど喜ぶ品だと思うが。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "だが、『疲れているだろう』と気にかけてくれたことは嬉しい。……ありがたく頂こう。",
+    "expr": "normal",
+    "bg": "library"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋1",
+  "flags": [
+   "GIFT_X_MARIA_MILKTEA"
+  ],
+  "flags_canonical": [
+   "GIFT_X_MARIA_MILKTEA"
+  ],
+  "flags_raw": "GIFT_X_MARIA_MILKTEA",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_X_MARIA_MILKTEA",
+   "対象ヒロイン": "星マリア",
+   "商品": "ロイヤルミルクティー（カレン専用・低価格）",
+   "好感度変化": "内部好感度＋1",
+   "記録フラグ": "GIFT_X_MARIA_MILKTEA"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_X_MARIA_WRIST",
+  "name": "パワーリスト（ナツ専用・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "星マリア",
+  "background": "library",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "マリア",
+    "text": "パワーリスト。『つけるとこうげきの努力値が上がりそう』……。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "主人公",
+    "text": "先輩、運動も学年トップだって聞いたんで。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "運動は嫌いではない。だが、私の鍛え方は自重中心でな。……気持ちは受け取ろう。百瀬なら、もっと喜ぶだろう。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "ありがとう。部活動の指導のときにでも使わせてもらう。",
+    "expr": "normal",
+    "bg": "library"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋1",
+  "flags": [
+   "GIFT_X_MARIA_WRIST"
+  ],
+  "flags_canonical": [
+   "GIFT_X_MARIA_WRIST"
+  ],
+  "flags_raw": "GIFT_X_MARIA_WRIST",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_X_MARIA_WRIST",
+   "対象ヒロイン": "星マリア",
+   "商品": "パワーリスト（ナツ専用・低価格）",
+   "好感度変化": "内部好感度＋1",
+   "記録フラグ": "GIFT_X_MARIA_WRIST"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_X_MARIA_PS6",
+  "name": "PS6（マシロ専用・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "星マリア",
+  "background": "library",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "マリア",
+    "text": "……ゲーム機。しかも、最新型ではないか。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "主人公",
+    "text": "すみません、勢いで買っちゃって……。先輩、たまには息抜きも必要かなって。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "ふむ。……私はゲームの類には疎い。おそらく、蓮見の方が何倍も喜ぶ。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "だが、『息抜きをしろ』という君の忠告として受け取ろう。……少し、耳が痛いな。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "ありがとう。大切に……まず、説明書を熟読するところから始める。",
+    "expr": "normal",
+    "bg": "library"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋1",
+  "flags": [
+   "GIFT_X_MARIA_PS6"
+  ],
+  "flags_canonical": [
+   "GIFT_X_MARIA_PS6"
+  ],
+  "flags_raw": "GIFT_X_MARIA_PS6",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_X_MARIA_PS6",
+   "対象ヒロイン": "星マリア",
+   "商品": "PS6（マシロ専用・高価格）",
+   "好感度変化": "内部好感度＋1",
+   "記録フラグ": "GIFT_X_MARIA_PS6"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_X_MARIA_CASE",
+  "name": "本革楽譜ケース（リン専用・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "星マリア",
+  "background": "library",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "マリア",
+    "text": "楽譜ケース。……私は楽器を演奏しないのだが。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "主人公",
+    "text": "あ……ですよね。革の質が良くて、先輩の雰囲気に合うかなって思ったんですけど。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "ふむ。書類ケースとしてなら、使えそうだな。生徒会の資料は多い。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "本来の用途とは違うが、無駄にはしない。一ノ瀬なら目を輝かせる品だろう。……気持ちはありがたく受け取る。",
+    "expr": "normal",
+    "bg": "library"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋1",
+  "flags": [
+   "GIFT_X_MARIA_CASE"
+  ],
+  "flags_canonical": [
+   "GIFT_X_MARIA_CASE"
+  ],
+  "flags_raw": "GIFT_X_MARIA_CASE",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_X_MARIA_CASE",
+   "対象ヒロイン": "星マリア",
+   "商品": "本革楽譜ケース（リン専用・高価格）",
+   "好感度変化": "内部好感度＋1",
+   "記録フラグ": "GIFT_X_MARIA_CASE"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_X_NATSU_TEACUP",
+  "name": "高級ティーカップ（カレン専用・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "百瀬ナツ",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "ナツ",
+    "text": "おっ、なにこれ……って、うわ、ティーカップ！？　しかも、すごい薄いやつ！",
+    "expr": "surprise",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女は両手で、爆弾でも扱うみたいにカップを持ち上げた。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "イオソで一番いいやつ。……どう？",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "ど、どうって言われても……。私が持つと、絶対に割りそうで怖いんだけど！",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "力加減、普段から雑だからさ。プロテインのシェイカーと同じ感覚で振ったら終わるやつじゃん……。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "そ、そうか……。悪い、ナツには向いてなかったな。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "ううん、高いものだってのは分かるし、気持ちは嬉しいよ？",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "ただ、これはカレンに渡した方が、十倍喜ぶと思う。……ごめんね、私じゃ宝の持ち腐れだ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "（次は絶対、間違えない……。）",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度0",
+  "flags": [
+   "GIFT_X_NATSU_TEACUP"
+  ],
+  "flags_canonical": [
+   "GIFT_X_NATSU_TEACUP"
+  ],
+  "flags_raw": "GIFT_X_NATSU_TEACUP",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_X_NATSU_TEACUP",
+   "対象ヒロイン": "百瀬ナツ",
+   "商品": "高級ティーカップ（カレン専用・高価格）",
+   "好感度変化": "内部好感度0",
+   "記録フラグ": "GIFT_X_NATSU_TEACUP"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_X_NATSU_BOOK",
+  "name": "『規律規律規律』（本）（マリア専用・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "百瀬ナツ",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "ナツ",
+    "text": "『規律規律規律』……。うわぁ、タイトルからして硬そう……。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "お前、練習は真面目なのに、生活の方はちょっと雑だろ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "うっ……。図星。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女はページをぱらぱらめくって、苦笑いした。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "まあ、読んでみるよ。……三日で挫折したら、そのときは星先輩に譲るけどね。あの人なら絶対喜ぶ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "気持ちはありがとう！",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋1",
+  "flags": [
+   "GIFT_X_NATSU_BOOK"
+  ],
+  "flags_canonical": [
+   "GIFT_X_NATSU_BOOK"
+  ],
+  "flags_raw": "GIFT_X_NATSU_BOOK",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_X_NATSU_BOOK",
+   "対象ヒロイン": "百瀬ナツ",
+   "商品": "『規律規律規律』（本）（マリア専用・低価格）",
+   "好感度変化": "内部好感度＋1",
+   "記録フラグ": "GIFT_X_NATSU_BOOK"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_X_NATSU_CONTROLLER",
+  "name": "純正コントローラー（マシロ専用・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "百瀬ナツ",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "ナツ",
+    "text": "お、コントローラー！　私、ゲームはたまにしかやらないけど。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "『純正なんだから間違いない』らしいぞ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "その説明、適当すぎない！？",
+    "expr": "surprise",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女は笑いながらボタンを押した。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "まあ、友達と対戦するときに使えるね。……マシロちゃんに渡したら、目キラキラさせると思うけど。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "ありがとう、今度うちでゲーム大会やろう！",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋1",
+  "flags": [
+   "GIFT_X_NATSU_CONTROLLER"
+  ],
+  "flags_canonical": [
+   "GIFT_X_NATSU_CONTROLLER"
+  ],
+  "flags_raw": "GIFT_X_NATSU_CONTROLLER",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_X_NATSU_CONTROLLER",
+   "対象ヒロイン": "百瀬ナツ",
+   "商品": "純正コントローラー（マシロ専用・低価格）",
+   "好感度変化": "内部好感度＋1",
+   "記録フラグ": "GIFT_X_NATSU_CONTROLLER"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_X_NATSU_SCORE",
+  "name": "楽譜集（リン専用・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "百瀬ナツ",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "ナツ",
+    "text": "楽譜……。私、楽譜読めないんだよね。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "だよなぁ。なんか、表紙が爽やかでナツっぽいなって。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "見た目で選んだの！？",
+    "expr": "surprise",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女は呆れた顔をして、それから笑った。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "ま、気持ちは受け取るよ。リンに渡したら、すっごく喜ぶと思うけどね。",
+    "expr": "angry",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "ありがとう。……飾っとく！",
+    "expr": "angry",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋1",
+  "flags": [
+   "GIFT_X_NATSU_SCORE"
+  ],
+  "flags_canonical": [
+   "GIFT_X_NATSU_SCORE"
+  ],
+  "flags_raw": "GIFT_X_NATSU_SCORE",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_X_NATSU_SCORE",
+   "対象ヒロイン": "百瀬ナツ",
+   "商品": "楽譜集（リン専用・低価格）",
+   "好感度変化": "内部好感度＋1",
+   "記録フラグ": "GIFT_X_NATSU_SCORE"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_X_MASHIRO_MILKTEA",
+  "name": "ロイヤルミルクティー（カレン専用・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "蓮見マシロ",
+  "background": "park",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "マシロ",
+    "text": "んなー……。ミルクティー。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女は缶を両手で包んで、目を細めた。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "あったかくはないけど……甘そうで、好き。日向ぼっこのお供に、いいかも。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "主人公",
+    "text": "紅茶のうんちくは、カレンほど詳しくないけどな。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "うん。宮下先輩なら、もっとすごい反応すると思う。……でも、ありがと。もらうね。",
+    "expr": "normal",
+    "bg": "park"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋1",
+  "flags": [
+   "GIFT_X_MASHIRO_MILKTEA"
+  ],
+  "flags_canonical": [
+   "GIFT_X_MASHIRO_MILKTEA"
+  ],
+  "flags_raw": "GIFT_X_MASHIRO_MILKTEA",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_X_MASHIRO_MILKTEA",
+   "対象ヒロイン": "蓮見マシロ",
+   "商品": "ロイヤルミルクティー（カレン専用・低価格）",
+   "好感度変化": "内部好感度＋1",
+   "記録フラグ": "GIFT_X_MASHIRO_MILKTEA"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_X_MASHIRO_INSECT",
+  "name": "昆虫標本セット（マリア専用・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "蓮見マシロ",
+  "background": "park",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "マシロ",
+    "text": "あー……。虫の、標本。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女は箱を覗き込んで、ぽつりと言った。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "……動かない虫は、平気。見てると、だんだん眠くなってくる……。",
+    "expr": "sleepy",
+    "bg": "park"
+   },
+   {
+    "speaker": "主人公",
+    "text": "（褒め言葉なのか、それ……？）",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "星先輩なら、うちの百倍喜ぶと思うけど。……気持ちは、受け取るね。ありがと。",
+    "expr": "normal",
+    "bg": "park"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋1",
+  "flags": [
+   "GIFT_X_MASHIRO_INSECT"
+  ],
+  "flags_canonical": [
+   "GIFT_X_MASHIRO_INSECT"
+  ],
+  "flags_raw": "GIFT_X_MASHIRO_INSECT",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_X_MASHIRO_INSECT",
+   "対象ヒロイン": "蓮見マシロ",
+   "商品": "昆虫標本セット（マリア専用・高価格）",
+   "好感度変化": "内部好感度＋1",
+   "記録フラグ": "GIFT_X_MASHIRO_INSECT"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_X_MASHIRO_PROTEIN",
+  "name": "高級プロテイン（ナツ専用・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "蓮見マシロ",
+  "background": "park",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "マシロ",
+    "text": "……プロテイン。大きい袋。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "主人公",
+    "text": "お前、体力なさすぎるから。少しは栄養を――",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "んなー……。うち、これ飲んだら筋肉ついちゃう……？",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "主人公",
+    "text": "ついた方がいいだろ。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "……百瀬先輩の方が、絶対喜ぶやつだと思うけど。まあ、気が向いたら飲んでみる。ありがと。",
+    "expr": "normal",
+    "bg": "park"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋1",
+  "flags": [
+   "GIFT_X_MASHIRO_PROTEIN"
+  ],
+  "flags_canonical": [
+   "GIFT_X_MASHIRO_PROTEIN"
+  ],
+  "flags_raw": "GIFT_X_MASHIRO_PROTEIN",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_X_MASHIRO_PROTEIN",
+   "対象ヒロイン": "蓮見マシロ",
+   "商品": "高級プロテイン（ナツ専用・高価格）",
+   "好感度変化": "内部好感度＋1",
+   "記録フラグ": "GIFT_X_MASHIRO_PROTEIN"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_X_MASHIRO_CASE",
+  "name": "本革楽譜ケース（リン専用・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "蓮見マシロ",
+  "background": "park",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "マシロ",
+    "text": "あー……。楽譜ケース。革の、いいやつ。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女はケースを抱えて、頬を寄せた。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "……ベースの譜面、入れてみる。たまにしか部活行かないけど、行くときは、これ持ってく。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "主人公",
+    "text": "タンバリンの日もな。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "うん。……リン先輩なら、もっとちゃんと喜ぶと思うけど。うちも、嬉しいよ。ありがと。",
+    "expr": "normal",
+    "bg": "park"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋1",
+  "flags": [
+   "GIFT_X_MASHIRO_CASE"
+  ],
+  "flags_canonical": [
+   "GIFT_X_MASHIRO_CASE"
+  ],
+  "flags_raw": "GIFT_X_MASHIRO_CASE",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_X_MASHIRO_CASE",
+   "対象ヒロイン": "蓮見マシロ",
+   "商品": "本革楽譜ケース（リン専用・高価格）",
+   "好感度変化": "内部好感度＋1",
+   "記録フラグ": "GIFT_X_MASHIRO_CASE"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_X_RIN_MILKTEA",
+  "name": "ロイヤルミルクティー（カレン専用・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "一ノ瀬リン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "リン",
+    "text": "ロイヤルミルクティー。ありがとう、練習の後に飲むね。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "カレンほど紅茶に詳しくはないけど、疲れたときにはいいかなって。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "うん、甘くてほっとする味、私も好きだよ。……カレンちゃんに渡したら、きっと銘柄の話で盛り上がると思うけど。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "私も嬉しいよ。ありがとう。",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋1",
+  "flags": [
+   "GIFT_X_RIN_MILKTEA"
+  ],
+  "flags_canonical": [
+   "GIFT_X_RIN_MILKTEA"
+  ],
+  "flags_raw": "GIFT_X_RIN_MILKTEA",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_X_RIN_MILKTEA",
+   "対象ヒロイン": "一ノ瀬リン",
+   "商品": "ロイヤルミルクティー（カレン専用・低価格）",
+   "好感度変化": "内部好感度＋1",
+   "記録フラグ": "GIFT_X_RIN_MILKTEA"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_X_RIN_INSECT",
+  "name": "昆虫標本セット（マリア専用・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "一ノ瀬リン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "リン",
+    "text": "わ……昆虫標本。すごく、立派なんだね。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "……ごめん、一ノ瀬の好みとは違ったか。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "ううん、気持ちは嬉しいよ。ただ、私よりずっと喜ぶ人がいる気がして。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "星先輩、前に虫の話をしたとき、すごく楽しそうだったから。……でも、選んでくれてありがとう。",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋1",
+  "flags": [
+   "GIFT_X_RIN_INSECT"
+  ],
+  "flags_canonical": [
+   "GIFT_X_RIN_INSECT"
+  ],
+  "flags_raw": "GIFT_X_RIN_INSECT",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_X_RIN_INSECT",
+   "対象ヒロイン": "一ノ瀬リン",
+   "商品": "昆虫標本セット（マリア専用・高価格）",
+   "好感度変化": "内部好感度＋1",
+   "記録フラグ": "GIFT_X_RIN_INSECT"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_X_RIN_WRIST",
+  "name": "パワーリスト（ナツ専用・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "一ノ瀬リン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "リン",
+    "text": "パワーリスト……。『こうげきの努力値が上がりそう』って、面白い説明だね。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "キーボード弾くときの手首にいいかなって。……こじつけだけど。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "ふふ、ありがとう。気持ちは受け取るね。……ナツちゃんに渡したら、もっと喜びそうだけど。",
+    "expr": "smile",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "練習のときに、つけてみるね。",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋1",
+  "flags": [
+   "GIFT_X_RIN_WRIST"
+  ],
+  "flags_canonical": [
+   "GIFT_X_RIN_WRIST"
+  ],
+  "flags_raw": "GIFT_X_RIN_WRIST",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_X_RIN_WRIST",
+   "対象ヒロイン": "一ノ瀬リン",
+   "商品": "パワーリスト（ナツ専用・低価格）",
+   "好感度変化": "内部好感度＋1",
+   "記録フラグ": "GIFT_X_RIN_WRIST"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_X_RIN_PS6",
+  "name": "PS6（マシロ専用・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "一ノ瀬リン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "リン",
+    "text": "えっ、PS6……！？　こんな高いもの、私なんかがもらっていいの？",
+    "expr": "surprise",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "ゲームもたまには息抜きになるかなって。……勢いだったのは内緒で。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "ありがとう……。でも、正直に言うね。マシロちゃんに渡した方が、ずっとずっと喜ぶと思う。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "それでも、私のために選んでくれたことは、すごく嬉しいよ。",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋1",
+  "flags": [
+   "GIFT_X_RIN_PS6"
+  ],
+  "flags_canonical": [
+   "GIFT_X_RIN_PS6"
+  ],
+  "flags_raw": "GIFT_X_RIN_PS6",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_X_RIN_PS6",
+   "対象ヒロイン": "一ノ瀬リン",
+   "商品": "PS6（マシロ専用・高価格）",
+   "好感度変化": "内部好感度＋1",
+   "記録フラグ": "GIFT_X_RIN_PS6"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_KAREN_FLOWER",
+  "name": "季節の花束（共通・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "宮下カレン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "カレン",
+    "text": "……花束。あたしに？",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "店先で見て、色合いがカレンっぽかったから。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "……ふん。花の名前も知らないくせに。",
+    "expr": "tsun",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "……でも、悪くないセンスね。大事に飾るわ。ありがとう。",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋2",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_KAREN_FLOWER",
+   "対象ヒロイン": "宮下カレン",
+   "商品": "季節の花束（共通・低価格）",
+   "好感度変化": "内部好感度＋2"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_KAREN_COOKIE",
+  "name": "手作りクッキー詰め合わせ（共通・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "宮下カレン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "カレン",
+    "text": "クッキー……。手作り？",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "イオソの手作り市で買ったやつ。紅茶に合いそうだなって。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "……合わせる相手を考えるようになったのね。成長したじゃない。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "今度、紅茶と一緒に頂くわ。ありがとう。",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋2",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_KAREN_COOKIE",
+   "対象ヒロイン": "宮下カレン",
+   "商品": "手作りクッキー詰め合わせ（共通・低価格）",
+   "好感度変化": "内部好感度＋2"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_KAREN_CHOCO",
+  "name": "高級チョコレート（共通・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "宮下カレン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "カレン",
+    "text": "……このチョコレート、有名なところのじゃない。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "紅茶にも合うらしいぞ。店員さんが言ってた。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "ふふ、よく選んだわね。チョコレートと紅茶の組み合わせは、間違いないもの。",
+    "expr": "smile",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "……あたしの好みを、外さなくなってきたじゃない。ありがとう。",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋6",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_KAREN_CHOCO",
+   "対象ヒロイン": "宮下カレン",
+   "商品": "高級チョコレート（共通・高価格）",
+   "好感度変化": "内部好感度＋6"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_KAREN_STARBOOK",
+  "name": "星空図鑑（共通・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "宮下カレン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "カレン",
+    "text": "星空図鑑……。綺麗な本ね。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "たまには紅茶以外の話もできるかなって。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "……いいわね。ベランダで紅茶を飲みながら眺めたら、きっと素敵だわ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "ありがとう。今度、感想を聞かせてあげる。",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋6",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_KAREN_STARBOOK",
+   "対象ヒロイン": "宮下カレン",
+   "商品": "星空図鑑（共通・高価格）",
+   "好感度変化": "内部好感度＋6"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_MARIA_FLOWER",
+  "name": "季節の花束（共通・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "星マリア",
+  "background": "library",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "マリア",
+    "text": "花束……。私に、か。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "主人公",
+    "text": "生徒会室に花があったら、来た人もほっとするかなって。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "ふむ。……そういう理由なら、受け取ろう。いや――",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "理由などなくとも、嬉しいものだな。ありがとう。",
+    "expr": "normal",
+    "bg": "library"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋2",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_MARIA_FLOWER",
+   "対象ヒロイン": "星マリア",
+   "商品": "季節の花束（共通・低価格）",
+   "好感度変化": "内部好感度＋2"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_MARIA_COOKIE",
+  "name": "手作りクッキー詰め合わせ（共通・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "星マリア",
+  "background": "library",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "マリア",
+    "text": "クッキー。手作りのものか。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "主人公",
+    "text": "仕事の合間にでも。先輩、休憩なさすぎるんで。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "……図星だな。では、ありがたく。お茶と一緒に頂こう。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "心配してくれて、ありがとう。",
+    "expr": "normal",
+    "bg": "library"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋2",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_MARIA_COOKIE",
+   "対象ヒロイン": "星マリア",
+   "商品": "手作りクッキー詰め合わせ（共通・低価格）",
+   "好感度変化": "内部好感度＋2"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_MARIA_CHOCO",
+  "name": "高級チョコレート（共通・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "星マリア",
+  "background": "library",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "マリア",
+    "text": "高級チョコレート。……これは、なかなかの品だな。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "主人公",
+    "text": "たまには、ちゃんと自分を甘やかしてください。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "ふむ。……自分を甘やかす、か。苦手な分野だが、君に言われると試してみる気になる。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "ありがとう。一粒ずつ、大切に食べよう。",
+    "expr": "normal",
+    "bg": "library"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋6",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_MARIA_CHOCO",
+   "対象ヒロイン": "星マリア",
+   "商品": "高級チョコレート（共通・高価格）",
+   "好感度変化": "内部好感度＋6"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_MARIA_STARBOOK",
+  "name": "星空図鑑（共通・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "星マリア",
+  "background": "library",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "マリア",
+    "text": "星空図鑑。……星座の成り立ちまで載っているのか。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "主人公",
+    "text": "勉強ばっかりじゃなくて、たまには空を見るのもいいかなって。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "ふむ。実は、星を眺めるのは嫌いではない。規則正しく並んでいるからな。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "……ありがとう。今夜、早速開いてみよう。",
+    "expr": "normal",
+    "bg": "library"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋6",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_MARIA_STARBOOK",
+   "対象ヒロイン": "星マリア",
+   "商品": "星空図鑑（共通・高価格）",
+   "好感度変化": "内部好感度＋6"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_NATSU_FLOWER",
+  "name": "季節の花束（共通・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "百瀬ナツ",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "ナツ",
+    "text": "え、花束！？　私に！？",
+    "expr": "surprise",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "おう。なんか、元気な色がナツっぽかったから。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "……私、花もらうの初めてかも。なんか、くすぐったいね。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "ありがとう！　部屋に飾る！",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋2",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_NATSU_FLOWER",
+   "対象ヒロイン": "百瀬ナツ",
+   "商品": "季節の花束（共通・低価格）",
+   "好感度変化": "内部好感度＋2"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_NATSU_COOKIE",
+  "name": "手作りクッキー詰め合わせ（共通・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "百瀬ナツ",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "ナツ",
+    "text": "クッキー！　やった、食べ物だ！",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "練習後の糖分補給に。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "分かってるじゃん！　……あ、でも手作りって書いてある。作った人の気持ちごと頂くね。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "ありがとう！　三秒でなくなる自信ある！",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋2",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_NATSU_COOKIE",
+   "対象ヒロイン": "百瀬ナツ",
+   "商品": "手作りクッキー詰め合わせ（共通・低価格）",
+   "好感度変化": "内部好感度＋2"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_NATSU_CHOCO",
+  "name": "高級チョコレート（共通・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "百瀬ナツ",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "ナツ",
+    "text": "うわ、高そうなチョコ……！　一粒が小さいのに、ずっしりしてる。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "たまには高いやつも食べてみろ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "……ん！　濃い！　口の中でとける！",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "ありがとう！　これは一気に食べずに、試合の前の勝負飯……いや、勝負菓子にする！",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋6",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_NATSU_CHOCO",
+   "対象ヒロイン": "百瀬ナツ",
+   "商品": "高級チョコレート（共通・高価格）",
+   "好感度変化": "内部好感度＋6"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_NATSU_STARBOOK",
+  "name": "星空図鑑（共通・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "百瀬ナツ",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "ナツ",
+    "text": "星空図鑑。……私、勉強は苦手だけど、星は好きだよ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "河川敷で練習した帰りとか、よく見えるだろ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "うん！　今度、図鑑持って確かめてみる。……ありがとう、こういうの初めてもらった。",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋6",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_NATSU_STARBOOK",
+   "対象ヒロイン": "百瀬ナツ",
+   "商品": "星空図鑑（共通・高価格）",
+   "好感度変化": "内部好感度＋6"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_MASHIRO_FLOWER",
+  "name": "季節の花束（共通・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "蓮見マシロ",
+  "background": "park",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "マシロ",
+    "text": "んなー……。お花。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女は花束に顔を寄せて、くんくんと匂いを嗅いだ。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "……いい匂い。日向ぼっこの場所に持ってったら、もっと気持ちよさそう。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "ありがと、先輩。",
+    "expr": "normal",
+    "bg": "park"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋2",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_MASHIRO_FLOWER",
+   "対象ヒロイン": "蓮見マシロ",
+   "商品": "季節の花束（共通・低価格）",
+   "好感度変化": "内部好感度＋2"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_MASHIRO_COOKIE",
+  "name": "手作りクッキー詰め合わせ（共通・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "蓮見マシロ",
+  "background": "park",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "マシロ",
+    "text": "クッキー……。手作りのやつ。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "主人公",
+    "text": "ゲームの合間にでも食え。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "あー……。配信の休憩中に食べる。リスナーには内緒で。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "……ありがと。もらうね。",
+    "expr": "normal",
+    "bg": "park"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋2",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_MASHIRO_COOKIE",
+   "対象ヒロイン": "蓮見マシロ",
+   "商品": "手作りクッキー詰め合わせ（共通・低価格）",
+   "好感度変化": "内部好感度＋2"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_MASHIRO_CHOCO",
+  "name": "高級チョコレート（共通・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "蓮見マシロ",
+  "background": "park",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "マシロ",
+    "text": "……高級チョコ。一粒、食べてみていい？",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "主人公",
+    "text": "お前のだろ。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "……ん。……濃くて、とける。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "これ、集中したいときに一粒ずつ食べるやつだ。……ありがと、大事に食べる。",
+    "expr": "normal",
+    "bg": "park"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋6",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_MASHIRO_CHOCO",
+   "対象ヒロイン": "蓮見マシロ",
+   "商品": "高級チョコレート（共通・高価格）",
+   "好感度変化": "内部好感度＋6"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_MASHIRO_STARBOOK",
+  "name": "星空図鑑（共通・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "蓮見マシロ",
+  "background": "park",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "マシロ",
+    "text": "星空図鑑……。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女はページをめくりながら、目を細めた。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "うち、夜型だから。ゲームの合間に星見たら、目に優しそう。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "……ベンチから見える星、今度確かめてみる。ありがと。",
+    "expr": "normal",
+    "bg": "park"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋6",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_MASHIRO_STARBOOK",
+   "対象ヒロイン": "蓮見マシロ",
+   "商品": "星空図鑑（共通・高価格）",
+   "好感度変化": "内部好感度＋6"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_RIN_FLOWER",
+  "name": "季節の花束（共通・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "一ノ瀬リン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "リン",
+    "text": "わあ……花束。ありがとう、すごく綺麗。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "店の前を通ったら、一ノ瀬の顔が浮かんでさ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "……ふふ、嬉しい。ピアノの上に飾るね。練習のとき、目に入る場所に。",
+    "expr": "smile",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋2",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_RIN_FLOWER",
+   "対象ヒロイン": "一ノ瀬リン",
+   "商品": "季節の花束（共通・低価格）",
+   "好感度変化": "内部好感度＋2"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_RIN_COOKIE",
+  "name": "手作りクッキー詰め合わせ（共通・低価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "一ノ瀬リン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "リン",
+    "text": "手作りクッキー。……作った人の気持ちがこもってるね。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "部活のみんなで分けて食ってもいいし。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "うん、そうする。……でも、最初の一枚は私がもらうね。くれた人の分も含めて、大事に食べる。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "ありがとう。",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋2",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_RIN_COOKIE",
+   "対象ヒロイン": "一ノ瀬リン",
+   "商品": "手作りクッキー詰め合わせ（共通・低価格）",
+   "好感度変化": "内部好感度＋2"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_RIN_CHOCO",
+  "name": "高級チョコレート（共通・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "一ノ瀬リン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "リン",
+    "text": "高級チョコレート……。こんなにいいもの、私に？",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "いつもみんなに配ってばっかりだから。たまには一ノ瀬がもらう側。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "……ありがとう。じゃあ、一粒ずつ、自分のご褒美に食べるね。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "……（主人公名）くんって、私のこと、よく見てるんだね。",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋6",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_RIN_CHOCO",
+   "対象ヒロイン": "一ノ瀬リン",
+   "商品": "高級チョコレート（共通・高価格）",
+   "好感度変化": "内部好感度＋6"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_C_RIN_STARBOOK",
+  "name": "星空図鑑（共通・高価格）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "一ノ瀬リン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "リン",
+    "text": "星空図鑑……。写真がすごく綺麗。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "曲のイメージ作りにでもなるかなって。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "うん。星を見ながら弾く曲って、きっと優しい音がすると思う。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "ありがとう。今度、星をテーマに一曲選んでみるね。",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋6",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_C_RIN_STARBOOK",
+   "対象ヒロイン": "一ノ瀬リン",
+   "商品": "星空図鑑（共通・高価格）",
+   "好感度変化": "内部好感度＋6"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_DUMMY_KAREN",
+  "name": "謎の筋トレグッズ（ダミー）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "宮下カレン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "カレン",
+    "text": "……何、これ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "『握るだけで全てが解決する』って書いてあった。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "何が解決するのよ。……あなた、たまに本当に分からないものを買うわね。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "気持ちだけ受け取っておくわ。……次は紅茶でお願い。",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度0",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_DUMMY_KAREN",
+   "対象ヒロイン": "宮下カレン",
+   "商品": "謎の筋トレグッズ（ダミー）",
+   "好感度変化": "内部好感度0"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_DUMMY_MARIA",
+  "name": "謎の筋トレグッズ（ダミー）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "星マリア",
+  "background": "library",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "マリア",
+    "text": "……これは、何に使うものだ？",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "主人公",
+    "text": "俺もよく分かってないです。説明書が英語で……。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "ふむ。用途不明の器具か。……規律ある使い方も定まっていないな。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "気持ちは受け取る。だが、次は用途のはっきりしたものを頼む。",
+    "expr": "normal",
+    "bg": "library"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度0",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_DUMMY_MARIA",
+   "対象ヒロイン": "星マリア",
+   "商品": "謎の筋トレグッズ（ダミー）",
+   "好感度変化": "内部好感度0"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_DUMMY_NATSU",
+  "name": "謎の筋トレグッズ（ダミー）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "百瀬ナツ",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "ナツ",
+    "text": "お、筋トレグッズ！？",
+    "expr": "surprise",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女はグッズを握ったり、引っ張ったり、首にかけようとしたりした。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "……ごめん。これ、どう使うのか全然分かんない。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "俺もだ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "筋トレ好きの私でも刺さらないって、逆にすごい商品だね……。気持ちだけ、ありがとう！",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度0",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_DUMMY_NATSU",
+   "対象ヒロイン": "百瀬ナツ",
+   "商品": "謎の筋トレグッズ（ダミー）",
+   "好感度変化": "内部好感度0"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_DUMMY_MASHIRO",
+  "name": "謎の筋トレグッズ（ダミー）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "蓮見マシロ",
+  "background": "park",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "マシロ",
+    "text": "あー……。なに、これ。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "主人公",
+    "text": "握ると鍛えられる、らしい。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "……うち、握るのもめんどくさい……。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "枕の下に入れたら、寝てる間に鍛えられないかな……。……気持ちだけ、もらっとく。ありがと。",
+    "expr": "normal",
+    "bg": "park"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度0",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_DUMMY_MASHIRO",
+   "対象ヒロイン": "蓮見マシロ",
+   "商品": "謎の筋トレグッズ（ダミー）",
+   "好感度変化": "内部好感度0"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_DUMMY_RIN",
+  "name": "謎の筋トレグッズ（ダミー）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "一ノ瀬リン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "リン",
+    "text": "えっと……これは、楽器……じゃないよね？",
+    "expr": "surprise",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "筋トレグッズ、らしい。指の力にいいかなって思ったんだけど。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "ふふ、ありがとう。気持ちは嬉しいよ。",
+    "expr": "smile",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "……でも、どう使うのか分からないから、今度一緒に調べようね。",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度0",
+  "flags": [],
+  "flags_canonical": [],
+  "flags_raw": "",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_DUMMY_RIN",
+   "対象ヒロイン": "一ノ瀬リン",
+   "商品": "謎の筋トレグッズ（ダミー）",
+   "好感度変化": "内部好感度0"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_REPEAT_KAREN",
+  "name": "ロイヤルミルクティー（2回目以降）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "宮下カレン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "カレン",
+    "text": "……また、これ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "前に喜んでくれたから。外さないやつ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "……ふん。学習したのね。",
+    "expr": "tsun",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女は缶を受け取って、小さく笑った。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "カレン",
+    "text": "でも――二度も覚えていてくれるのは、悪くないわ。……ありがとう。",
+    "expr": "smile",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋5（専用・低価格の通常値）",
+  "flags": [
+   "GIFT_REPEAT_KAREN"
+  ],
+  "flags_canonical": [
+   "GIFT_REPEAT_KAREN"
+  ],
+  "flags_raw": "GIFT_REPEAT_KAREN",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_REPEAT_KAREN",
+   "対象ヒロイン": "宮下カレン",
+   "商品": "ロイヤルミルクティー（2回目以降）",
+   "好感度変化": "内部好感度＋5（専用・低価格の通常値）",
+   "記録フラグ": "GIFT_REPEAT_KAREN"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_REPEAT_MARIA",
+  "name": "『規律規律規律』（本）（2回目以降）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "星マリア",
+  "background": "library",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "マリア",
+    "text": "……また、この本を。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "主人公",
+    "text": "前のもらってくれたんで、続編があったんです。……じゃなくて、同じ本を二冊目です。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "ふむ。二冊目は、生徒会室に置こう。誰かが規律を破ったとき、黙って差し出すのに使える。",
+    "expr": "normal",
+    "bg": "library"
+   },
+   {
+    "speaker": "マリア",
+    "text": "……それにしても、君は私の好みをよく覚えているな。ありがとう。",
+    "expr": "normal",
+    "bg": "library"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋5（専用・低価格の通常値）",
+  "flags": [
+   "GIFT_REPEAT_MARIA"
+  ],
+  "flags_canonical": [
+   "GIFT_REPEAT_MARIA"
+  ],
+  "flags_raw": "GIFT_REPEAT_MARIA",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_REPEAT_MARIA",
+   "対象ヒロイン": "星マリア",
+   "商品": "『規律規律規律』（本）（2回目以降）",
+   "好感度変化": "内部好感度＋5（専用・低価格の通常値）",
+   "記録フラグ": "GIFT_REPEAT_MARIA"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_REPEAT_NATSU",
+  "name": "パワーリスト（2回目以降）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "百瀬ナツ",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "ナツ",
+    "text": "おっ、パワーリスト、また！？",
+    "expr": "surprise",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "前のがだいぶ擦り切れてたから。両手首分、揃えろ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "分かってるじゃん！　前のやつ、毎日の練習でボロボロになるまで使ったんだよ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "ナツ",
+    "text": "……覚えててくれて、ありがとう。新しい方も、ボロボロになるまで使うから！",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋5（専用・低価格の通常値）",
+  "flags": [
+   "GIFT_REPEAT_NATSU"
+  ],
+  "flags_canonical": [
+   "GIFT_REPEAT_NATSU"
+  ],
+  "flags_raw": "GIFT_REPEAT_NATSU",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_REPEAT_NATSU",
+   "対象ヒロイン": "百瀬ナツ",
+   "商品": "パワーリスト（2回目以降）",
+   "好感度変化": "内部好感度＋5（専用・低価格の通常値）",
+   "記録フラグ": "GIFT_REPEAT_NATSU"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_REPEAT_MASHIRO",
+  "name": "純正コントローラー（2回目以降）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "蓮見マシロ",
+  "background": "park",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "マシロ",
+    "text": "んなー……。コントローラー、また。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "主人公",
+    "text": "前のがヘタってきたって、配信で言ってただろ。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "……聞いててくれたんだ。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "地の文",
+    "text": "彼女は新しいコントローラーのボタンを、カチカチと押した。",
+    "expr": "normal",
+    "bg": "park"
+   },
+   {
+    "speaker": "マシロ",
+    "text": "予備があると、安心する。……ありがと、先輩。うちの好み、ちゃんと覚えてるんだね。",
+    "expr": "normal",
+    "bg": "park"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋5（専用・低価格の通常値）",
+  "flags": [
+   "GIFT_REPEAT_MASHIRO"
+  ],
+  "flags_canonical": [
+   "GIFT_REPEAT_MASHIRO"
+  ],
+  "flags_raw": "GIFT_REPEAT_MASHIRO",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_REPEAT_MASHIRO",
+   "対象ヒロイン": "蓮見マシロ",
+   "商品": "純正コントローラー（2回目以降）",
+   "好感度変化": "内部好感度＋5（専用・低価格の通常値）",
+   "記録フラグ": "GIFT_REPEAT_MASHIRO"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
+ },
+ {
+  "id": "GIFT_REPEAT_RIN",
+  "name": "楽譜集（2回目以降）",
+  "type": "プレゼント反応",
+  "date": "",
+  "conditions": "交流イベントの最後にプレゼントを渡した際に再生",
+  "cast": "一ノ瀬リン",
+  "background": "classroom",
+  "bgm": "",
+  "lines": [
+   {
+    "speaker": "リン",
+    "text": "楽譜集……前にもらったのと、違う曲集だね。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "主人公",
+    "text": "一冊目、だいぶ弾き込んでたみたいだから。第二弾。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "……見ててくれたんだ。うん、一冊目はもう、付箋だらけだよ。",
+    "expr": "normal",
+    "bg": "classroom"
+   },
+   {
+    "speaker": "リン",
+    "text": "ありがとう。（主人公名）くんがくれる楽譜は、私のレパートリーそのものになってるね。",
+    "expr": "normal",
+    "bg": "classroom"
+   }
+  ],
+  "choices": [],
+  "rewards": "内部好感度＋5（専用・低価格の通常値）",
+  "flags": [
+   "GIFT_REPEAT_RIN"
+  ],
+  "flags_canonical": [
+   "GIFT_REPEAT_RIN"
+  ],
+  "flags_raw": "GIFT_REPEAT_RIN",
+  "followups": "",
+  "fields": {
+   "ID": "GIFT_REPEAT_RIN",
+   "対象ヒロイン": "一ノ瀬リン",
+   "商品": "楽譜集（2回目以降）",
+   "好感度変化": "内部好感度＋5（専用・低価格の通常値）",
+   "記録フラグ": "GIFT_REPEAT_RIN"
+  },
+  "notes_field": "",
+  "source_file": "revised-vol14b-gifts.md",
+  "cond": {
+   "actions": [
+    "gift"
+   ]
+  }
  }
 ]

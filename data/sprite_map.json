@@ -278,13 +278,13 @@
   "hero": {
    "normal": "assets/sprites/sub/sub_hero_normal.webp"
   },
-  "rival": {
-   "normal": "assets/sprites/sub/sub_rival_normal.webp"
-  },
   "kawakita": {
    "normal": "assets/sprites/sub/sub_kawakita_normal.webp",
    "sigh": "assets/sprites/sub/sub_kawakita_sigh.webp",
    "surprise": "assets/sprites/sub/sub_kawakita_surprise.webp"
+  },
+  "rival": {
+   "normal": "assets/sprites/sub/sub_rival_normal.webp"
   },
   "shinohara": {
    "eat": "assets/sprites/sub/sub_shinohara_eat.webp",

@@ -24,7 +24,17 @@ button{font-family:inherit;cursor:pointer;}
 #screen-title{position:fixed;inset:0;overflow:hidden;background:#16283f url('assets/title_bg.webp') center/cover no-repeat;}
 #screen-dev{position:fixed;inset:0;overflow:hidden;background:#e9eff3;}
 #screen-dev .game-title{color:#14463a;text-shadow:none;}
-#screen-dev .title-box{height:100%;}
+#screen-dev .title-box{height:100%;max-width:1560px;}
+#screen-dev h3{margin:8px 0 6px;font-size:17px;color:#14463a;}
+/* 開発者画面：セクション群を横に複数カラムで配置し、全セクションが画面内に収まる構成にする。
+   イベント一覧は一列リスト（カラム内でスクロール）。 */
+.dev-cols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;flex:1;min-height:0;width:100%;margin-top:2px;}
+.dev-col-events{display:flex;flex-direction:column;min-height:0;min-width:0;}
+.dev-col-side{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0;overflow:hidden;}
+.dev-col-side section{display:flex;flex-direction:column;min-height:0;}
+.dev-file-sec{flex:1;}
+#screen-dev #dev-events{display:flex;flex-direction:column;gap:6px;flex:1;min-height:0;overflow:auto;margin-top:8px;}
+#screen-dev #dev-file-events{flex:1;min-height:0;overflow:auto;margin-top:6px;}
 .title-box{max-width:1240px;height:100vh;height:100dvh;margin:0 auto;padding:20px 34px 16px;display:flex;flex-direction:column;position:relative;}
 .logo-wrap{margin-top:2.5vh;padding-left:1vw;}
 .logo-sub{font-family:"Shippori Mincho",serif;letter-spacing:.55em;font-size:15px;color:#ffe0b2;text-shadow:0 1px 8px rgba(0,0,0,.8);margin-bottom:6px;}
@@ -225,6 +235,13 @@ input[type=range]{width:220px;}
 .shop-total{font-size:21px;font-weight:bold;color:#263238;}
 .shop-buy{margin:0 auto;background:#c94f78;color:#fff;border:none;border-radius:24px;padding:11px 42px;font-size:18px;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px rgba(201,79,120,.4);}
 .shop-leave{background:#fff;border:2px solid #90a4ae;color:#37474f;border-radius:20px;padding:9px 22px;font-size:16px;font-weight:600;cursor:pointer;}
+/* プレゼント選択（専用画面：ショップと同じリスト形式。リスト内だけスクロール可） */
+#screen-gift{position:fixed;inset:0;overflow:hidden;background:#173f35;padding:14px;}
+.gift-item{display:flex;align-items:center;gap:11px;padding:8px 13px;border:2px solid #d7ccc8;border-radius:11px;background:#fff;cursor:pointer;font-size:16px;font-weight:600;flex:none;}
+.gift-item img{width:44px;height:44px;object-fit:contain;flex:none;}
+.gift-item .si-name{flex:1;}
+.gift-item.sel{border-color:#c94f78;background:#fff5f8;}
+.gift-item.sel .si-name{color:#c2185b;}
 /* 週間リザルト（専用画面：2ページ構成） */
 #screen-result{position:fixed;inset:0;overflow:hidden;background:#f3ecd7;padding:14px;}
 .wr-box{max-width:1060px;margin:0 auto;height:100%;display:flex;flex-direction:column;}
@@ -354,6 +371,23 @@ input[type=range]{width:220px;}
 .dev-frow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0;}
 .dev-frow select{padding:8px 10px;font-size:15px;border:2px solid #90a4ae;border-radius:8px;background:#fff;}
 #dev-file-warn{color:#b71c1c;font-size:13.5px;line-height:1.6;white-space:pre-wrap;}
+
+/* 訪問競合ルーレット */
+#roulette{ position:absolute; inset:0; z-index:60; display:none; flex-direction:column; align-items:center; justify-content:center; background:radial-gradient(ellipse at 50% 38%, rgba(32,25,52,.90), rgba(5,5,12,.96) 75%); color:#fff; overflow:hidden; }
+#roulette.open{ display:flex; }
+.rl-light{ position:absolute; top:-150px; left:50%; width:360px; height:540px; margin-left:-180px; background:linear-gradient(rgba(255,236,170,.20), rgba(255,236,170,0) 70%); clip-path:polygon(42% 0, 58% 0, 100% 100%, 0 100%); transform-origin:50% 0; animation:rl-sway 2.6s ease-in-out infinite; pointer-events:none; }
+@keyframes rl-sway{ 0%,100%{ transform:rotate(-9deg); } 50%{ transform:rotate(9deg); } }
+#rl-title{ font-size:30px; letter-spacing:.12em; margin-bottom:34px; text-shadow:0 2px 14px rgba(0,0,0,.6); z-index:1; }
+#rl-chips{ display:flex; gap:22px; z-index:1; }
+.rl-chip{ min-width:150px; padding:18px 20px; border-radius:14px; background:rgba(255,255,255,.08); border:2px solid rgba(255,255,255,.25); text-align:center; transition:all .12s; }
+.rl-chip .rl-name{ font-size:22px; font-weight:700; }
+.rl-chip .rl-you{ display:block; font-size:11px; color:#ffd93d; margin-top:4px; letter-spacing:.2em; }
+.rl-chip.active{ background:radial-gradient(circle at 50% 30%, #fff3c4, #e8a04c); color:#23180a; border-color:#ffe9a8; transform:scale(1.13); box-shadow:0 0 44px 10px rgba(255,214,90,.55); }
+.rl-chip.winner{ background:radial-gradient(circle at 50% 30%, #ffe9f3, #c94f78); color:#fff; border-color:#ffd1e3; transform:scale(1.18); box-shadow:0 0 54px 14px rgba(201,79,120,.6); }
+#rl-result{ margin-top:36px; font-size:26px; font-weight:700; min-height:34px; z-index:1; text-align:center; }
+#rl-hint{ margin-top:10px; font-size:12px; color:rgba(255,255,255,.55); z-index:1; }
+.confetti{ position:absolute; top:-14px; width:9px; height:14px; border-radius:2px; z-index:45; pointer-events:none; animation-name:confetti-fall; animation-timing-function:linear; animation-fill-mode:forwards; }
+@keyframes confetti-fall{ to{ transform:translateY(780px) rotate(560deg); opacity:.85; } }
 </style>
 </head>
 <body>
@@ -377,7 +411,7 @@ input[type=range]{width:220px;}
       <button class="menu-btn" id="menu-option">⚙ 設定</button>
     </div>
     <div class="title-foot">
-      <div class="title-ver">『隣の焚火は青春い』序盤版 <span id="game-version">Ver.1.3</span></div>
+      <div class="title-ver">『隣の焚火は青春い』序盤版 <span id="game-version">Ver.1.4</span></div>
       <div class="title-credit" id="title-credit"></div>
     </div>
   </div>
@@ -388,27 +422,39 @@ input[type=range]{width:220px;}
   <div class="title-box">
     <h1 class="game-title" style="font-size:30px;">開発者モード</h1>
     <p class="note">開発用画面です。ここでの操作は通常セーブへ自動保存されません。</p>
-    <h3>イベント再生（全237件）</h3>
-    <input type="text" id="dev-search" placeholder="イベントID／名前で検索" style="width:100%;padding:10px;font-size:16px;border:2px solid #90a4ae;border-radius:8px;">
-    <div class="dev-frow" id="dev-hero-chips" style="margin-top:8px;"></div>
-    <div class="dev-frow">
-      <select id="dev-type"></select>
-      <select id="dev-sort"><option value="id">ID順</option><option value="date">日付順</option><option value="name">名前順</option></select>
-      <span id="dev-count" class="note"></span>
-      <div id="dev-bgm-warn" style="display:none;color:#b71c1c;font-weight:bold;font-size:13px;margin-top:4px;"></div>
+    <div class="dev-cols">
+      <section class="dev-col-events">
+        <h3>イベント再生（全<span id="dev-total">237</span>件）</h3>
+        <input type="text" id="dev-search" placeholder="イベントID／名前で検索" style="width:100%;padding:10px;font-size:16px;border:2px solid #90a4ae;border-radius:8px;">
+        <div class="dev-frow" id="dev-hero-chips" style="margin-top:8px;"></div>
+        <div class="dev-frow">
+          <select id="dev-type"></select>
+          <select id="dev-sort"><option value="id">ID順</option><option value="date">日付順</option><option value="name">名前順</option></select>
+          <span id="dev-count" class="note"></span>
+          <div id="dev-bgm-warn" style="display:none;color:#b71c1c;font-weight:bold;font-size:13px;margin-top:4px;"></div>
+        </div>
+        <div id="dev-events"></div>
+      </section>
+      <div class="dev-col-side">
+        <section>
+          <h3>日付ジャンプ（6月1日〜7月31日）</h3>
+          <select id="dev-day" style="padding:9px;font-size:16px;border:2px solid #90a4ae;border-radius:8px;width:100%;"></select>
+          <button class="go-btn" id="dev-jump">この日のフローへ移動</button>
+        </section>
+        <section>
+          <h3>モーション／パーティクル検証</h3>
+          <button class="go-btn" id="dev-fx-open">検証ステージを開く</button>
+        </section>
+        <section class="dev-file-sec">
+          <h3>シナリオファイル読み込み再生</h3>
+          <input type="file" id="dev-file" accept=".md,.txt,text/markdown" style="font-size:15px;">
+          <p class="note">タグ付きMarkdown（現行シナリオ形式・標準ブロック）を読み込むと、含まれるイベントを選んで再生できます。読み込み再生は通常セーブに影響しません。選択肢は原稿の位置に表示されますが、分岐先の本文は原稿の並び順に線形再生されます。DAILY／GIFT の専用形式は未対応です。</p>
+          <div id="dev-file-warn"></div>
+          <div id="dev-file-events"></div>
+        </section>
+        <button class="menu-btn" id="dev-back" style="margin-top:6px;">◀ タイトルに戻る</button>
+      </div>
     </div>
-    <div id="dev-events" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:8px;height:44vh;flex:none;overflow:auto;margin-top:8px;align-content:start;"></div>
-    <h3>日付ジャンプ（6月1日〜7月31日）</h3>
-    <select id="dev-day" style="padding:9px;font-size:16px;border:2px solid #90a4ae;border-radius:8px;width:100%;"></select>
-    <button class="go-btn" id="dev-jump">この日のフローへ移動</button>
-    <h3>モーション／パーティクル検証</h3>
-    <button class="go-btn" id="dev-fx-open">検証ステージを開く</button>
-    <h3>シナリオファイル読み込み再生</h3>
-    <input type="file" id="dev-file" accept=".md,.txt,text/markdown" style="font-size:15px;">
-    <p class="note">タグ付きMarkdown（現行シナリオ形式・標準ブロック）を読み込むと、含まれるイベントを選んで再生できます。読み込み再生は通常セーブに影響しません。選択肢は原稿の位置に表示されますが、分岐先の本文は原稿の並び順に線形再生されます。DAILY／GIFT の専用形式は未対応です。</p>
-    <div id="dev-file-warn"></div>
-    <div id="dev-file-events" style="max-height:22vh;overflow:auto;"></div>
-    <button class="menu-btn" id="dev-back" style="margin-top:14px;">◀ タイトルに戻る</button>
   </div>
 </div>
 
@@ -462,6 +508,26 @@ input[type=range]{width:220px;}
 </div>
 
 <!-- ================= WEEKLY RESULT（専用画面・2ページ） ================= -->
+<div id="screen-gift" class="screen">
+  <div class="shop-box">
+    <div class="shop-head">
+      <div>
+        <div class="shop-title">プレゼント</div>
+        <div class="shop-sub" id="gift-sub">渡す物を選ぶ</div>
+      </div>
+    </div>
+    <div class="shop-main">
+      <div class="shop-list" id="gift-list"></div>
+      <div class="shop-detail" id="gift-detail"></div>
+    </div>
+    <div class="shop-foot">
+      <div class="shop-total" style="font-size:16px;color:#77683f;">所持品から1つ選んで渡す</div>
+      <button class="shop-buy" id="gift-give">これを渡す</button>
+      <button class="shop-leave" id="gift-cancel">渡さない</button>
+    </div>
+  </div>
+</div>
+
 <div id="screen-result" class="screen">
   <div class="wr-box">
     <div class="wr-head">
@@ -496,8 +562,8 @@ input[type=range]{width:220px;}
     <circle cx="50" cy="50" r="44.8" fill="#ffffff"/>
     <circle cx="50" cy="50" r="44.8" fill="none" stroke="#16191d" stroke-width="1.3"/>
     <g id="clock-ticks"></g>
-    <polygon id="clock-h" points="46.4,57.5 53.6,57.5 53.6,27 46.4,27" fill="#16191d"/>
-    <polygon id="clock-m" points="48,56.5 52,56.5 52,13.5 48,13.5" fill="#16191d"/>
+    <polygon id="clock-h" points="46,58 54,58 51.7,39.5 50,25.5 48.3,39.5" fill="#16191d"/>
+    <polygon id="clock-m" points="47.6,56.5 52.4,56.5 51.1,31 50,12 48.9,31" fill="#16191d"/>
     <circle cx="50" cy="50" r="3.6" fill="#16191d"/>
     <circle cx="50" cy="50" r="1.3" fill="#ffffff"/>
   </svg>
@@ -512,6 +578,7 @@ input[type=range]{width:220px;}
   <div id="bgm-label"><div class="record" id="bgm-record"><span class="record-core"></span></div><span id="bgm-name">♪ ―</span></div>
   <div id="banner"></div>
   <div id="toast"></div>
+  <div id="roulette"><div class="rl-light"></div><div id="rl-title"></div><div id="rl-chips"></div><div id="rl-result"></div><div id="rl-hint">クリックでスキップ</div></div>
   <div id="textbox">
     <div id="nameplate"></div>
     <div id="msg"></div>
@@ -1222,7 +1289,7 @@ function applyMotions(list, ev){
 const MARK_SVG = {
   bang: '<svg viewBox="0 0 48 48"><g fill="#e53935" stroke="#b71c1c" stroke-width="1.6"><path d="M24 3.5c2.9 0 4.6 1.9 4.4 4.7L27.3 23c-.2 2.6-6.4 2.6-6.6 0L19.6 8.2C19.4 5.4 21.1 3.5 24 3.5Z"/><circle cx="24" cy="36.5" r="4.4"/></g></svg>',
   ques: '<svg viewBox="0 0 48 48"><path d="M16.5 16.5c0-5.8 3.6-9.5 9-9.5 5 0 8.5 3.4 8.5 8.2 0 3.4-1.9 5.4-4 7-1.9 1.5-3.4 2.8-3.9 4.9-.4 1.7-.5 3.2-.5 4.9" fill="none" stroke="#1565c0" stroke-width="5.5" stroke-linecap="round"/><circle cx="24.6" cy="39" r="3.6" fill="#1565c0"/></svg>',
-  anger: '<svg viewBox="0 0 48 48"><defs><path id="vb" d="M24 23.5C19.8 19.8 17.9 13.4 19.5 7.6 20.5 4 22.4 1.8 24 1.8s3.5 2.2 4.5 5.8c1.6 5.8-.3 12.2-4.5 15.9Z"/></defs><g fill="#e53935" stroke="#b71c1c" stroke-width="1.3"><use href="#vb"/><use href="#vb" transform="rotate(90 24 24)"/><use href="#vb" transform="rotate(180 24 24)"/><use href="#vb" transform="rotate(270 24 24)"/><circle cx="24" cy="24" r="3.4" stroke="none"/></g></svg>',
+  anger: '<svg viewBox="0 0 48 48"><defs><path id="am" d="M25.95 5.40L25.95 13.60A8.45 8.45 0 0 0 34.40 22.05L42.60 22.05A3.05 3.05 0 0 0 42.60 15.95L34.40 15.95A2.35 2.35 0 0 1 32.05 13.60L32.05 5.40A3.05 3.05 0 0 0 25.95 5.40Z"/></defs><g fill="#f21b1b" stroke="#141414" stroke-width="1.2" stroke-linejoin="round" transform="rotate(-7 24 24)"><use href="#am" transform="rotate(0 24 24)"/><use href="#am" transform="rotate(90 24 24)"/><use href="#am" transform="rotate(180 24 24)"/><use href="#am" transform="rotate(270 24 24)"/></g></svg>',
   sweat: '<svg viewBox="0 0 48 48"><path d="M24 3.5S10.5 22.3 10.5 30.5a13.5 13.5 0 0 0 27 0C37.5 22.3 24 3.5 24 3.5Z" fill="#4fc3f7" stroke="#0288d1" stroke-width="2"/><ellipse cx="18.5" cy="31" rx="2.8" ry="4.8" fill="#ffffff" opacity="0.55" transform="rotate(-14 18.5 31)"/></svg>',
   heart: '<svg viewBox="0 0 48 48"><path d="M24 43.5S4.5 30.3 4.5 17.8C4.5 10.6 10.2 5 17.2 5c3.4 0 5.7 1.6 6.8 3.6C25.1 6.6 27.4 5 30.8 5 37.8 5 43.5 10.6 43.5 17.8 43.5 30.3 24 43.5 24 43.5Z" fill="#ef5b8a" stroke="#c94f78" stroke-width="2"/><ellipse cx="15.5" cy="14" rx="3" ry="4.6" fill="#ffffff" opacity="0.5" transform="rotate(-18 15.5 14)"/></svg>',
 };
@@ -1404,8 +1471,10 @@ function toast(text){
   $('#toast').appendChild(t); setTimeout(() => t.remove(), 3200);
 }
 function toastNotes(notes){
-  // 能力値・所持金の変化はステータスバーの演出で見せるため、文字ログは関係の変化など補助情報だけに絞る
-  notes.filter(t => !/^(学力|魅力|勇気) [+-]\d/.test(t) && !/^所持金 [+-]/.test(t)).forEach(t => toast(t));
+  // 能力値・所持金の変化はステータスバーの演出で、関係の変化はテキスト欄の「システム」行で見せる。
+  // 画面に浮かぶ帯（トースト）には変化表示を出さない（表示チャネルの統一）。
+  notes.filter(t => !/^(学力|魅力|勇気) [+-]\d/.test(t) && !/^所持金 [+-]/.test(t)
+    && !/との仲が深まった$/.test(t) && !/との関係がRank\d+になった$/.test(t)).forEach(t => toast(t));
 }
 function dispSpeakerName(sp){
   if (sp !== '主人公') return sp;
@@ -1615,14 +1684,20 @@ function dampAff(p, ck, v){
   if (v <= 0) return v;
   return Math.max(1, Math.round(v * 0.5 * (1 - (p.affection[ck] || 0) / 160)));
 }
-function addAff(p, ck, v){
+function addAff(p, ck, v, source){
   const dv = dampAff(p, ck, v);
+  if (dv > 0 && source){
+    const wg = (p.weekGains = p.weekGains || {});
+    const rec = (wg[ck] = wg[ck] || { visit: 0, gift: 0, other: 0 });
+    rec[source in rec ? source : 'other'] += dv; // 週間リザルトで訪問分とプレゼント分を分けて出すための内訳
+  }
   p.affection[ck] = clamp((p.affection[ck] || 0) + dv, 0, 100);
   if (dv > 0 && typeof G !== 'undefined' && G && p === me()) spawnAffNotes(ck, dv, false);
   return dv;
 }
-function applyEffects(p, eff, isAction){
+function applyEffects(p, eff, isAction, source){
   if (!eff) return [];
+  const affSrc = source || (typeof Player !== 'undefined' && p === me() ? (Player.gainSource || 'other') : 'other');
   const notes = [];
   const beforeStats = { ...p.stats }, beforeMoney = p.money;
   const gain = (stat, v) => {
@@ -1632,9 +1707,10 @@ function applyEffects(p, eff, isAction){
     if (p.stats[stat] !== before) notes.push(`${stat} ${v > 0 ? '+' : ''}${v}`);
   };
   for (const [s, v] of Object.entries(eff.stats || {})) gain(s, v);
-  for (const [ck, v] of Object.entries(eff.affection || {})){ const dv = v > 0 ? addAff(p, ck, v) : (p.affection[ck] = clamp(p.affection[ck] + v, 0, 100), v); if (dv) notes.push(`${CHARS[ck].short}との仲が深まった`); }
+  const relNotes = []; let rankNote = null;
+  for (const [ck, v] of Object.entries(eff.affection || {})){ const dv = v > 0 ? addAff(p, ck, v, affSrc) : (p.affection[ck] = clamp(p.affection[ck] + v, 0, 100), v); if (dv){ notes.push(`${CHARS[ck].short}との仲が深まった`); relNotes.push({ ck, dv }); } }
   if (eff.money){ p.money += eff.money; notes.push(`所持金 ${eff.money > 0 ? '+' : ''}${eff.money}円`); }
-  if (eff.rank){ p.rank[eff.rank.char] = Math.max(p.rank[eff.rank.char], eff.rank.to); notes.push(`${CHARS[eff.rank.char].short}との関係がRank${eff.rank.to}になった`); }
+  if (eff.rank){ p.rank[eff.rank.char] = Math.max(p.rank[eff.rank.char], eff.rank.to); notes.push(`${CHARS[eff.rank.char].short}との関係がRank${eff.rank.to}になった`); rankNote = { ck: eff.rank.char, to: eff.rank.to }; }
   if (typeof G !== 'undefined' && G && p === me()){
     if (notes.length){
       const dS = ['学力', '魅力', '勇気'].map(s => p.stats[s] - beforeStats[s]);
@@ -1652,6 +1728,12 @@ function applyEffects(p, eff, isAction){
       if (d > 0) (Player.sysQueue = Player.sysQueue || []).push({ sys: 'up', text: `${s}が上がった！` });
       else if (d < 0) (Player.sysQueue = Player.sysQueue || []).push({ sys: 'down', text: `${s}が下がってしまった…` });
     }
+    // 関係の変化も、画面に浮かぶ帯ではなくテキスト欄の「システム」行で知らせる（能力値と同じ方式に統一）
+    for (const r of relNotes){
+      if (r.dv > 0) (Player.sysQueue = Player.sysQueue || []).push({ sys: 'up', text: `${CHARS[r.ck].short}との仲が深まった` });
+      else (Player.sysQueue = Player.sysQueue || []).push({ sys: 'down', text: `${CHARS[r.ck].short}との仲が遠のいてしまった…` });
+    }
+    if (rankNote) (Player.sysQueue = Player.sysQueue || []).push({ sys: 'up', text: `${CHARS[rankNote.ck].short}との関係がRank${rankNote.to}になった` });
     if (p.money !== beforeMoney) fxMoneyChange(beforeMoney, p.money);
   }
   return notes;
@@ -1660,10 +1742,16 @@ function applyEffects(p, eff, isAction){
 async function flushSysNotes(ev){
   if (!Player.sysQueue || !Player.sysQueue.length) return;
   const q = Player.sysQueue.splice(0);
-  for (const n of q){
-    await showLine({ speaker: 'システム', text: n.text, expr: 'normal', bg: '', sys: n.sys }, ev || { id: '_sys', script: [] });
-    if (!Player.playing) return;
+  for (let i = 0; i < q.length; i++){
+    await showLine({ speaker: 'システム', text: q[i].text, expr: 'normal', bg: '', sys: q[i].sys }, ev || { id: '_sys', script: [] });
+    if (!Player.playing){ Player.sysQueue.unshift(...q.slice(i + 1)); return; } // 未表示分は捨てず、次の表示機会に回す
   }
+}
+/* イベント再生の外側（行動の締め・プレゼント・試験結果など）でも、溜まったシステム行をその場で出す */
+async function flushSysNow(){
+  Player.playing = true;
+  await flushSysNotes(null);
+  Player.playing = false;
 }
 async function playLines(lines, ev, slotCtx){
   await flushSysNotes(ev);
@@ -1688,6 +1776,23 @@ function findFirstBg(nodes){
     for (const pool of pools){ for (const l of pool){ if (l && l.bg) return l.bg; } }
   }
   return null;
+}
+/* 本文内分岐（原稿の [分岐：] タグ由来）の成立判定：条件タグと同じキー体系で判定する。
+   [分岐：それ以外] は、同じ分岐グループの他セクションがどれも成立しない場合に選ばれる。 */
+function branchCondOk(c, ev){
+  if (!c || c.else) return false;
+  const p = me();
+  if (c.flag && !(hasFlag(p, c.flag) || eventDone(p, c.flag))) return false;
+  if (c.flags && !c.flags.every(f => hasFlag(p, f) || eventDone(p, f))) return false;
+  if (c.met && !c.met.every(k => p.met[k])) return false;
+  if (c.rankMin && ev && ev.heroine && p.rank[ev.heroine] < c.rankMin) return false;
+  if (c.rankMax && ev && ev.heroine && p.rank[ev.heroine] > c.rankMax) return false;
+  return true;
+}
+function pickBranchSection(node, ev){
+  const secs = (node.branch && node.branch.sections) || [];
+  for (const s of secs){ if (s.cond && !s.cond.else && branchCondOk(s.cond, ev)) return s; }
+  return secs.find(s => s.cond && s.cond.else) || null;
 }
 async function playEvent(ev, opts){
   await flushClock(); // 時間帯が進んでいたら、イベントの直前に時計演出を1回だけ出す
@@ -1728,6 +1833,10 @@ async function playEvent(ev, opts){
       else if (opts.gateMode === 'main'){ /* 本編は後続ノードで再生 */ }
       else { await playLines(node.gate.pre, ev, slotCtx); await playLines(node.gate.ok, ev, slotCtx); }
     }
+    else if (node.branch){
+      const sec = pickBranchSection(node, ev);
+      if (sec) await playLines(sec.lines || [], ev, slotCtx);
+    }
     else if (node.choice){
       const avail = node.choice.filter(o => o.text);
       if (avail.length){
@@ -1741,19 +1850,27 @@ async function playEvent(ev, opts){
           if (useAlt) branch = chosen.alt;
         }
         await playLines(branch, ev, slotCtx);
+        // 選択肢固有の効果は、その分岐が終わった時点で適用し、システム行もその場で出す
+        if (chosen.effects && !opts.noEffects){
+          const cn = applyEffects(me(), chosen.effects, false);
+          toastNotes(cn);
+          await flushSysNotes(ev);
+        }
       }
     }
   }
-  Player.playing = false;
   Player.skipShot = false; // 選択肢のないまま場面が終わったら、スキップはイベント末尾で止まる
   if (!opts.noEffects){
+    // イベントの効果は開始時ではなく、最後の台詞の後に適用する（原因と結果が隣り合うように）
     const notes = applyEffects(me(), opts.effectsOverride || ev.effects, false);
     (ev.flags || []).forEach(f => addFlag(me(), f));
     if (ev.heroine && /FIRST/.test(ev.id)) me().met[ev.heroine] = true;
     if (!me().doneEvents.includes(ev.id)) me().doneEvents.push(ev.id);
     markRead(ev.id);
     toastNotes(notes);
+    await flushSysNotes(ev); // システム行（能力値・関係の変化）はこのイベントの締めとして表示する
   }
+  Player.playing = false;
   updateHud();
 }
 function stopEvent(){ Player.playing = false; Player.auto = false; Player.skipShot = false; }
@@ -1805,8 +1922,8 @@ function transitionClock(label, h, m){
       <circle cx="50" cy="50" r="44" fill="#ffffff"/>
       <circle cx="50" cy="50" r="44" fill="none" stroke="#16191d" stroke-width="1.2"/>
       ${bcTicks}
-      <line id="bc-h" class="bc-hand" x1="50" y1="57.5" x2="50" y2="28.5" stroke="#16191d" stroke-width="8" style="transform:rotate(${a0}deg)"/>
-      <line id="bc-m" class="bc-hand" x1="50" y1="56.5" x2="50" y2="14.5" stroke="#16191d" stroke-width="4.6" style="transform:rotate(${m0}deg)"/>
+      <polygon id="bc-h" class="bc-hand" points="46,58 54,58 51.7,40 50,27 48.3,40" fill="#16191d" style="transform:rotate(${a0}deg)"/>
+      <polygon id="bc-m" class="bc-hand" points="47.6,56.5 52.4,56.5 51.1,31 50,13 48.9,31" fill="#16191d" style="transform:rotate(${m0}deg)"/>
       <circle cx="50" cy="50" r="3.6" fill="#16191d"/><circle cx="50" cy="50" r="1.3" fill="#ffffff"/></svg>
       <div class="bc-time">${dayInfo(G.day).month}月${dayInfo(G.day).day}日（${dayInfo(G.day).wdLabel}）<span class="bc-phase">${label}</span></div></div><div class="trans-hint">クリックでスキップ</div>`;
     tr.className = 'open'; tr.style.display = 'flex';
@@ -1869,144 +1986,89 @@ const DATE_EVENTS = [
   { day: 59, phase: 'after',   id: 'FLOW_FEST_PRE2' },      // 7/30
 ];
 function fixedEventsFor(day, phase){
-  // 固定イベントも天気条件だけは評価する（日付指定イベントに天気の文言があれば、その天気の日だけ出す）
+  // 固定イベントも天気条件だけは cond で評価する（日付指定イベントに天気指定があれば、その天気の日だけ出す）
   return DATE_EVENTS.filter(x => x.day === day && x.phase === phase).map(x => EVENTS[x.id]).filter(Boolean)
-    .filter(ev => condWeatherOk(ev.conditions || '', day));
-}
-function charFromText(t){
-  for (const [nm, ck] of Object.entries({ 'カレン': 'karen', 'マリア': 'maria', 'ナツ': 'natsu', 'マシロ': 'mashiro', 'リン': 'rin' })) if (t.includes(nm)) return ck;
-  return null;
+    .filter(ev => condWxOk(ev));
 }
 function eventDone(p, id){ return p.doneEvents.includes(id); }
 
-/* DAILY選定：条件文を解釈して (phase, context, 追加条件) を返す */
-function dailySlot(ev){
-  const t = (ev.date || '') + '／' + (ev.conditions || '');
+/* ============ 発生条件の判定（[条件：]タグ由来の構造化データ cond のみで判定する） ============
+   原稿の発生条件 prose は人間向けメモであり、判定には一切使わない。
+   cond に項目が無い条件は「制限なし」。 */
+function periodOk(name){
   const di = dayInfo(G.day); const p = me();
-  if (/6月上旬/.test(t) && !(di.month === 6 && di.day <= 10)) return null;
-  if (/6月下旬/.test(t) && !(di.month === 6 && di.day >= 21)) return null;
-  if (/6月第3週/.test(t) && !(G.day >= 13 && G.day <= 19)) return null;
-  if (/7月以降/.test(t) && di.month < 7) return null;
-  if (/7月上旬/.test(t) && !(di.month === 7 && di.day <= 10)) return null;
-  if (/7月下旬/.test(t) && !(di.month === 7 && di.day >= 21)) return null;
-  if (/7月/.test(t) && di.month !== 7 && !/通年/.test(t)) return null;
-  if (/6月/.test(t) && di.month !== 6 && !/通年/.test(t)) return null;
-  if (/試験一週間前/.test(t) && !(G.day >= 42 && G.day <= 48)) return null;
-  if (/試験当日/.test(t) && G.day !== 49) return null;
-  if (/試験最終日|試験終了直後/.test(t) && !(G.day >= 49 && G.day <= 55)) return null;
-  if (/答案返却/.test(t) && !(G.day >= 55 && G.day <= 58)) return null;
-  if (/雨の日|雨の/.test(t) && !isRainy(G.day)) return null;
-  if (/給料日後/.test(t) && !hasFlag(p, 'DID_BAITO')) return null;
-  if (/アルバイト開始後|アルバイト中|アルバイト終了後/.test(t) && !hasFlag(p, 'DID_BAITO')) return null;
-  const ck = charFromText(t);
-  if (ck && /知り合っていること/.test(t) && !p.met[ck]) return null;
-  let phase = null, ctx = null;
-  if (/登校時|朝/.test(t)) phase = 'morning';
-  else if (/昼休み/.test(t)) phase = 'noon';
-  else if (/授業中|授業後|体育|授業/.test(t)) phase = classPhaseFor(ev);
-  else if (/夜/.test(t)) phase = 'night';
-  else if (/放課後/.test(t)) phase = 'after';
-  if (/イオソ/.test(t)) ctx = 'shop';
-  else if (/アルバイト/.test(t)) ctx = 'baito';
-  else if (/帰宅途中|帰宅時/.test(t)) ctx = 'home';
-  else if (/軽音楽部/.test(t)) ctx = 'keion';
-  else if (/テニスコート|テニス部/.test(t)) ctx = 'tennis';
-  return { phase, ctx };
-}
-function classPhaseFor(ev){
-  const t = (ev.date || '') + '／' + (ev.conditions || '');
-  if (/午前/.test(t)) return 'am';
-  if (/午後/.test(t)) return 'pm';
-  const m = (ev.id || '').match(/(\d+)\s*$/);
-  return (m && parseInt(m[1], 10) % 2 === 0) ? 'am' : 'pm';
-}
-/* 発生条件の汎用評価：条件文に書かれた「時期（月・旬・週）」「休日／平日／曜日」「天気」を必ず判定する。
-   個別パターンの寄せ集めで条件を取りこぼさないための共通関数（RANDOM／DAILY／TALK／固定イベント 共通）。 */
-function condMonthOk(t){
-  if (!t) return true;
-  const di = dayInfo(G.day);
-  const tt = t.replace(/(\d+)月(\d+)日/g, ''); // 「7月20日」のような日付指定は月制約として扱わない
-  let m;
-  if ((m = /(\d+)月?[〜～](\d+)月/.exec(tt))){ if (di.month < +m[1] || di.month > +m[2]) return false; }
-  if ((m = /(\d+)月以降/.exec(tt)) && di.month < +m[1]) return false;
-  if ((m = /(\d+)月より前/.exec(tt)) && di.month >= +m[1]) return false;
-  if ((m = /(\d+)月(上旬|中旬|下旬)/.exec(tt))){
-    if (di.month !== +m[1]) return false;
-    if (m[2] === '上旬' && di.day > 10) return false;
-    if (m[2] === '中旬' && (di.day < 11 || di.day > 20)) return false;
-    if (m[2] === '下旬' && di.day < 21) return false;
-  } else if ((m = /(?:^|[・／、。\s（])(\d+)月(?:[・／、。\s（]|$)/.exec(tt))){
-    if (di.month !== +m[1]) return false;
+  switch (name){
+    case '試験一週間前': return G.day >= 42 && G.day <= 48;
+    case '試験当日': return G.day === 49;
+    case '試験最終日': case '試験終了直後': return G.day >= 49 && G.day <= 55;
+    case '答案返却': return G.day >= 55 && G.day <= 58;
+    case '試験前日': return G.day === 48;
+    case '試験4日前': return G.day === 45;
+    case '給料日後': case 'アルバイト開始後': case 'アルバイト中': case 'アルバイト終了後': return hasFlag(p, 'DID_BAITO');
+    case '夏休み': return (di.month === 7 && di.day >= 21) || di.month === 8;
+    case '冬休み': return (di.month === 12 && di.day >= 24) || (di.month === 1 && di.day <= 7);
+    case '春休み': return di.month === 3 && di.day >= 10;
   }
-  if ((m = /第(\d+)週/.exec(tt))){
-    if (Math.ceil(di.day / 7) !== +m[1]) return false;
-  }
+  return true; // 未定義の期間名は制限として扱わない
+}
+function condWxOk(e){
+  const c = e && e.cond; if (!c) return true;
+  const w = dayWeather(G.day);
+  if (c.weather && c.weather.length && !c.weather.includes(w)) return false;
+  if (c.weatherNot && c.weatherNot.length && c.weatherNot.includes(w)) return false;
   return true;
 }
-function condDayKindOk(t){
-  if (!t) return true;
-  if (/休日/.test(t) && !isHoliday(G.day)) return false; // 休日専用は平日に絶対出さない
-  if (/平日/.test(t) && isHoliday(G.day)) return false;   // 平日専用は休日に出さない
-  if (/[日月火水木金土]曜/.test(t)){ // 曜日指定（月曜・水曜・金曜／火曜または木曜 等）は当日曜日が含まれるときだけ
-    const set = new Set();
-    for (const mm of t.matchAll(/([日月火水木金土])曜/g)) set.add(mm[1]);
-    const wdName = ['日', '月', '火', '水', '木', '金', '土'][(2 + G.day) % 7];
-    if (set.size && !set.has(wdName)) return false;
-  }
+function condPrereqOk(e){
+  // 前提系だけの判定（ランクイベントのタイミング判定など、時期・スケジュール系を見ない場面用）
+  const c = e && e.cond; if (!c) return true;
+  const p = me();
+  if (!condWxOk(e)) return false;
+  if (c.flags && c.flags.length) for (const f of c.flags) if (!eventDone(p, f) && !hasFlag(p, f)) return false;
+  if (c.met && c.met.length) for (const ck of c.met) if (!p.met[ck]) return false;
+  if (c.notMet && c.notMet.length) for (const ck of c.notMet) if (p.met[ck]) return false;
+  if (c.rankMin && e.heroine && p.rank[e.heroine] < c.rankMin) return false;
   return true;
 }
-/* 天気条件の自動認識（vol20の雨イベントで使われている書き方がそのまま効く）：
-   - 「その日の天気が雨」→ 雨の日だけ（雷雨の日も含む）。「その日の天気が晴れ」→ 晴れの日だけ。雷・雪も同様。
-   - 否定形「その日の天気が雨・雷の日は発生しない」→ その天気の日は出さない。
-   - 従来の短い書き方（裸の「晴れ」「雨」「雨の日」「雪の日」「夕立の日」「暑い日」）も認識する。
-   - 天気の記載が無いイベントは、いつでも発生しうる（これが原則）。
-   説明文の中に天気の語が混ざっているだけの条件（例：「雨の日に発生した場合は演出が変化する」）は制限として扱わない。 */
-const WX_WORDS = { '晴れ': 'sunny', '雨': 'rain', '雷': 'thunder', '雪': 'snow' };
-function wxWordsIn(s){
-  const out = [];
-  for (const w of ['晴れ', '雨', '雷', '雪']) if (s.includes(w)) out.push(WX_WORDS[w]);
-  return out;
-}
-function condWeatherOk(t, idx){
-  if (!t) return true;
-  const today = dayWeather(idx === undefined ? G.day : idx);
-  let required = null;
-  for (const f of t.split(/[／。]/).map(s => s.trim()).filter(Boolean)){
-    if (f.includes('発生しない')){ // 否定形：書かれた天気の日は除外（「雨天」も雨として扱う）
-      const ex = wxWordsIn(f);
-      if (f.includes('雨天') && !ex.includes('rain')) ex.push('rain');
-      if (ex.includes(today)) return false;
-      continue;
-    }
-    const m = /その日の天気が(.+)/.exec(f);
-    if (m){
-      const req = wxWordsIn(m[1]);
-      if (req.includes('rain') && !req.includes('thunder')) req.push('thunder'); // 「雨」指定は雷雨の日も含む
-      if (req.length) required = req;
-      continue;
-    }
-    // 短い書き方は「7月・暑い日」のように他の語と・で並ぶこともあるため、・で割った各要素でも判定する
-    for (const bare of f.split('・').map(s => s.trim())){
-      if (bare === '晴れ' || bare === '暑い日') required = ['sunny'];
-      else if (bare === '雨' || bare === '雨の日' || bare === '夕立の日') required = ['rain', 'thunder'];
-      else if (bare === '雪' || bare === '雪の日') required = ['snow'];
-      else if (bare === '雷' || bare === '雷の日') required = ['thunder'];
-    }
-    if (!required && f.includes('夕立')) required = ['rain', 'thunder'];
+function condOk(e, opts){
+  const c = e && e.cond; if (!c) return true;
+  opts = opts || {};
+  const di = dayInfo(G.day); const p = me();
+  if (c.months && c.months.length && !c.months.includes(di.month)) return false;
+  if (c.monthFrom && di.month < c.monthFrom) return false;
+  if (c.monthTo && di.month > c.monthTo) return false;
+  if (c.jun){
+    if (c.jun === '上旬' && di.day > 10) return false;
+    if (c.jun === '中旬' && (di.day < 11 || di.day > 20)) return false;
+    if (c.jun === '下旬' && di.day < 21) return false;
   }
-  return !required || required.includes(today);
+  if (c.week && Math.ceil(di.day / 7) !== c.week) return false;
+  const md = di.month * 100 + di.day;
+  if (c.dateFrom){ const s = c.dateFrom.split('/'); if (md < (+s[0]) * 100 + (+s[1])) return false; }
+  if (c.dateTo){ const s = c.dateTo.split('/'); if (md > (+s[0]) * 100 + (+s[1])) return false; }
+  if (c.periods && c.periods.length) for (const per of c.periods) if (!periodOk(per)) return false;
+  if (!condWxOk(e)) return false;
+  if (c.phases && c.phases.length && opts.phase && !c.phases.includes(opts.phase)) return false;
+  if (c.dayKind === 'holiday' && !isHoliday(G.day)) return false;
+  if (c.dayKind === 'weekday' && isHoliday(G.day)) return false;
+  if (c.weekdays && c.weekdays.length && !c.weekdays.includes(di.wdLabel)) return false;
+  if (c.flags && c.flags.length) for (const f of c.flags) if (!eventDone(p, f) && !hasFlag(p, f)) return false;
+  if (c.met && c.met.length) for (const ck of c.met) if (!p.met[ck]) return false;
+  if (c.notMet && c.notMet.length) for (const ck of c.notMet) if (p.met[ck]) return false;
+  if (c.rankMin && e.heroine && p.rank[e.heroine] < c.rankMin) return false;
+  if (c.rankMax && e.heroine && p.rank[e.heroine] > c.rankMax) return false;
+  if (c.actions && c.actions.length && opts.action && !c.actions.includes(opts.action)) return false;
+  return true;
 }
-function condCalendarOk(e){ const t = e.conditions || ''; return condMonthOk(t) && condDayKindOk(t) && condWeatherOk(t); }
 function pickDaily(phase, ctxAction){
   if ((phase === 'am' || phase === 'pm') && isHoliday(G.day)) return null; // 休日に授業イベントは起きない
   const p = me();
   const cand = Object.values(EVENTS).filter(e => {
     if (!/^DAILY_/.test(e.id) || eventDone(p, e.id)) return false;
-    if (!condCalendarOk(e)) return false; // 時期・休日／平日・曜日の条件を必ず効かせる
-    const ck = charFromText(e.conditions || '');
-    if (ck && /知り合っていること/.test(e.conditions || '') && !p.met[ck]) return false;
-    const s = dailySlot(e); if (!s || s.phase !== phase) return false;
-    if (phase === 'after' && s.ctx && s.ctx !== ctxAction) return false;
+    if (!condOk(e, { phase })) return false;
+    // 行動指定のあるDAILYは、放課後にその行動を取ったときだけ出る
+    if (e.cond && e.cond.actions && e.cond.actions.length){
+      if (phase !== 'after' || !ctxAction || !e.cond.actions.includes(ctxAction)) return false;
+    }
     return true;
   });
   if (!cand.length) return null;
@@ -2016,22 +2078,10 @@ function pickDaily(phase, ctxAction){
 /* ランダムイベント選定 */
 function pickRandom(phase, action){
   if ((phase === 'am' || phase === 'pm') && isHoliday(G.day)) return null; // 休日に授業イベントは起きない
-  const p = me(); const di = dayInfo(G.day);
+  const p = me();
   const cand = Object.values(EVENTS).filter(e => {
     if (!/^R\d/.test(e.id) || eventDone(p, e.id)) return false;
-    const t = e.conditions || '';
-    if (!condCalendarOk(e)) return false; // 時期（月範囲・以降・旬）／休日・平日・曜日を汎用評価で必ず判定
-    if (/雨の日/.test(t) && !isRainy(G.day)) return false;
-    const ck = charFromText(t);
-    if (ck && /知り合っていること/.test(t) && !p.met[ck]) return false;
-    if (/図書室/.test(t) && action !== 'library') return false;
-    if (/デパート|買い物/.test(t) && action !== 'shop' && action !== 'home') return false;
-    if (/帰宅/.test(t) && action !== 'home') return false;
-    if (/体育|授業中|授業後/.test(t) && phase !== 'am' && phase !== 'pm') return false;
-    if (/昼休み/.test(t) && phase !== 'noon') return false;
-    if (/放課後|放課前/.test(t) && phase !== 'after') return false;
-    if (/昼/.test(t) && phase !== 'noon' && phase !== 'after' && phase !== 'am' && phase !== 'pm') return false;
-    return true;
+    return condOk(e, { phase, action });
   });
   if (!cand.length) return null;
   const r = rng(G.seed + '|rnd|' + G.day + '|' + phase + '|' + (action || '') + '|' + p.doneEvents.length);
@@ -2041,37 +2091,13 @@ function pickRandom(phase, action){
   return cand[Math.floor(r() * cand.length)];
 }
 /* TALK選定 */
-function talkContext(cond){
-  const t = cond || '';
-  if (/買い物を選択|イオソ/.test(t)) return 'shop';
-  if (/図書室/.test(t)) return 'library';
-  if (/バイトを選択/.test(t)) return 'baito';
-  if (/筋トレ/.test(t)) return 'gym';
-  if (/テニス部活動日/.test(t)) return 'tennis';
-  if (/軽音楽部活動日/.test(t)) return 'keion';
-  if (/帰宅を選択/.test(t)) return 'home';
-  if (/会いに行く/.test(t)) return 'visit';
-  if (/昼/.test(t)) return 'noon';
-  return null;
-}
 function pickTalk(charKey, ctx){
   const p = me();
   const all = Object.values(EVENTS).filter(e => e.heroine === charKey && /_TALK_/.test(e.id));
   const ok = all.filter(e => {
-    const c = e.conditions || '';
-    if (!condCalendarOk(e)) return false; // 時期・休日／平日・曜日（6〜7月／8月 等の範囲もここで判定）
-    if (/7月20日/.test(c) && G.day >= 49) return false;
-    if (/7月7日より前/.test(c) && G.day >= 36) return false;
-    if (/雨の日/.test(c) && !isRainy(G.day)) return false;
-    if (/Rank中/.test(c) && p.rank[charKey] < 4) return false;
-    if (/期末試験の前週/.test(c) && !(G.day >= 42 && G.day <= 48)) return false;
-    if (/七夕の前日まで/.test(c) && G.day > 35) return false;
-    if (/[A-E]_FIRST/.test(c) && !eventDone(p, c.match(/[A-E]_FIRST/)[0])) return false;
-    if (/[A-E]_RANK_01/.test(c) && !eventDone(p, c.match(/[A-E]_RANK_01/)[0])) return false;
-    const tc = talkContext(c);
-    if (ctx && tc && tc !== ctx) return false;
-    if (ctx === 'visit' && tc && tc !== 'visit') return false;
-    return true;
+    if (e.suspended) return false; // 前提崩れ等で選出停止中のイベントは出さない
+    if (e.cond && e.cond.once && eventDone(p, e.id)) return false; // 1回のみの会話は再出しない
+    return condOk(e, { phase: G.phase, action: ctx });
   });
   const fresh = ok.filter(e => !eventDone(p, e.id));
   const pool = fresh.length ? fresh : ok;
@@ -2088,13 +2114,74 @@ function rankEventFor(charKey){
   if (charKey === 'natsu' && next === 2) return null; // C_RANK_02はバイト経由でのみ再生する
   const ev = EVENTS[pre + '_RANK_' + String(next).padStart(2, '0')];
   if (ev && p.affection[charKey] >= RANK_NEED[next - 1]){
-    if (!condWeatherOk(ev.conditions || '')) return null; // 天気条件を満たさない日はランク場面を出さず、通常会話に落とす
+    if (!condPrereqOk(ev)) return null; // 天気・フラグ等の前提を満たさない日はランク場面を出さず、通常会話に落とす
     return ev;
   }
   return null;
 }
 
+/* ============ vol20 天気専用イベント（雨／雷） ============ */
+const RAIN_EV = { karen: 'RAIN_A', maria: 'RAIN_B', natsu: 'RAIN_C', mashiro: 'RAIN_D', rin: 'RAIN_E' };
+function rainEventFor(charKey, action){
+  const p = me();
+  const ev = EVENTS[RAIN_EV[charKey]];
+  if (!ev || eventDone(p, ev.id)) return null;
+  if (!condOk(ev, { phase: 'after', action })) return null;
+  return ev;
+}
+async function playRainChain(ev){
+  await playEvent(ev);
+  // ランク4以上の追加場面（本編に続けて再生。前提は cond の rankMin で判定）
+  const plus = EVENTS[ev.id + '_PLUS'];
+  if (plus && !eventDone(me(), plus.id) && condPrereqOk(plus)) await playEvent(plus);
+}
+function thunderEventFor(plan){
+  const p = me();
+  if (eventDone(p, 'THUNDER_01')) return null;
+  if (dayWeather(G.day) !== 'thunder') return null;
+  const a = plan.action;
+  if (!['visit', 'library', 'keion', 'tennis'].includes(a)) return null;
+  let partner = null;
+  if (a === 'visit') partner = plan.target || null;
+  else if (a === 'library') partner = p.met.maria ? 'maria' : null;
+  else if (a === 'keion') partner = p.met.rin ? 'rin' : (p.met.mashiro ? 'mashiro' : null);
+  else if (a === 'tennis') partner = p.met.natsu ? 'natsu' : null;
+  const ev = partner ? EVENTS['THUNDER_01_' + partner.toUpperCase()] : EVENTS['THUNDER_01'];
+  if (!ev) return null;
+  if (!condOk(ev, { phase: 'after', action: a })) return null;
+  return { ev, partner };
+}
+
 /* ---------------- ショップ＆プレゼント ---------------- */
+/* プレゼントの品目選択は専用画面（#screen-gift）で開く：所持品だけを
+   画像・名前・所持数のリストで見せ、リスト内スクロールで選ばせる（選択肢の爆発を防ぐ）。 */
+function pickGiftItem(charKey){
+  return new Promise(res => {
+    const p = me();
+    const ownedIdx = CATALOG.map((it, i) => i).filter(i => (p.items['item_' + i] || 0) > 0);
+    if (!ownedIdx.length){ res(-1); return; }
+    let sel = ownedIdx[0];
+    const listEl = $('#gift-list'), detEl = $('#gift-detail');
+    $('#gift-sub').textContent = CHARS[charKey].name + ' へのプレゼントを選ぶ';
+    const imgOf = (it, i) => it.img || ('item_' + String(i).padStart(2, '0') + '.webp');
+    function render(){
+      listEl.innerHTML = ownedIdx.map(i => {
+        const it = CATALOG[i];
+        return `<div class="gift-item ${i === sel ? 'sel' : ''}" data-i="${i}"><img src="assets/extracted/shop/${imgOf(it, i)}" alt=""><span class="si-name">${it.name}</span><span class="si-own">所持 ${p.items['item_' + i]}</span></div>`;
+      }).join('');
+      listEl.querySelectorAll('.gift-item').forEach(el => el.onclick = () => { seSelect(); sel = +el.dataset.i; render(); });
+      const it = CATALOG[sel];
+      detEl.innerHTML = `
+        <img src="assets/extracted/shop/${imgOf(it, sel)}" alt="">
+        <h3>${it.name}</h3><p>${it.desc}</p>
+        <p class="sd-own">所持数：${p.items['item_' + sel]} 個</p>`;
+    }
+    $('#gift-give').onclick = () => { seConfirm(); showScreen('screen-game'); res(sel); };
+    $('#gift-cancel').onclick = () => { seClose(); showScreen('screen-game'); res(-1); };
+    render();
+    showScreen('screen-gift');
+  });
+}
 /* ショップは会話画面と切り離した専用画面（#screen-shop）で開く。購入時は
    「購入完了」表示＋所持金の変化（前→後）＋所持数の更新で、買ったことが画面で分かるようにする。 */
 function openShop(){
@@ -2145,23 +2232,116 @@ function openShop(){
   });
 }
 async function offerGift(charKey){
+  Player.gainSource = null;
   const p = me();
   const owned = Object.keys(p.items).filter(id => p.items[id] > 0);
   if (!owned.length) return;
-  const opts = owned.map(id => { const idx = +id.split('_')[1]; return { text: `${CATALOG[idx].name} を渡す`, idx }; });
-  opts.push({ text: '渡さない', idx: -1 });
-  const ci = await showChoices(opts);
-  if (opts[ci].idx < 0) return;
-  const it = CATALOG[opts[ci].idx];
-  p.items['item_' + opts[ci].idx]--;
+  // 2段階選択：まず「渡す／渡さない」だけを選び、渡す場合は所持品リスト（画像・名前・所持数）から選ばせる
+  const ci = await showChoices([{ text: 'プレゼントを渡す' }, { text: '渡さない' }]);
+  if (ci !== 0) return;
+  const gidx = await pickGiftItem(charKey);
+  if (gidx < 0) return;
+  const it = CATALOG[gidx];
+  p.items['item_' + gidx]--;
+  addFlag(p, 'PRESENT_' + charKey.toUpperCase() + '_ANY'); // プレゼント経験の記録（本文内分岐の前提）
+  (p.giftLog = p.giftLog || []).push({ char: charKey, item: it.name }); // 渡した品物の記録（場面の言及・作り替え用）
+  // まず「渡した物への反応」の場面を見せる。専用の反応イベント（原稿の GIFT 系）があればそれを再生し、
+  // ない組み合わせはヒロインの口調の汎用反応（好み=喜ぶ／共通=普通に喜ぶ／苦手=微妙）で補う。
+  const rx = giftReactionFor(charKey, it, p);
+  if (rx){
+    await playEvent(rx, { noEffects: true }); // 好感度の適用はこの後の1回だけ（二重に足さない）
+    (rx.flags || []).forEach(f => addFlag(p, f));
+    if (!p.doneEvents.includes(rx.id)) p.doneEvents.push(rx.id);
+  } else {
+    Player.playing = true; Player.currentEvent = { id: 'GIFT_RX', heroine: charKey, script: [] };
+    await playLines(genericGiftLines(charKey, giftCategory(it, charKey), it), Player.currentEvent, { n: 0 });
+    Player.playing = false;
+  }
+  // 反応の後に、区分に応じた好感度（専用=大／共通=中／苦手=+0）を「プレゼント分」として適用し、システム行で知らせる
   const gain = (it.dislike || []).includes(charKey) ? 0 // 苦手な相手に渡しても好感度は上がらない（items.md の凡例）
-    : it.target === charKey || it.target === 'all' ? addAff(p, charKey, it.aff) : addAff(p, charKey, 1);
-  toast(`${CHARS[charKey].short}に${it.name}を渡した（好感度+${gain}）`);
-  await banner(`${CHARS[charKey].short}は${it.name}を受け取った`, 1100);
+    : it.target === charKey || it.target === 'all' ? addAff(p, charKey, it.aff, 'gift') : addAff(p, charKey, 1, 'gift');
+  if (gain > 0) (Player.sysQueue = Player.sysQueue || []).push({ sys: 'up', text: `${CHARS[charKey].short}との仲が深まった` });
+  else (Player.sysQueue = Player.sysQueue || []).push({ sys: 'down', text: `${CHARS[charKey].short}に${it.name}を渡したが、あまり響かなかったようだ` });
+  await flushSysNow();
+}
+
+/* プレゼント反応の検索：原稿 GIFT 系イベントは build_data が giftFor / giftItemKey を付けている */
+const GIFT_ALIAS = { 'ピアノ楽譜': '楽譜集', 'オルゴール': '本革楽譜ケース', '花束': '季節の花束', '高級チョコ': '高級チョコレート', '焼き菓子': '手作りクッキー詰め合わせ' };
+function giftItemKeyOf(name){
+  let b = (name || '').trim(), prev;
+  do { prev = b; b = b.replace(/（[^）]*）$/, '').trim(); } while (b !== prev);
+  b = b.replace(/[『』]/g, '');
+  return GIFT_ALIAS[b] || b;
+}
+function giftCategory(item, charKey){
+  if ((item.dislike || []).includes(charKey)) return 'dislike';
+  if (item.target === charKey) return 'ded';
+  return 'common';
+}
+function giftReactionFor(charKey, item, p){
+  const key = giftItemKeyOf(item.name);
+  const cands = Object.values(EVENTS).filter(e => e.giftFor === charKey && e.giftItemKey === key);
+  if (!cands.length) return null;
+  const first = cands.find(e => !e.giftRepeat);
+  const repeat = cands.find(e => e.giftRepeat);
+  if (repeat && first && eventDone(p, first.id)) return repeat; // 専用・低価格の2回目以降は「2回目以降」版
+  return first || repeat || null;
+}
+/* 専用反応がない組み合わせ向けの汎用反応（ヒロインの口調・3区分×2パターン） */
+const GIFT_GENERIC = {
+  karen: {
+    ded: [['……っ！　これ、あたしが探してたやつ……。', 'べ、別に大喜びってわけじゃ……。……ありがとう。大事にするわ。'],
+          ['あら……！　分かってるじゃない。', '……ふん。まあ、悪くないセンスだと思うわ。ありがとう。']],
+    common: [['あら、{item}？', '……気が利くじゃない。ありがとう、もらっておくわ。'],
+             ['{item}……あたしに？', 'ふーん。……ありがとう。ありがたく受け取るわ。']],
+    dislike: [['……あ、ありがとう。', '……（これ、あたしにどうしろっていうのよ……）'],
+              ['……そ、そう。{item}ね。', '……ありがとう。……（とりあえず、しまっておきましょう）']],
+  },
+  maria: {
+    ded: [['……これは。', '……よく見つけたな。ありがとう。大事に使わせてもらう。'],
+          ['私の好みを、よく調べたな。', '……ありがとう。期待に応えられるよう、大切にする。']],
+    common: [['私に？　{item}を。', '……ありがとう。気持ちは嬉しい。'],
+             ['……そうか、{item}か。', 'ありがとう。ありがたく受け取る。']],
+    dislike: [['……ありがとう。', '……（私には、少し扱いが難しいかもしれない）'],
+              ['……{item}、か。', '気持ちは受け取る。……ありがとう。']],
+  },
+  natsu: {
+    ded: [['うおっ！　これ、マジで欲しかったやつだ！', 'あんた、よく分かってるなー！　ありがとう！'],
+          ['えっ、これあたしに！？', 'やったー！　ちょうど欲しかったんだ。さんきゅ！']],
+    common: [['おっ、{item}？', 'さんきゅ！　こういうの、普通に嬉しい。'],
+             ['へー、{item}か。', 'ありがとうな。大事にするよ。']],
+    dislike: [['お、おう……ありがとう。', '……（あたしにこれ、似合うか……？）'],
+              ['{item}……あたしに？', 'あ、ありがとう。……（どう使えばいいんだろ）']],
+  },
+  mashiro: {
+    ded: [['んなー……これ、うちが欲しかったやつ……。', '先輩、やさしい。……へへ、ありがと。'],
+          ['ん……！　これ……。', 'うち、こういうの弱い……。ありがと、先輩。']],
+    common: [['ん……{item}？　うちに？', '……ありがと。大事にする。'],
+             ['{item}……。', 'ん、ありがと。……ふふ。']],
+    dislike: [['んー……ありがとう。', '……（うち、これ使うかなぁ……）'],
+              ['{item}……うちに？', '……ありがと。……（置き場所、考えるね）']],
+  },
+  rin: {
+    ded: [['わ……！　これ、私のために選んでくれたの？', '……ありがとう！　大事にするね。'],
+          ['{item}……！', '私、こういうのすごく嬉しい。……ありがとう。']],
+    common: [['{item}……私に？', 'ありがとう、嬉しいよ。'],
+             ['わざわざ私に……？', 'ありがとう。大切に使わせてもらうね。']],
+    dislike: [['あ、ありがとう……。', '……（私、使いこなせるかな……）'],
+              ['{item}……私に、ですか。', 'あ、ありがとうございます。……（どうしよう）']],
+  },
+};
+function genericGiftLines(charKey, category, item){
+  const c = CHARS[charKey];
+  const pats = (GIFT_GENERIC[charKey] || {})[category] || GIFT_GENERIC[charKey].common;
+  const pat = pats[Math.floor(rng(G.seed + '|gift|' + G.day + '|' + charKey + '|' + item.name)() * pats.length)];
+  const expr = category === 'dislike' ? 'sad' : 'smile';
+  const lines = [{ speaker: '地の文', text: `（主人公名）は${item.name}を差し出した。` }];
+  pat.forEach((t, i) => lines.push({ speaker: c.short, text: t.replaceAll('{item}', item.name), expr: i === 0 ? expr : (category === 'ded' ? 'blush' : expr) }));
+  return lines;
 }
 
 /* ---------------- 試験 ---------------- */
-const EXAM_SECTIONS = { 3: [9, 14], 2: [16, 21], 1: [23, 27], 0: [29, 34] };
+const EXAM_SECTIONS = { 3: [8, 13], 2: [14, 19], 1: [20, 24], 0: [25, 30] };
 const EXAM_REWARD = { 0: { '学力': 2 }, 1: { '学力': 4 }, 2: { '学力': 6, '魅力': 1 }, 3: { '学力': 8, '魅力': 3, '勇気': 2 } };
 async function runExam(){
   const ev = EVENTS['EXAM_DAY_01'];
@@ -2183,6 +2363,7 @@ async function runExam(){
   await playEvent(ev, { noEffects: true, nodes: [{ lines: ev.script[0].lines.slice(sec[0], sec[1] + 1) }] });
   const notes = applyEffects(me(), { stats: EXAM_REWARD[score], affection: {}, money: 0 }, false);
   toastNotes(notes);
+  await flushSysNow(); // 試験結果の場面の直後に、能力値の変化をシステム行で出す
   addFlag(me(), 'EXAM1_DONE'); me().doneEvents.push('EXAM_DAY_01'); markRead('EXAM_DAY_01');
   updateHud();
 }
@@ -2211,6 +2392,7 @@ function actionAvailable(p, idx, actionId){
   if (actionId === 'tennis' || actionId === 'keion'){
     if (!CLUB_DAYS[actionId].includes(di.wd)) return { ok: false, why: '部活のない曜日' };
     if (actionId === 'tennis' && tennisCancelled(idx)) return { ok: false, why: '雨天中止' }; // 悪天候の日はテニス部を選べない（軽音楽部は室内なので対象外）
+    if (!eventDone(p, 'DAILY_055') && idx < 14) return { ok: false, why: '体験入部開始前' }; // 体験入部の案内（第3週の昼休み）より前は部活を選べない。idx>=14 はその日の昼に案内が流れるため選べる
     if (idx >= 30 && p.club){ // 7/1の所属決定以降
       if (p.club !== actionId) return { ok: false, why: p.club === 'none' ? '帰宅部' : '自分の部活ではない' };
     }
@@ -2444,8 +2626,8 @@ function computeContests(idx){
       const pl = p.plan[idx]; return pl && pl.action === 'visit' && pl.target === ck;
     });
     if (visitors.length > 1){
-      // 割合 = 能力合計＋そのヒロインへの好感度（仕様書v0.58 第6章）
-      const weight = v => ['学力', '魅力', '勇気'].reduce((s, k) => s + v.p.stats[k], 0) + (v.p.affection[ck] || 0);
+      // 当選割合はそのヒロインへの好感度で変化する（高いほど当たりやすい。全員ゼロなら均等）
+      const weight = v => (v.p.affection[ck] || 0) + 10;
       const r = rng(G.seed + '|contest|' + idx + '|' + ck);
       let total = 0; visitors.forEach(v => total += weight(v));
       let x = r() * total, winner = visitors[0].pi;
@@ -2464,8 +2646,80 @@ function applyContestBonus(idx, contests){
     const low = ['学力', '魅力', '勇気'].reduce((a, b) => w.stats[a] <= w.stats[b] ? a : b);
     const beforeLow = w.stats[low];
     w.stats[low] = clamp(w.stats[low] + 1, 0, 300);
-    if (winnerIdx === G.myIndex){ fxStatChange(low, beforeLow, w.stats[low]); seUp(); toast(`競合に勝利！ ${low} +1`); }
+    if (winnerIdx === G.myIndex){ G.pendingContestFx = { stat: low, before: beforeLow, after: w.stats[low] }; } // 演出は放課後のルーレットで出す
   });
+}
+/* 訪問競合ルーレット：暗転＋スポットライトの巡回（減速）＋リーチ煽り＋紙吹雪。
+   結果は computeContests（好感度ウェイト）で確定済みで、ここはその発表演出。 */
+function spawnConfetti(){
+  const layer = $('#fx-layer'); if (!layer) return;
+  const colors = ['#e8a04c', '#c94f78', '#7fb069', '#4d96ff', '#ffd93d'];
+  for (let i = 0; i < 42; i++){
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.style.left = (5 + Math.random() * 90) + '%';
+    el.style.background = colors[i % colors.length];
+    el.style.animationDelay = (Math.random() * 0.5) + 's';
+    el.style.animationDuration = (1.6 + Math.random() * 1.2) + 's';
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 3600);
+  }
+}
+async function playContestRoulette(ck, visitors, winnerPi){
+  const ov = $('#roulette'); if (!ov || visitors.length < 2) return;
+  const title = $('#rl-title'), chipsEl = $('#rl-chips'), result = $('#rl-result');
+  title.textContent = CHARS[ck].name + ' をめぐって――';
+  result.textContent = '';
+  chipsEl.innerHTML = '';
+  const chips = visitors.map(v => {
+    const d = document.createElement('div');
+    d.className = 'rl-chip' + (v.pi === G.myIndex ? ' mine' : '');
+    const nm = document.createElement('span'); nm.className = 'rl-name'; nm.textContent = v.name;
+    d.appendChild(nm);
+    if (v.pi === G.myIndex){ const y = document.createElement('span'); y.className = 'rl-you'; y.textContent = 'YOU'; d.appendChild(y); }
+    chipsEl.appendChild(d);
+    return d;
+  });
+  ov.classList.add('open'); ov.style.display = 'flex';
+  let skipped = false;
+  const skipH = () => { skipped = true; };
+  ov.addEventListener('pointerdown', skipH);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const n = visitors.length;
+  const wPos = Math.max(0, visitors.findIndex(v => v.pi === winnerPi));
+  let S = 26 + Math.floor(Math.random() * 6);
+  while ((S - 1) % n !== wPos) S++;
+  let cur = -1;
+  const light = i => { if (cur >= 0) chips[cur].classList.remove('active'); cur = i; chips[cur].classList.add('active'); };
+  for (let i = 0; i < S && !skipped; i++){
+    light(i % n);
+    seTone([170 + (i % 3) * 30], 'square', 0.30); // ドラムロールの刻み
+    await wait(55 + Math.pow(i / (S - 1), 2.1) * 330); // だんだん減速する
+  }
+  if (!skipped && n >= 2){
+    // リーチ煽り：勝者の隣で揺れてから戻る
+    const nb = (wPos + 1) % n;
+    await wait(330);
+    light(nb); seTone([660, 830], 'sine', 0.45);
+    await wait(560);
+    light(wPos);
+    await wait(300);
+    light(nb); seTone([740, 930], 'sine', 0.45);
+    await wait(640);
+  }
+  light(wPos);
+  chips[wPos].classList.add('winner');
+  const wName = visitors[wPos].name;
+  result.textContent = winnerPi === G.myIndex ? wName + ' が会いに行く！' : wName + ' が会いに行くことに……';
+  seTone([523, 659, 784, 1046], 'triangle', 0.7);
+  spawnConfetti();
+  if (winnerPi === G.myIndex && G.pendingContestFx){
+    fxStatChange(G.pendingContestFx.stat, G.pendingContestFx.before, G.pendingContestFx.after);
+    G.pendingContestFx = null;
+  }
+  await wait(skipped ? 450 : 1500);
+  ov.removeEventListener('pointerdown', skipH);
+  ov.classList.remove('open'); ov.style.display = 'none';
 }
 function computeRumor(idx){
   if (G.rumorCount >= 4 || idx < 6) return null;
@@ -2487,76 +2741,121 @@ async function shortNarration(text, bgId){
 const VISIT_BG = { karen: 'classroom', maria: 'classroom', natsu: 'tennis_court', mashiro: 'rooftop', rin: 'classroom' };
 async function visitContent(charKey){
   const p = me();
+  const affBefore = p.affection[charKey] || 0;
+  Player.gainSource = 'visit'; // この訪問で起きる好感度変化は「訪問分」として内訳に記録する
+  // 訪問の締め：専用ストーリーが流れたのに好感度が動かなかった場合は、訪問そのものの基礎分（+3・減衰式適用）を足す。
+  // プレゼントはこの基礎分とは別枠の上乗せ（offerGift 側で 'gift' として記録）。
+  const finishVisit = async () => {
+    Player.gainSource = null;
+    if ((p.affection[charKey] || 0) === affBefore){
+      const dv = addAff(p, charKey, 3, 'visit');
+      if (dv > 0){
+        (Player.sysQueue = Player.sysQueue || []).push({ sys: 'up', text: `${CHARS[charKey].short}との仲が深まった` });
+        await flushSysNow();
+      }
+    }
+    await offerGift(charKey);
+  };
   if (G.day === 36){ // 七夕当日
     const ev = EVENTS[{ karen: 'A', maria: 'B', natsu: 'C', mashiro: 'D', rin: 'E' }[charKey] + '_TANABATA'];
-    if (ev && !eventDone(p, ev.id)){ await playEvent(ev); await offerGift(charKey); return; }
+    if (ev && !eventDone(p, ev.id)){ await playEvent(ev); await finishVisit(); return; }
   }
+  // 雨の日は天気専用イベントが通常会話（・ランク場面）より優先する
+  const rain = rainEventFor(charKey, 'visit');
+  if (rain){ await playRainChain(rain); await finishVisit(); return; }
   const rankEv = rankEventFor(charKey);
-  if (rankEv && !eventDone(p, rankEv.id)){ await playEvent(rankEv); await offerGift(charKey); return; }
+  if (rankEv && !eventDone(p, rankEv.id)){ await playEvent(rankEv); await finishVisit(); return; }
   const talk = pickTalk(charKey, 'visit');
   if (talk) await playEvent(talk);
   else await shortNarration(`${CHARS[charKey].name}と他愛ない話をして過ごした。`, VISIT_BG[charKey]);
-  await offerGift(charKey);
+  await finishVisit();
+}
+/* 行動の効果は「何をしたかの短いナレーション」の直後に適用し、システム行もその場で出す。
+   場面（会話・鉢合わせ等）が先、結果のナレーション→効果が後、という順序に全行動で統一する。 */
+async function settleAction(p, effObj, narration, bgId){
+  if (narration) await shortNarration(narration, bgId);
+  if (effObj){
+    const notes = applyEffects(p, effObj, true);
+    toastNotes(notes);
+    await flushSysNow();
+  }
 }
 async function executeMyAction(contests){
   await flushClock(); // 放課後の行動の直前に、まとめた時計演出を出す
   const p = me(); const idx = G.day;
   const plan = p.plan[idx] || { action: 'home', target: null };
-  const a = plan.action;
+  // 体験入部の案内（DAILY_055）より前に部活が予定されていたら帰宅扱いにする（旧セーブ・同期済み予定の保険）
+  const a = ((plan.action === 'tennis' || plan.action === 'keion') && !eventDone(p, 'DAILY_055')) ? 'home' : plan.action;
   const pre = { karen: 'A', maria: 'B', natsu: 'C', mashiro: 'D', rin: 'E' };
   const rivalSame = (actId) => G.players.some((q, qi) => qi !== G.myIndex && q.plan[idx] && q.plan[idx].action === actId);
+  // 雷の日（6〜8月・放課後・学校に残る行動）は、通常の場面より先に雷雨イベントが割り込む。
+  // 訪問は競合の結果が確定してから判定する（負けた相手の個別パートは出さない）。
+  const th = a === 'visit' ? null : thunderEventFor(plan);
+  if (th) await playEvent(th.ev);
   if (a === 'home'){
-    if (!p.met.karen && idx <= 20 && EVENTS['A_FIRST'] && condWeatherOk(EVENTS['A_FIRST'].conditions || '', idx)){ await playEvent(EVENTS['A_FIRST']); return; }
-    if (!p.met.mashiro && EVENTS['D_FIRST'] && condWeatherOk(EVENTS['D_FIRST'].conditions || '', idx)){ await playEvent(EVENTS['D_FIRST']); return; }
+    if (!p.met.karen && idx <= 20 && EVENTS['A_FIRST'] && condWxOk(EVENTS['A_FIRST'])){ await playEvent(EVENTS['A_FIRST']); return; }
+    if (!p.met.mashiro && EVENTS['D_FIRST'] && condWxOk(EVENTS['D_FIRST'])){ await playEvent(EVENTS['D_FIRST']); return; }
+    const rainD = rainEventFor('mashiro', 'home'); if (rainD){ await playRainChain(rainD); return; }
     const d = pickDaily('after', 'home'); if (d && rng(G.seed + 'dh' + idx)() < 0.6){ await playEvent(d); return; }
     const r = pickRandom('after', 'home'); if (r){ await playEvent(r); return; }
-    const notes = applyEffects(p, { stats: {}, affection: {}, money: 0 }, true);
-    await shortNarration('家でゆっくり過ごした。', 'living_room');
+    await settleAction(p, null, '家でゆっくり過ごした。', 'living_room');
   }
   else if (a === 'library'){
-    if (!p.met.maria && EVENTS['B_FIRST'] && condWeatherOk(EVENTS['B_FIRST'].conditions || '', idx)){ await playEvent(EVENTS['B_FIRST']); return; }
-    const notes = applyEffects(p, { stats: { '学力': 3 }, affection: {}, money: 0 }, true); toastNotes(notes);
-    if (rivalSame('library') && EVENTS['RIVAL_ACT_LIBRARY'] && !eventDone(p, 'RIVAL_ACT_LIBRARY') && rng(G.seed + 'ra' + idx)() < 0.5){ await playEvent(EVENTS['RIVAL_ACT_LIBRARY']); return; }
-    const talk = pickTalk('maria', 'library');
-    if (talk && p.met.maria && rng(G.seed + 'tl' + idx)() < 0.45){ await playEvent(talk); return; }
-    const r = pickRandom('after', 'library'); if (r){ await playEvent(r); return; }
-    await shortNarration('図書室で静かに勉強した。', 'library');
+    if (!p.met.maria && EVENTS['B_FIRST'] && condWxOk(EVENTS['B_FIRST'])){ await playEvent(EVENTS['B_FIRST']); return; }
+    const rainB = rainEventFor('maria', 'library'); if (rainB){ await playRainChain(rainB); await settleAction(p, { stats: { '学力': 3 }, affection: {}, money: 0 }, '図書室で静かに勉強した。', 'library'); return; }
+    if (!th){
+      if (rivalSame('library') && EVENTS['RIVAL_ACT_LIBRARY'] && !eventDone(p, 'RIVAL_ACT_LIBRARY') && rng(G.seed + 'ra' + idx)() < 0.5){ await playEvent(EVENTS['RIVAL_ACT_LIBRARY']); }
+      else {
+        const talk = pickTalk('maria', 'library');
+        if (talk && p.met.maria && rng(G.seed + 'tl' + idx)() < 0.45){ await playEvent(talk); }
+        else { const r = pickRandom('after', 'library'); if (r) await playEvent(r); }
+      }
+    }
+    await settleAction(p, { stats: { '学力': 3 }, affection: {}, money: 0 }, '図書室で静かに勉強した。', 'library');
   }
   else if (a === 'gym'){
-    const notes = applyEffects(p, { stats: { '魅力': 3 }, affection: {}, money: 0 }, true); toastNotes(notes);
     const talk = pickTalk('natsu', 'gym');
-    if (talk && p.met.natsu && rng(G.seed + 'tg' + idx)() < 0.4){ await playEvent(talk); return; }
-    await shortNarration('ジムで汗を流した。', 'gym');
+    if (talk && p.met.natsu && rng(G.seed + 'tg' + idx)() < 0.4) await playEvent(talk);
+    await settleAction(p, { stats: { '魅力': 3 }, affection: {}, money: 0 }, 'ジムで汗を流した。', 'gym');
   }
   else if (a === 'baito'){
     addFlag(p, 'DID_BAITO');
     if (p.met.natsu && p.rank.natsu === 1 && G.targets.includes('natsu') && EVENTS['C_RANK_02'] && !eventDone(p, 'C_RANK_02')){
       await playEvent(EVENTS['C_RANK_02']);
-      const notes = applyEffects(p, { stats: { '勇気': 1 }, affection: {}, money: 0 }, true); toastNotes(notes);
+      await settleAction(p, { stats: { '勇気': 1 }, affection: {}, money: 0 }, null, null);
       return;
     }
-    const notes = applyEffects(p, { stats: { '勇気': 1 }, affection: {}, money: 2000 }, true); toastNotes(notes);
-    if (rivalSame('baito') && EVENTS['RIVAL_ACT_BAITO'] && !eventDone(p, 'RIVAL_ACT_BAITO') && rng(G.seed + 'rb' + idx)() < 0.5){ await playEvent(EVENTS['RIVAL_ACT_BAITO']); return; }
-    const d = pickDaily('after', 'baito'); if (d && rng(G.seed + 'db' + idx)() < 0.55){ await playEvent(d); return; }
-    const talk = pickTalk('natsu', 'baito');
-    if (talk && p.met.natsu && rng(G.seed + 'tb' + idx)() < 0.4){ await playEvent(talk); return; }
-    await shortNarration('居酒屋「酔ってきな」で働いた。', 'izakaya');
+    const d = pickDaily('after', 'baito'); if (d && rng(G.seed + 'db' + idx)() < 0.55) await playEvent(d);
+    else {
+      const talk = pickTalk('natsu', 'baito');
+      if (talk && p.met.natsu && rng(G.seed + 'tb' + idx)() < 0.4) await playEvent(talk);
+    }
+    await settleAction(p, { stats: { '勇気': 1 }, affection: {}, money: 2000 }, '居酒屋「酔ってきな」で働いた。', 'izakaya');
   }
   else if (a === 'tennis' || a === 'keion'){
     const isT = a === 'tennis';
     if (isT && tennisCancelled(idx)){ await shortNarration('雨天のため、テニス部の活動は中止になった。', 'classroom'); return; } // 実行側ガード（旧セーブ・同期済み予定の保険）
-    if (isT && !p.met.natsu && EVENTS['C_FIRST'] && condWeatherOk(EVENTS['C_FIRST'].conditions || '', idx)){ await playEvent(EVENTS['C_FIRST']); return; }
-    if (!isT && !p.met.rin && EVENTS['E_FIRST'] && condWeatherOk(EVENTS['E_FIRST'].conditions || '', idx)){ await playEvent(EVENTS['E_FIRST']); return; }
+    if (isT && !p.met.natsu && EVENTS['C_FIRST'] && condWxOk(EVENTS['C_FIRST'])){ await playEvent(EVENTS['C_FIRST']); return; }
+    if (!isT && !p.met.rin && EVENTS['E_FIRST'] && condWxOk(EVENTS['E_FIRST'])){ await playEvent(EVENTS['E_FIRST']); return; }
+    if (!isT){
+      const rainE = rainEventFor('rin', 'keion');
+      if (rainE){ await playRainChain(rainE); await settleAction(p, { stats: { '学力': 1, '勇気': 2 }, affection: {}, money: 0 }, '軽音楽部の練習に参加した。', 'music_room'); return; }
+    }
     const eff = isT ? { '魅力': 1, '勇気': 2 } : { '学力': 1, '勇気': 2 };
-    const notes = applyEffects(p, { stats: eff, affection: {}, money: 0 }, true); toastNotes(notes);
-    if (rivalSame(a) && EVENTS['RIVAL_ACT_CLUB'] && !eventDone(p, 'RIVAL_ACT_CLUB') && rng(G.seed + 'rc' + idx)() < 0.4){ await playEvent(EVENTS['RIVAL_ACT_CLUB']); return; }
-    const ck = isT ? 'natsu' : (rng(G.seed + 'ck' + idx)() < 0.6 ? 'rin' : 'mashiro');
-    const talk = pickTalk(ck, a);
-    if (talk && p.met[ck] && rng(G.seed + 'tc' + idx)() < 0.45){ await playEvent(talk); return; }
-    await shortNarration(isT ? 'テニス部の練習に参加した。' : '軽音楽部の練習に参加した。', isT ? 'tennis_court' : 'music_room');
+    if (!th){
+      let played = false;
+      if (rivalSame(a) && EVENTS['RIVAL_ACT_CLUB'] && !eventDone(p, 'RIVAL_ACT_CLUB') && rng(G.seed + 'rc' + idx)() < 0.4){ await playEvent(EVENTS['RIVAL_ACT_CLUB']); played = true; }
+      if (!played){
+        const ck = isT ? 'natsu' : (rng(G.seed + 'ck' + idx)() < 0.6 ? 'rin' : 'mashiro');
+        const talk = pickTalk(ck, a);
+        if (talk && p.met[ck] && rng(G.seed + 'tc' + idx)() < 0.45) await playEvent(talk);
+      }
+    }
+    await settleAction(p, { stats: eff, affection: {}, money: 0 }, isT ? 'テニス部の練習に参加した。' : '軽音楽部の練習に参加した。', isT ? 'tennis_court' : 'music_room');
   }
   else if (a === 'shop'){
     await openShop(); updateHud();
+    const rainA = rainEventFor('karen', 'shop'); if (rainA){ await playRainChain(rainA); return; }
     if (rivalSame('shop') && EVENTS['RIVAL_ACT_IOSO'] && !eventDone(p, 'RIVAL_ACT_IOSO') && rng(G.seed + 'rs' + idx)() < 0.5){ await playEvent(EVENTS['RIVAL_ACT_IOSO']); return; }
     const d = pickDaily('after', 'shop'); if (d && rng(G.seed + 'ds' + idx)() < 0.5){ await playEvent(d); return; }
     const ck = CHAR_KEYS[Math.floor(rng(G.seed + 'sh' + idx)() * 5)];
@@ -2567,6 +2866,10 @@ async function executeMyAction(contests){
     const ck = plan.target;
     if (!ck || !p.met[ck]){ await shortNarration('会いに行く相手が決まらず、帰宅した。', 'living_room'); return; }
     const winner = contests[ck];
+    const visitors = G.players.map((q, qi) => ({ q, pi: qi })).filter(({ q }) => { const pl = q.plan[idx]; return pl && pl.action === 'visit' && pl.target === ck; });
+    if (visitors.length > 1 && winner !== undefined){
+      await playContestRoulette(ck, visitors.map(v => ({ pi: v.pi, name: v.q.name })), winner);
+    }
     if (winner !== undefined && winner !== G.myIndex){
       const rev = EVENTS['RIVAL_' + pre[ck] + '_LOSE'];
       if (rev && !eventDone(p, rev.id)) await playEvent(rev, { replacements: { rival: G.players[winner].name } });
@@ -2578,6 +2881,9 @@ async function executeMyAction(contests){
       const rev = EVENTS['RIVAL_' + pre[ck] + '_WIN'];
       if (rev && !eventDone(p, rev.id)) await playEvent(rev, { replacements: { rival: (G.players.find((q, qi) => qi !== G.myIndex && q.plan[idx] && q.plan[idx].target === ck) || {}).name || 'ライバル' } });
     }
+    // 雷の日は、会いに行った相手との雷雨場面が今日の訪問分になる
+    const thv = thunderEventFor(plan);
+    if (thv && thv.partner === ck){ await playEvent(thv.ev); await offerGift(ck); return; }
     await visitContent(ck);
   }
 }
@@ -2635,6 +2941,7 @@ async function festivalDay(){
     winners[ck] = w;
   });
   G.players.forEach((q, qi) => { if (q.festInvite && winners[q.festInvite] === qi) q.festPartner = q.festInvite; });
+  G.players.forEach(q => { if (q.festPartner) addFlag(q, 'FES_WITH_' + q.festPartner.toUpperCase()); });
   if (p.festPartner){
     const ev = EVENTS[{ karen: 'A', maria: 'B', natsu: 'C', mashiro: 'D', rin: 'E' }[p.festPartner] + '_SUMMER_FESTIVAL'];
     await playEvent(ev, { gateMode: 'main', nodes: ev.script.slice(1) });
@@ -2679,6 +2986,8 @@ async function runDay(idx){
   // 昼
   await setPhase('noon', true);
   for (const ev of fixedEventsFor(idx, 'noon')) if (!eventDone(me(), ev.id)) await playEvent(ev);
+  // 体験入部の案内（DAILY_055）は第3週（6/15〜6/21）の最初の昼休みに必ず流す。部活行動の解禁条件なので抽選には任せない
+  if (idx >= 14 && idx <= 20 && EVENTS['DAILY_055'] && !eventDone(me(), 'DAILY_055') && condOk(EVENTS['DAILY_055'], { phase: 'noon' })) await playEvent(EVENTS['DAILY_055']);
   { const d = pickDaily('noon', null); if (d && rng(G.seed + 'dn' + idx)() < 0.35) await playEvent(d); }
   { const r = pickRandom('noon', null); if (r) await playEvent(r); }
   // 午後（授業）
@@ -2841,6 +3150,7 @@ $('#planner-submit').onclick = async () => {
 async function doPlanning(mon){
   Net.currentWeek = mon;
   G.weekSnap = snapshotMe();
+  G.players.forEach(q => { q.weekGains = {}; }); // 好感度の内訳（訪問／プレゼント／その他）は週ごとに集計し直す
   G.players.forEach(q => { if (q.isCPU) cpuPlanWeek(q, mon); });
   renderPlanner(mon);
   $('#planner-wait').style.display = 'none';
@@ -2863,7 +3173,13 @@ function showWeeklyResult(){
       const dAff = p.affection[ck] - (snap.affection[ck] || 0);
       const isNew = p.met[ck] && !snap.met[ck];
       const label = !p.met[ck] ? 'まだ出会っていない' : (p.rank[ck] >= 1 ? 'Rank ' + p.rank[ck] : '知り合い');
-      return `<tr><td>${CHARS[ck].name}${isNew ? ' <b style="color:#c2185b;">NEW!</b>' : ''}</td><td>${label}</td><td>${p.met[ck] ? (dAff > 0 ? '好感度 +' + dAff + '（今週）' : '変化なし') : MEET_HINT[ck]}</td></tr>`;
+      const wg = (p.weekGains || {})[ck] || {};
+      const parts = [];
+      if (wg.visit) parts.push('訪問 +' + wg.visit);
+      if (wg.gift) parts.push('プレゼント +' + wg.gift);
+      if (wg.other) parts.push('その他 +' + wg.other);
+      const brk = parts.length ? `<br><span style="font-size:12px;color:#777;">（${parts.join('／')}）</span>` : '';
+      return `<tr><td>${CHARS[ck].name}${isNew ? ' <b style="color:#c2185b;">NEW!</b>' : ''}</td><td>${label}</td><td>${p.met[ck] ? (dAff > 0 ? '好感度 +' + dAff + '（今週）' + brk : '変化なし') : MEET_HINT[ck]}</td></tr>`;
     }).join('');
     const dStats = ['学力', '魅力', '勇気'].map(s => `${s} ${p.stats[s]}（${p.stats[s] - snap.stats[s] >= 0 ? '+' : ''}${p.stats[s] - snap.stats[s]}）`).join('／');
     const dMoney = p.money - snap.money;
@@ -3040,7 +3356,7 @@ function hostHandleData(pi, msg){
 }
 
 /* ---------------- タイトル／ロビー ---------------- */
-const GAME_VERSION = 'Ver.1.3';
+const GAME_VERSION = 'Ver.1.4';
 $('#game-version').textContent = GAME_VERSION;
 /* クレジットはメニュー項目にせず、タイトル画面の隅に小さく常時表示する（MusMus表記は規約上必須） */
 $('#title-credit').textContent = 'BGM: フリーBGM・音楽素材MusMus https://musmus.main.jp（作曲: watson／一部の場面では参考ゲームから抽出したBGMも使用）　シナリオ・立ち絵: 本作のために制作された素材を使用　オンライン対戦: MQTT中継方式（公開ブローカー経由）';
@@ -3285,6 +3601,7 @@ function buildDevFilters(){
   renderDevEvents(); // 一覧は開いた時点で常時表示（検索・絞り込み・ソートはこの一覧に作用する）
 }
 function renderDevEvents(){
+  const dt = $('#dev-total'); if (dt) dt.textContent = Object.keys(EVENTS).length;
   const box = $('#dev-events'); box.innerHTML = '';
   const list = Object.values(EVENTS).filter(ev => {
     if (devFilter.hero !== 'all'){
@@ -3308,6 +3625,11 @@ function renderDevEvents(){
   if (!box.children.length) box.innerHTML = '<p class="note">該当するイベントがありません</p>';
 }
 $('#dev-search').addEventListener('input', e => { devFilter.q = e.target.value.trim().toLowerCase(); renderDevEvents(); });
+/* 開発者モード経由の再生が終わったら、自動で開発者画面に戻る（手動で戻る操作を挟まない） */
+function backToDevScreen(){
+  stopEvent();
+  showScreen('screen-dev');
+}
 async function devPlayEvent(id){
   const ev = EVENTS[id]; if (!ev) return;
   setupDevGame();
@@ -3317,6 +3639,7 @@ async function devPlayEvent(id){
   updateHud();
   await playEvent(ev);
   await banner('開発者モード：イベント再生終了', 1200);
+  backToDevScreen();
 }
 $('#dev-jump').onclick = async () => {
   setupDevGame();
@@ -3605,6 +3928,7 @@ async function devPlayLoaded(id){
   updateHud();
   await playEvent(ev, { noEffects: true });
   await banner('読み込みシナリオ再生終了', 1200);
+  backToDevScreen();
 }
 $('#dev-file').addEventListener('change', async e => {
   const f = e.target.files[0]; if (!f) return;
