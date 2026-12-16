@@ -275,6 +275,9 @@
   }
  },
  "sub": {
+  "hero": {
+   "normal": "assets/sprites/sub/sub_hero_normal.webp"
+  },
   "kawakita": {
    "normal": "assets/sprites/sub/sub_kawakita_normal.webp",
    "sigh": "assets/sprites/sub/sub_kawakita_sigh.webp",

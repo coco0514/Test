@@ -1,70 +1,117 @@
 {
  "title": {
   "file": "assets/bgm/title.mp3",
-  "title": "放課後アフタースクール"
+  "title": "放課後アフタースクール",
+  "scene": "タイトル画面／明るい学園ものの幕開け"
  },
  "daily": {
   "file": "assets/bgm/daily.mp3",
-  "title": "ルート海岸線"
+  "title": "ルート海岸線",
+  "scene": "日常全般・昼下がり（海沿いの町の爽やかな日常）"
  },
  "morning": {
   "file": "assets/bgm/morning.mp3",
-  "title": "朝露の小庭"
+  "title": "朝露の小庭",
+  "scene": "朝の場面"
  },
  "school": {
   "file": "assets/bgm/school.mp3",
-  "title": "変わらないもの"
+  "title": "変わらないもの",
+  "scene": "登校・学校の日常（昼のフェイズBGM）"
  },
  "evening": {
   "file": "assets/bgm/evening.mp3",
-  "title": "さようならのうた"
+  "title": "さようならのうた",
+  "scene": "放課後・夕方（夕焼けの帰り道）"
  },
  "evening_town": {
   "file": "assets/bgm/evening_town.mp3",
-  "title": "夕餉の街並み"
+  "title": "夕餉の街並み",
+  "scene": "夕方の街並み・買い物帰り"
  },
  "festival": {
   "file": "assets/bgm/festival.mp3",
-  "title": "ファンク和風"
+  "title": "ファンク和風",
+  "scene": "夏祭り・和風の賑やかな行事"
  },
  "festival2": {
   "file": "assets/bgm/festival2.mp3",
-  "title": "ちゃっかり七兵衛"
+  "title": "ちゃっかり七兵衛",
+  "scene": "祭り・賑やかな場面（festival の予備）"
  },
  "night": {
   "file": "assets/bgm/night.mp3",
-  "title": "朧月"
+  "title": "朧月",
+  "scene": "夜・静かな場面"
  },
  "night_tender": {
   "file": "assets/bgm/night_tender.mp3",
-  "title": "You Far Away"
+  "title": "You Far Away",
+  "scene": "夜・しっとり／恋愛・穏やかな場面"
  },
  "comic": {
   "file": "assets/bgm/comic.mp3",
-  "title": "Do you have any evidence?"
+  "title": "Do you have any evidence?",
+  "scene": "コミカルな会話・掛け合い"
  },
  "gag": {
   "file": "assets/bgm/gag.mp3",
-  "title": "ヤラカシーノ"
+  "title": "ヤラカシーノ",
+  "scene": "ギャグ・失敗・ボケの場面"
+ },
+ "planner": {
+  "file": "assets/bgm/planner.mp3",
+  "title": "BT GIRLS",
+  "scene": "週間予定画面専用（エンジンが自動再生）"
+ },
+ "rain": {
+  "file": "assets/bgm/rain.mp3",
+  "title": "雨の日のガーティ",
+  "scene": "雨の場面・雨の日の回想"
+ },
+ "sweet": {
+  "file": "assets/bgm/sweet.mp3",
+  "title": "潮騒アーベント",
+  "scene": "デート・海辺の甘い場面"
+ },
+ "bright": {
+  "file": "assets/bgm/bright.mp3",
+  "title": "キミにあげる！",
+  "scene": "体育祭・文化祭など明るい季節行事"
+ },
+ "star": {
+  "file": "assets/bgm/star.mp3",
+  "title": "刻星",
+  "scene": "夜の屋外（海岸・神社・公園）・星空"
+ },
+ "party": {
+  "file": "assets/bgm/party.mp3",
+  "title": "ねずみのパーティー",
+  "scene": "誕生日・パーティー"
  },
  "ex_sport": {
   "file": "assets/extracted/bgm/sport.m4a",
-  "title": "（抽出BGM）sport"
+  "title": "サマータイム・アクセル",
+  "scene": "スポーティな場面（部活・試合）"
  },
  "ex_study": {
   "file": "assets/extracted/bgm/study.m4a",
-  "title": "（抽出BGM）study"
+  "title": "ノスタルジア",
+  "scene": "勉強・緊張感のある場面"
  },
  "ex_shop": {
   "file": "assets/extracted/bgm/shop.m4a",
-  "title": "（抽出BGM）shop"
+  "title": "ちょっとそこまで",
+  "scene": "買い物の場面"
  },
  "ex_date": {
   "file": "assets/extracted/bgm/date.m4a",
-  "title": "（抽出BGM）date"
+  "title": "潮騒アーベント",
+  "scene": "デート場面（抽出トラック版）"
  },
  "ex_night": {
   "file": "assets/extracted/bgm/night.m4a",
-  "title": "展望書庫にて"
+  "title": "展望書庫にて",
+  "scene": "夜のフェイズBGM（静かな夜）"
  }
 }

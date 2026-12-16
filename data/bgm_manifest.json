@@ -1,0 +1,144 @@
+{
+ "version": 1,
+ "dir": "assets/bgm/",
+ "tracks": [
+  {
+   "id": "title",
+   "file": "title.mp3",
+   "title": "放課後アフタースクール",
+   "scene": ""
+  },
+  {
+   "id": "daily",
+   "file": "daily.mp3",
+   "title": "ルート海岸線",
+   "scene": "日常・昼の汎用"
+  },
+  {
+   "id": "morning",
+   "file": "morning.mp3",
+   "title": "朝露の小庭",
+   "scene": "朝"
+  },
+  {
+   "id": "school",
+   "file": "school.mp3",
+   "title": "変わらないもの",
+   "scene": "学校・授業"
+  },
+  {
+   "id": "evening",
+   "file": "evening.mp3",
+   "title": "さようならのうた",
+   "scene": "夕方・放課後"
+  },
+  {
+   "id": "evening_town",
+   "file": "evening_town.mp3",
+   "title": "夕餉の街並み",
+   "scene": ""
+  },
+  {
+   "id": "festival",
+   "file": "festival.mp3",
+   "title": "ファンク和風",
+   "scene": ""
+  },
+  {
+   "id": "festival2",
+   "file": "festival2.mp3",
+   "title": "ちゃっかり七兵衛",
+   "scene": ""
+  },
+  {
+   "id": "night",
+   "file": "night.mp3",
+   "title": "朧月",
+   "scene": ""
+  },
+  {
+   "id": "night_tender",
+   "file": "night_tender.mp3",
+   "title": "You Far Away",
+   "scene": ""
+  },
+  {
+   "id": "comic",
+   "file": "comic.mp3",
+   "title": "Do you have any evidence?",
+   "scene": "コミカルな場面"
+  },
+  {
+   "id": "gag",
+   "file": "gag.mp3",
+   "title": "ヤラカシーノ",
+   "scene": ""
+  },
+  {
+   "id": "planner",
+   "file": "planner.mp3",
+   "title": "BT GIRLS",
+   "scene": "週間予定画面"
+  },
+  {
+   "id": "rain",
+   "file": "rain.mp3",
+   "title": "雨の日のガーティ",
+   "scene": "雨の日"
+  },
+  {
+   "id": "sweet",
+   "file": "sweet.mp3",
+   "title": "潮騒アーベント",
+   "scene": "デート・甘い場面"
+  },
+  {
+   "id": "bright",
+   "file": "bright.mp3",
+   "title": "キミにあげる！",
+   "scene": "行事・明るい場面（体育祭／文化祭）"
+  },
+  {
+   "id": "star",
+   "file": "star.mp3",
+   "title": "刻星",
+   "scene": "夜・星空・屋外"
+  },
+  {
+   "id": "party",
+   "file": "party.mp3",
+   "title": "ねずみのパーティー",
+   "scene": "誕生日・パーティー"
+  },
+  {
+   "id": "ex_sport",
+   "file": "assets/extracted/bgm/sport.m4a",
+   "title": "サマータイム・アクセル",
+   "scene": "運動・スポーツ（体育祭など）"
+  },
+  {
+   "id": "ex_study",
+   "file": "assets/extracted/bgm/study.m4a",
+   "title": "ノスタルジア",
+   "scene": "勉強・図書室"
+  },
+  {
+   "id": "ex_shop",
+   "file": "assets/extracted/bgm/shop.m4a",
+   "title": "ちょっとそこまで",
+   "scene": "買い物・ショップ"
+  },
+  {
+   "id": "ex_date",
+   "file": "assets/extracted/bgm/date.m4a",
+   "title": "潮騒アーベント",
+   "scene": "デート"
+  },
+  {
+   "id": "ex_night",
+   "file": "assets/extracted/bgm/night.m4a",
+   "title": "展望書庫にて",
+   "scene": "夜"
+  }
+ ]
+}
