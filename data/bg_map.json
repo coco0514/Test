@@ -1,234 +1,61 @@
 {
- "rules": [
-  [
-   "カレン宅",
-   "western_house.webp"
-  ],
-  [
-   "マリア宅",
-   "house_exterior.webp"
-  ],
-  [
-   "ナツ宅",
-   "house_exterior.webp"
-  ],
-  [
-   "マシロ宅",
-   "house_exterior.webp"
-  ],
-  [
-   "リン宅",
-   "house_exterior.webp"
-  ],
-  [
-   "水族館",
-   null
-  ],
-  [
-   "文化祭ステージ",
-   null
-  ],
-  [
-   "文化祭喫茶",
-   "shop.webp"
-  ],
-  [
-   "花火",
-   "fireworks.webp"
-  ],
-  [
-   "屋台",
-   "festival.webp"
-  ],
-  [
-   "石段",
-   "shrine_steps.webp"
-  ],
-  [
-   "テニスコート",
-   "tennis_court.webp"
-  ],
-  [
-   "音楽室",
-   "music_room.webp"
-  ],
-  [
-   "軽音楽部",
-   "music_room.webp"
-  ],
-  [
-   "図書室",
-   "library.webp"
-  ],
-  [
-   "居酒屋",
-   "izakaya.webp"
-  ],
-  [
-   "酔ってきな",
-   "izakaya.webp"
-  ],
-  [
-   "イオソ",
-   "dept_store.webp"
-  ],
-  [
-   "デパート",
-   "dept_store.webp"
-  ],
-  [
-   "店内",
-   "shop.webp"
-  ],
-  [
-   "ジム",
-   "training_gym.webp"
-  ],
-  [
-   "グラウンド",
-   "ground.webp"
-  ],
-  [
-   "校庭",
-   "ground.webp"
-  ],
-  [
-   "校門",
-   "school_gate.webp"
-  ],
-  [
-   "生徒会室",
-   "council_room.webp"
-  ],
-  [
-   "職員室",
-   "staff_room.webp"
-  ],
-  [
-   "教室",
-   "classroom.webp"
-  ],
-  [
-   "石浜",
-   "coast.webp"
-  ],
-  [
-   "海岸",
-   "coast.webp"
-  ],
-  [
-   "海沿い",
-   "coast_road.webp"
-  ],
-  [
-   "海",
-   "coast.webp"
-  ],
-  [
-   "自室",
-   "my_room.webp"
-  ],
-  [
-   "リビング",
-   "living_room.webp"
-  ],
-  [
-   "主人公の家",
-   "house_exterior.webp"
-  ],
-  [
-   "祖母の家",
-   "house_exterior.webp"
-  ],
-  [
-   "自宅",
-   "house_exterior.webp"
-  ],
-  [
-   "商店街",
-   "shopping_street.webp"
-  ],
-  [
-   "街並み",
-   "residential.webp"
-  ],
-  [
-   "住宅街",
-   "residential.webp"
-  ],
-  [
-   "神社",
-   "shrine.webp"
-  ],
-  [
-   "境内",
-   "shrine.webp"
-  ],
-  [
-   "廊下",
-   "corridor.webp"
-  ],
-  [
-   "部室",
-   "corridor.webp"
-  ],
-  [
-   "公園",
-   "park.webp"
-  ],
-  [
-   "空き地",
-   "vacant_lot.webp"
-  ],
-  [
-   "夜空",
-   "night_sky.webp"
-  ],
-  [
-   "通学路",
-   "coast_road.webp"
-  ],
-  [
-   "帰り道",
-   "coast_road.webp"
-  ],
-  [
-   "帰宅途中",
-   "coast_road.webp"
-  ],
-  [
-   "屋上",
-   "rooftop.webp"
-  ],
-  [
-   "外階段",
-   "rooftop.webp"
-  ],
-  [
-   "駅",
-   "station.webp"
-  ],
-  [
-   "体育館",
-   "gym.webp"
-  ],
-  [
-   "体育倉庫",
-   "back_school.webp"
-  ],
-  [
-   "校舎裏",
-   "back_school.webp"
-  ],
-  [
-   "フェンス際",
-   "back_school.webp"
-  ],
-  [
-   "校舎",
-   "ground.webp"
-  ]
- ],
+ "dir": "assets/bg_new/",
+ "images": {
+  "aquarium": "aquarium.webp",
+  "back_school": "back_school.webp",
+  "backstage": "backstage.webp",
+  "beach_house": "beach_house.webp",
+  "burning_house": "burning_house.webp",
+  "christmas_lights": "christmas_lights.webp",
+  "classroom": "classroom.webp",
+  "club_room": "club_room.webp",
+  "coast": "coast.webp",
+  "coast_road": "coast_road.webp",
+  "corridor": "corridor.webp",
+  "council_room": "council_room.webp",
+  "courtyard": "courtyard.webp",
+  "dagashi_front": "dagashi_front.webp",
+  "dept_store": "dept_store.webp",
+  "family_restaurant": "family_restaurant.webp",
+  "festival": "festival.webp",
+  "fireworks": "fireworks.webp",
+  "game_corner": "game_corner.webp",
+  "ground": "ground.webp",
+  "gym": "gym.webp",
+  "gym_stage": "gym_stage.webp",
+  "house_exterior": "house_exterior.webp",
+  "ioso_exterior": "ioso_exterior.webp",
+  "izakaya": "izakaya.webp",
+  "izakaya_kitchen": "izakaya_kitchen.webp",
+  "karen_salon": "karen_salon.webp",
+  "library": "library.webp",
+  "living_room": "living_room.webp",
+  "maria_living": "maria_living.webp",
+  "mashiro_room": "mashiro_room.webp",
+  "music_room": "music_room.webp",
+  "my_room": "my_room.webp",
+  "natsu_living": "natsu_living.webp",
+  "night_sky": "night_sky.webp",
+  "park": "park.webp",
+  "residential": "residential.webp",
+  "rin_living": "rin_living.webp",
+  "riverside": "riverside.webp",
+  "rooftop": "rooftop.webp",
+  "school_gate": "school_gate.webp",
+  "school_shop": "school_shop.webp",
+  "shop": "shop.webp",
+  "shopping_street": "shopping_street.webp",
+  "shrine": "shrine.webp",
+  "shrine_forest": "shrine_forest.webp",
+  "shrine_steps": "shrine_steps.webp",
+  "staff_room": "staff_room.webp",
+  "station": "station.webp",
+  "tennis_court": "tennis_court.webp",
+  "tournament_court": "tournament_court.webp",
+  "training_gym": "training_gym.webp",
+  "vacant_lot": "vacant_lot.webp",
+  "western_house": "western_house.webp"
+ },
  "gradients": {
   "神社": "shrine",
   "境内": "shrine",
@@ -247,9 +74,13 @@
   "水族館": "aquarium",
   "文化祭ステージ": "festival",
   "テニスコート": "court",
+  "ゲームコーナー": "festival",
+  "イオソ前": "station",
+  "駄菓子屋": "festival",
+  "購買部": "corridor",
+  "中庭": "park",
   "グラウンド": "court",
   "校庭": "court",
   "ジム": "gymhall"
- },
- "dir": "assets/bg_new/"
+ }
 }
