@@ -1,0 +1,134 @@
+[
+  {
+    "name": "ロイヤルミルクティー",
+    "price": 3000,
+    "target": "karen",
+    "aff": 5,
+    "dislike": [],
+    "img": "item_00.webp",
+    "desc": "カレン愛飲の高級茶葉。ミルクで煮出す本格派。"
+  },
+  {
+    "name": "高級ティーカップ",
+    "price": 8000,
+    "target": "karen",
+    "aff": 12,
+    "dislike": [
+      "natsu"
+    ],
+    "img": "item_01.webp",
+    "desc": "紅茶の香りを引き立てる、上質な磁器のカップ。"
+  },
+  {
+    "name": "規律規律規律（本）",
+    "price": 3000,
+    "target": "maria",
+    "aff": 5,
+    "dislike": [],
+    "img": "item_02.webp",
+    "desc": "規律ある生活を説く自己啓発本。マリアの愛読書らしい。"
+  },
+  {
+    "name": "昆虫標本セット",
+    "price": 8000,
+    "target": "maria",
+    "aff": 12,
+    "dislike": [
+      "karen"
+    ],
+    "img": "item_03.webp",
+    "desc": "蝶や甲虫の標本が収められた木箱。観察に最適。"
+  },
+  {
+    "name": "パワーリスト",
+    "price": 3000,
+    "target": "natsu",
+    "aff": 5,
+    "dislike": [
+      "karen"
+    ],
+    "img": "item_04.webp",
+    "desc": "トレーニング用のリストバンド。ナツの練習のお供に。"
+  },
+  {
+    "name": "高級プロテイン",
+    "price": 8000,
+    "target": "natsu",
+    "aff": 12,
+    "dislike": [],
+    "img": "item_05.webp",
+    "desc": "アスリート御用達の高品質プロテイン。"
+  },
+  {
+    "name": "純正コントローラー",
+    "price": 3000,
+    "target": "mashiro",
+    "aff": 5,
+    "dislike": [],
+    "img": "item_06.webp",
+    "desc": "ゲーム機メーカー純正のコントローラー。操作性抜群。"
+  },
+  {
+    "name": "PS6",
+    "price": 8000,
+    "target": "mashiro",
+    "aff": 12,
+    "dislike": [],
+    "img": "item_07.webp",
+    "desc": "最新ゲーム機本体。マシロが目を輝かせそう。"
+  },
+  {
+    "name": "ピアノ楽譜",
+    "price": 3000,
+    "target": "rin",
+    "aff": 5,
+    "dislike": [],
+    "img": "item_08.webp",
+    "desc": "クラシックの名曲を集めた楽譜集。"
+  },
+  {
+    "name": "オルゴール",
+    "price": 8000,
+    "target": "rin",
+    "aff": 12,
+    "dislike": [],
+    "img": "item_09.webp",
+    "desc": "優しい音色の手作りオルゴール。"
+  },
+  {
+    "name": "焼き菓子",
+    "price": 2000,
+    "target": "all",
+    "aff": 2,
+    "dislike": [],
+    "img": "item_10.webp",
+    "desc": "デパートで人気の焼き菓子詰め合わせ。誰にでも喜ばれる。"
+  },
+  {
+    "name": "花束",
+    "price": 6000,
+    "target": "all",
+    "aff": 6,
+    "dislike": [],
+    "img": "item_11.webp",
+    "desc": "季節の花を束ねた花束。気持ちを伝えるのに最適。"
+  },
+  {
+    "name": "ハンカチ",
+    "price": 2000,
+    "target": "all",
+    "aff": 2,
+    "dislike": [],
+    "img": "item_12.webp",
+    "desc": "上質な生地のハンカチ。さりげない贈り物に。"
+  },
+  {
+    "name": "高級チョコ",
+    "price": 6000,
+    "target": "all",
+    "aff": 6,
+    "dislike": [],
+    "img": "item_13.webp",
+    "desc": "老舗ショコラティエのチョコレート。"
+  }
+]

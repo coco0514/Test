@@ -63,22 +63,32 @@ button{font-family:inherit;cursor:pointer;}
 @keyframes rainFall{from{background-position:0 -120px,0 -80px;}to{background-position:-32px 120px,-21px 80px;}}
 @media (prefers-reduced-motion: reduce){#rain-layer{animation:none;}}
 #fb-vignette{position:absolute;inset:0;pointer-events:none;z-index:10;opacity:0;transition:opacity .6s;background:radial-gradient(ellipse at center,transparent 50%,rgba(24,14,4,.38) 82%,rgba(10,6,2,.66) 100%);}
-.sprite{position:absolute;bottom:-25%;height:122%;transform:translateX(-50%);transition:filter .25s,left .35s,opacity .3s,transform .45s ease;filter:drop-shadow(0 0 6px rgba(0,0,0,.25));}
+.sprite{position:absolute;bottom:-32%;height:122%;transform:translateX(-50%);transition:filter .25s,left .35s,opacity .3s,transform .45s ease;filter:drop-shadow(0 0 6px rgba(0,0,0,.25));}
 .sprite.dim{filter:brightness(.62) drop-shadow(0 0 6px rgba(0,0,0,.25));}
 .sprite.mini{height:46%;bottom:24%;}
 .sprite.leaving{opacity:0;}
 #hud-date{position:absolute;top:14px;left:0;z-index:20;background:linear-gradient(135deg,var(--season),var(--season-dark));color:#fff;padding:10px 96px 10px 20px;border-radius:0 18px 18px 0;box-shadow:0 4px 14px rgba(0,0,0,.32);min-width:318px;}
 #hud-date .d1{font-size:30px;font-weight:bold;line-height:1.18;letter-spacing:.02em;}
 #hud-date .d2{font-size:40px;font-weight:800;line-height:1.15;letter-spacing:.08em;}
+#hud-wx{font-size:31px;line-height:1;margin-left:4px;vertical-align:-3px;text-shadow:0 1px 4px rgba(0,0,0,.35);}
+#hud-wx.wx-sunny{color:#ffca28;} #hud-wx.wx-rain{color:#4fc3f7;} #hud-wx.wx-thunder{color:#ffee58;} #hud-wx.wx-snow{color:#e1f5fe;}
 #clock{position:absolute;top:50%;transform:translateY(-50%);right:-52px;z-index:21;width:136px;height:136px;border-radius:50%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));}
 #hud-status{position:absolute;top:14px;right:16px;z-index:20;background:var(--panel);border-radius:20px;padding:9px 16px;display:flex;gap:16px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.28);font-size:17.5px;}
 #hud-status .money{background:#fff;border:2px solid #d7ccc8;border-radius:22px;padding:5px 18px;font-weight:bold;}
 #hud-status b{color:#a13d63;font-size:23px;}
 #hud-status .small-btn{font-size:16px;padding:9px 16px;border-radius:12px;}
-.stat-cell{position:relative;}
+.stat-cell{position:relative;border-radius:10px;padding:0 4px;}
 .stat-cell b{display:inline-block;}
 .stat-cell.up b{color:#2e9e5b;animation:statPop .7s ease;}
 .stat-cell.down b{color:#c0392b;animation:statPop .7s ease;}
+.stat-cell.up{background:rgba(46,158,91,.18);box-shadow:0 0 0 2px rgba(46,158,91,.55),0 0 20px rgba(46,158,91,.5);}
+.stat-cell.down{background:rgba(192,57,43,.14);box-shadow:0 0 0 2px rgba(192,57,43,.5),0 0 20px rgba(192,57,43,.45);}
+.stat-badge{position:absolute;left:50%;top:-32px;transform:translateX(-50%);padding:3px 13px;border-radius:999px;font-size:15.5px;font-weight:900;color:#fff;white-space:nowrap;pointer-events:none;z-index:6;animation:statBadge 1.55s ease-out forwards;box-shadow:0 4px 14px rgba(0,0,0,.35);}
+.stat-badge.up{background:#2e9e5b;}
+.stat-badge.down{background:#c0392b;}
+@keyframes statBadge{0%{opacity:0;transform:translate(-50%,8px) scale(.7)}16%{opacity:1;transform:translate(-50%,0) scale(1.14)}30%{transform:translate(-50%,0) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-16px) scale(1)}}
+#msg.sys-up{color:#1e7a46;font-weight:800;}
+#msg.sys-down{color:#b03a2e;font-weight:800;}
 #hud-status .money{position:relative;transition:background .3s,border-color .3s;}
 #hud-status .money.up{border-color:#2e9e5b;background:#eafaf0;}
 #hud-status .money.down{border-color:#c0392b;background:#fdeeee;}
@@ -89,11 +99,11 @@ button{font-family:inherit;cursor:pointer;}
 @keyframes statArrow{0%{opacity:0;transform:translate(-50%,6px)}18%{opacity:1}100%{opacity:0;transform:translate(-50%,-22px)}}
 .stat-spark{position:absolute;pointer-events:none;color:#f2b544;font-size:13px;animation:statSpark .8s ease-out forwards;z-index:5;}
 @keyframes statSpark{0%{opacity:0;transform:translate(0,0) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(1.1)}}
-#bgm-label{position:absolute;top:82px;right:16px;z-index:20;color:#eceff1;font-size:16.5px;display:flex;gap:10px;align-items:center;max-width:430px;background:rgba(38,50,56,.85);border-radius:999px;padding:5px 20px 5px 5px;box-shadow:0 4px 14px rgba(0,0,0,.35);}
+#bgm-label{position:absolute;top:82px;right:16px;z-index:20;color:#eceff1;font-size:13.5px;display:flex;gap:7px;align-items:center;max-width:330px;background:rgba(38,50,56,.85);border-radius:999px;padding:3px 14px 3px 3px;box-shadow:0 4px 14px rgba(0,0,0,.35);}
 #bgm-name{background:none;padding:0;white-space:nowrap;}
-.record{width:68px;height:68px;flex:none;border-radius:50%;position:relative;background:repeating-radial-gradient(circle at center,#101010 0 2px,#333 2px 3px,#101010 3px 5px);box-shadow:0 5px 16px rgba(0,0,0,.55),inset 0 0 0 2px #000,inset 0 0 14px rgba(255,255,255,.14);}
-.record-core{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--season);box-shadow:inset 0 0 0 4px rgba(255,255,255,.3);}
-.record-core::after{content:'';position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#eceff1;}
+.record{width:44px;height:44px;flex:none;border-radius:50%;position:relative;background:repeating-radial-gradient(circle at center,#101010 0 2px,#333 2px 3px,#101010 3px 5px);box-shadow:0 4px 10px rgba(0,0,0,.5),inset 0 0 0 2px #000,inset 0 0 10px rgba(255,255,255,.14);}
+.record-core{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--season);box-shadow:inset 0 0 0 3px rgba(255,255,255,.3);}
+.record-core::after{content:'';position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:#eceff1;}
 .record.spin{animation:spin 2.6s linear infinite;}
 @keyframes spin{to{transform:rotate(360deg)}}
 #textbox{position:absolute;left:3%;right:196px;bottom:20px;z-index:25;background:rgba(255,255,255,.96);border-radius:20px;min-height:168px;padding:36px 34px 20px;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer;}
@@ -178,28 +188,67 @@ button{font-family:inherit;cursor:pointer;}
 .log-line .who{font-weight:bold;}
 .small-btn:disabled{opacity:.4;cursor:default;}
 input[type=range]{width:220px;}
-.dev-ev{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:8px 12px;margin:4px 0;border:1px solid #cfd8dc;border-radius:9px;background:#fff;font-size:14px;}
-.dev-ev b{color:#0b4633;}
-.dev-ev .grow{flex:1;color:#607d8b;}
-/* shop */
-.shop-flex{display:flex;gap:16px;}
-.shop-list{flex:1.35;display:grid;grid-template-columns:1fr 1fr;gap:7px;align-content:start;max-height:min(56vh,492px);overflow-y:auto;padding-right:4px;}
-.shop-item{display:flex;justify-content:space-between;gap:6px;padding:10px 11px;border:2px solid #d7ccc8;border-radius:11px;background:#fff;cursor:pointer;font-size:15.5px;font-weight:600;align-items:center;}
-.shop-detail h3{font-size:20px;margin:8px 0 5px;}
-.shop-item.sel{border-color:#c2185b;background:#fff5f8;}
-.shop-detail{flex:1;background:#fffde7;border:1px solid #ffe082;border-radius:12px;padding:10px 14px;text-align:center;}
-.shop-detail img{max-width:100%;height:118px;object-fit:contain;}
+.dev-ev{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:7px 10px;border:1px solid #cfd8dc;border-radius:9px;background:#fff;font-size:13px;cursor:pointer;min-width:0;}
+.dev-ev .dev-ev-top{display:flex;width:100%;align-items:baseline;gap:8px;}
+.dev-ev b{color:#0b4633;font-size:13.5px;white-space:nowrap;}
+.dev-ev .dd{margin-left:auto;color:#90a4ae;font-size:11.5px;white-space:nowrap;}
+.dev-ev .dn{color:#607d8b;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+/* shop（専用画面：会話画面の上に重ねず、画面ごと切り替える） */
+#screen-shop{position:fixed;inset:0;overflow:hidden;background:#173f35;padding:14px;}
+.shop-box{max-width:1060px;margin:0 auto;height:100%;display:flex;flex-direction:column;background:#fffaf0;border-radius:18px;padding:18px 22px;box-shadow:0 14px 44px rgba(0,0,0,.45);}
+.shop-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #173f35;padding-bottom:10px;flex:none;}
+.shop-title{font-size:27px;font-weight:bold;color:#173f35;letter-spacing:.04em;}
+.shop-sub{font-size:14px;color:#77683f;margin-top:2px;}
+.shop-money{background:#173f35;color:#fff;font-weight:bold;border-radius:18px;padding:7px 18px;font-size:18px;white-space:nowrap;transition:background .3s;}
+.shop-money.flash{background:#c94f78;}
+.shop-main{display:flex;gap:16px;flex:1;min-height:0;margin-top:14px;}
+.shop-list{flex:1.25;display:flex;flex-direction:column;gap:7px;overflow-y:auto;padding-right:4px;}
+.shop-item{display:flex;justify-content:space-between;gap:8px;padding:11px 13px;border:2px solid #d7ccc8;border-radius:11px;background:#fff;cursor:pointer;font-size:16px;font-weight:600;align-items:center;flex:none;}
+.shop-item .si-price{white-space:nowrap;}
+.shop-item .si-own{font-size:12.5px;color:#0b4633;background:#e8f3ec;border-radius:9px;padding:1px 8px;white-space:nowrap;}
+.shop-item.sel{border-color:#c94f78;background:#fff5f8;}
+.shop-item.sel .si-name{color:#c2185b;}
+.shop-detail{flex:1;background:#fffdf7;border:1px solid #e3d9b8;border-radius:12px;padding:14px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;overflow:hidden;}
+.shop-detail img{max-width:100%;height:168px;object-fit:contain;}
+.shop-detail h3{font-size:22px;margin:10px 0 5px;color:#263238;}
 .shop-detail p{margin:6px 0;}
-.qty-ctl{display:flex;gap:14px;align-items:center;justify-content:center;margin:6px 0;}
-.qty-ctl button{width:38px;height:38px;font-size:20px;border-radius:50%;border:2px solid #90a4ae;background:#fff;}
+.shop-detail .sd-price{color:#c2185b;font-weight:bold;font-size:20px;}
+.shop-detail .sd-own{font-size:14px;color:#0b4633;font-weight:600;}
+.qty-ctl{display:flex;gap:14px;align-items:center;justify-content:center;margin:8px 0;}
+.qty-ctl button{width:40px;height:40px;font-size:21px;border-radius:50%;border:2px solid #90a4ae;background:#fff;cursor:pointer;}
+.shop-bought{flex:none;margin-top:12px;background:#e8f3ec;border:2px solid #0b4633;border-radius:12px;padding:10px 16px;display:flex;align-items:center;gap:14px;font-size:16.5px;color:#0b4633;line-height:1.5;}
+.shop-bought img{height:52px;object-fit:contain;}
+.shop-bought b{font-size:18px;}
+.shop-bought.pop{animation:shopPop .38s ease;}
+@keyframes shopPop{0%{transform:scale(.94);opacity:.4;}60%{transform:scale(1.02);}100%{transform:scale(1);opacity:1;}}
+.shop-foot{flex:none;display:flex;align-items:center;gap:16px;margin-top:12px;border-top:2px solid #e3d9b8;padding-top:12px;}
+.shop-total{font-size:21px;font-weight:bold;color:#263238;}
+.shop-buy{margin:0 auto;background:#c94f78;color:#fff;border:none;border-radius:24px;padding:11px 42px;font-size:18px;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px rgba(201,79,120,.4);}
+.shop-leave{background:#fff;border:2px solid #90a4ae;color:#37474f;border-radius:20px;padding:9px 22px;font-size:16px;font-weight:600;cursor:pointer;}
+/* 週間リザルト（専用画面：2ページ構成） */
+#screen-result{position:fixed;inset:0;overflow:hidden;background:#f3ecd7;padding:14px;}
+.wr-box{max-width:1060px;margin:0 auto;height:100%;display:flex;flex-direction:column;}
+.wr-head{background:#0b4633;color:#fff;border-radius:14px;padding:10px 22px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 14px rgba(11,70,51,.35);flex:none;}
+.wr-title{font-size:29px;font-weight:bold;letter-spacing:.04em;}
+.wr-sub{font-size:15px;opacity:.9;margin-top:2px;}
+.wr-page{background:#fff;color:#37474f;font-weight:bold;border-radius:18px;padding:7px 18px;font-size:17px;white-space:nowrap;}
+.wr-body{flex:1;min-height:0;margin-top:12px;background:#fffdf4;border:1px solid #ddcfa5;border-radius:14px;padding:20px 28px;overflow:hidden;font-size:17px;line-height:1.65;color:#263238;}
+.wr-body h3{color:#0b4633;font-size:21px;margin:14px 0 8px;border-left:6px solid #e8a04c;padding-left:10px;}
+.wr-body h3:first-child{margin-top:0;}
+.wr-tip{margin:8px 0;font-size:17.5px;}
+.wr-foot{flex:none;display:flex;justify-content:space-between;align-items:center;margin-top:12px;}
+.wr-back{background:#fff;border:2px solid #90a4ae;color:#37474f;border-radius:20px;padding:10px 26px;font-size:16.5px;font-weight:600;cursor:pointer;}
+.wr-next{background:#c94f78;color:#fff;border:none;border-radius:24px;padding:11px 42px;font-size:18px;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px rgba(201,79,120,.4);}
 /* ---------- planner ---------- */
 #screen-planner{position:fixed;inset:0;overflow:hidden;background:#f3ecd7;padding:9px 14px;}
 .planner-box{max-width:1240px;margin:0 auto;height:100%;display:flex;flex-direction:column;}
 .pl-head{background:#0b4633;color:#fff;border-radius:14px;padding:8px 20px;display:flex;justify-content:space-between;align-items:flex-start;box-shadow:0 4px 14px rgba(11,70,51,.35);flex:none;}
 .pl-title{font-size:29px;font-weight:bold;letter-spacing:.04em;}
 .pl-sub{font-size:15px;opacity:.9;margin-top:2px;}
-.pl-chips{margin-top:8px;display:flex;gap:7px;}
-.pl-chips span{border:1px solid rgba(255,255,255,.55);border-radius:13px;padding:2px 13px;font-size:14px;background:rgba(255,255,255,.08);}
+.pl-avail-title{font-weight:bold;color:#0b4633;margin-bottom:2px;}
+.pl-avail-row{display:flex;align-items:baseline;gap:10px;padding:2px 0;}
+.pl-avail-name{font-weight:bold;min-width:6em;white-space:nowrap;}
+.pl-avail-days b{margin-right:10px;white-space:nowrap;}
 .pl-money{background:#fff;color:#37474f;font-weight:bold;border-radius:18px;padding:7px 18px;font-size:17.5px;white-space:nowrap;}
 .pl-range{margin:6px 0;background:#fdf8ec;border:1px solid #d9cba3;border-left:6px solid #c9a227;border-radius:6px;padding:6px 18px;font-size:22px;font-family:serif;color:#14463a;letter-spacing:.06em;flex:none;}
 .pl-main{display:grid;grid-template-columns:205px 1fr 305px;gap:12px;flex:1;min-height:0;}
@@ -272,6 +321,7 @@ input[type=range]{width:220px;}
 }
 .big-clock{text-align:center;color:#fff;}
 .big-clock .bc-time{font-size:30px;font-weight:bold;margin-top:10px;text-shadow:0 2px 8px rgba(0,0,0,.5);}
+.big-clock .bc-phase{font-size:38px;font-weight:800;color:#ffd98a;margin-left:14px;letter-spacing:.06em;}
 .bc-hand{transition:transform .95s cubic-bezier(.3,.7,.35,1);transform-origin:50px 50px;transform-box:view-box;}
 /* lobby */
 .lobby-member{padding:9px 12px;border:1px solid #cfd8dc;border-radius:10px;margin:5px 0;background:#fff;font-size:16px;}
@@ -282,15 +332,15 @@ input[type=range]{width:220px;}
 
 /* ---------- fx: モーション／パーティクル ---------- */
 #fx-layer{position:absolute;top:26px;left:0;right:0;bottom:0;pointer-events:none;z-index:12;overflow:visible;}
-.fx-mark{position:absolute;top:24px;width:48px;height:48px;margin-left:-24px;font-size:42px;font-weight:900;text-align:center;line-height:48px;pointer-events:none;animation:fxPop 1.1s ease forwards;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));}
+.fx-mark{position:absolute;top:66px;width:48px;height:48px;margin-left:-24px;font-size:42px;font-weight:900;text-align:center;line-height:48px;pointer-events:none;animation:fxPop 1.1s ease forwards;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));}
 .fx-mark svg{width:100%;height:100%;display:block;}
 .fx-bang{color:#e53935;}
 .fx-ques{color:#1565c0;}
 @keyframes fxPop{0%{opacity:0;transform:scale(.3) translateY(10px)}18%{opacity:1;transform:scale(1.2) translateY(0)}32%{transform:scale(1)}76%{opacity:1}100%{opacity:0;transform:scale(1.03) translateY(-7px)}}
-.fx-note{position:absolute;font-weight:bold;pointer-events:none;opacity:0;animation:fxFloat 2s ease-out forwards;text-shadow:0 1px 4px rgba(255,255,255,.8),0 2px 6px rgba(0,0,0,.3);}
-@keyframes fxFloat{0%{opacity:0;transform:translateY(12px) scale(.6) rotate(-6deg)}15%{opacity:1}100%{opacity:0;transform:translateY(-175px) scale(1.12) rotate(9deg)}}
-.fx-note-rec{position:absolute;left:22px;bottom:78%;font-size:19px;font-weight:bold;color:#ffd98a;pointer-events:none;opacity:0;animation:fxRec 1.9s ease-out forwards;text-shadow:0 1px 4px rgba(0,0,0,.5);}
-@keyframes fxRec{0%{opacity:0;transform:translate(0,4px) scale(.6) rotate(-8deg)}18%{opacity:.95}100%{opacity:0;transform:translate(14px,-64px) scale(1.05) rotate(10deg)}}
+.fx-note{position:absolute;font-weight:bold;pointer-events:none;opacity:0;animation:fxFloat 2s ease-out forwards;text-shadow:0 1px 4px rgba(255,255,255,.9),0 2px 8px rgba(0,0,0,.45);}
+@keyframes fxFloat{0%{opacity:0;transform:translate(0,10px) scale(.7) rotate(-6deg)}12%{opacity:1}78%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0px),-105px) scale(1.08) rotate(9deg)}}
+.fx-note-rec{position:absolute;left:22px;bottom:78%;font-size:14px;font-weight:bold;color:#ffd98a;pointer-events:none;opacity:0;animation:fxRec 1.9s ease-out forwards;text-shadow:0 1px 4px rgba(0,0,0,.5);}
+@keyframes fxRec{0%{opacity:0;transform:translate(0,0) scale(.6) rotate(-8deg)}18%{opacity:.95}50%{transform:translate(36px,-7px) scale(.95) rotate(4deg)}100%{opacity:0;transform:translate(76px,2px) scale(1.05) rotate(10deg)}}
 #fx-panel{position:absolute;top:12px;right:12px;width:308px;z-index:80;background:rgba(255,253,247,.97);border:2px solid #0b4633;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:none;font-size:14px;color:#263238;}
 #fx-panel .fx-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
 #fx-panel .fx-sec{font-weight:bold;color:#0b4633;margin:9px 0 5px;border-bottom:1px solid #cfd8dc;padding-bottom:2px;}
@@ -327,7 +377,7 @@ input[type=range]{width:220px;}
       <button class="menu-btn" id="menu-option">⚙ 設定</button>
     </div>
     <div class="title-foot">
-      <div class="title-ver">『隣の焚火は青春い』序盤版 <span id="game-version">Ver.1.1</span> ― 6月1日〜7月31日／2〜6人・CPU対戦＆オンライン対戦</div>
+      <div class="title-ver">『隣の焚火は青春い』序盤版 <span id="game-version">Ver.1.3</span></div>
       <div class="title-credit" id="title-credit"></div>
     </div>
   </div>
@@ -347,7 +397,7 @@ input[type=range]{width:220px;}
       <span id="dev-count" class="note"></span>
       <div id="dev-bgm-warn" style="display:none;color:#b71c1c;font-weight:bold;font-size:13px;margin-top:4px;"></div>
     </div>
-    <div id="dev-events" style="max-height:30vh;overflow:auto;margin-top:8px;"></div>
+    <div id="dev-events" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:8px;height:44vh;flex:none;overflow:auto;margin-top:8px;align-content:start;"></div>
     <h3>日付ジャンプ（6月1日〜7月31日）</h3>
     <select id="dev-day" style="padding:9px;font-size:16px;border:2px solid #90a4ae;border-radius:8px;width:100%;"></select>
     <button class="go-btn" id="dev-jump">この日のフローへ移動</button>
@@ -369,7 +419,6 @@ input[type=range]{width:220px;}
       <div>
         <div class="pl-title"><span id="pl-head-date">6月1日（火）</span>　週間予定</div>
         <div class="pl-sub">予定表 ／ 週間予定の作成</div>
-        <div class="pl-chips"><span>朝</span><span>午前</span><span>昼休み</span><span>放課後</span><span>夜</span></div>
       </div>
       <div class="pl-money">所持金 ¥<span id="pl-money">5,000</span></div>
     </div>
@@ -389,6 +438,47 @@ input[type=range]{width:220px;}
   </div>
 </div>
 
+<!-- ================= SHOP（専用画面） ================= -->
+<div id="screen-shop" class="screen">
+  <div class="shop-box">
+    <div class="shop-head">
+      <div>
+        <div class="shop-title">デパート「イオソ」</div>
+        <div class="shop-sub">ショップ ／ 商品を選んで購入</div>
+      </div>
+      <div class="shop-money" id="shop-money-pill">所持金 ¥<span id="shop-money">0</span></div>
+    </div>
+    <div class="shop-main">
+      <div class="shop-list" id="shop-list"></div>
+      <div class="shop-detail" id="shop-detail"></div>
+    </div>
+    <div class="shop-bought" id="shop-bought" style="display:none;"></div>
+    <div class="shop-foot">
+      <div class="shop-total">合計 ¥<span id="shop-total">0</span></div>
+      <button class="shop-buy" id="shop-buy">購入する</button>
+      <button class="shop-leave" id="shop-leave">買わずに帰る</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= WEEKLY RESULT（専用画面・2ページ） ================= -->
+<div id="screen-result" class="screen">
+  <div class="wr-box">
+    <div class="wr-head">
+      <div>
+        <div class="wr-title">週間リザルト</div>
+        <div class="wr-sub" id="wr-week-label"></div>
+      </div>
+      <div class="wr-page" id="wr-page-label">1 / 2</div>
+    </div>
+    <div class="wr-body" id="wr-body"></div>
+    <div class="wr-foot">
+      <button class="wr-back" id="wr-back" style="visibility:hidden;">前へ</button>
+      <button class="wr-next" id="wr-next">次へ</button>
+    </div>
+  </div>
+</div>
+
 <!-- ================= GAME ================= -->
 <div id="screen-game" class="screen">
  <div id="stage-scale">
@@ -400,30 +490,16 @@ input[type=range]{width:220px;}
   <div id="stage"></div>
   <div id="fx-layer"></div>
   <div id="fb-vignette"></div>
-  <div id="hud-date"><div class="d1" id="hud-date1">6月1日（火）</div><div class="d2" id="hud-phase">朝</div>
+  <div id="hud-date"><div class="d1"><span id="hud-date1">6月1日（火）</span><span id="hud-wx" class="wx-sunny" title="今日の天気">☀</span></div><div class="d2" id="hud-phase">朝</div>
   <svg id="clock" viewBox="0 0 100 100">
-    <defs>
-      <radialGradient id="clk-face" cx="38%" cy="34%" r="80%">
-        <stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#f7f4ec"/><stop offset="100%" stop-color="#e8e2d2"/>
-      </radialGradient>
-      <linearGradient id="clk-rim" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#8d9aa5"/><stop offset="45%" stop-color="#546e7a"/><stop offset="55%" stop-color="#37474f"/><stop offset="100%" stop-color="#607d8b"/>
-      </linearGradient>
-      <radialGradient id="clk-cap" cx="38%" cy="34%" r="80%">
-        <stop offset="0%" stop-color="#90a4ae"/><stop offset="100%" stop-color="#37474f"/>
-      </radialGradient>
-    </defs>
-    <circle cx="50" cy="50" r="49" fill="url(#clk-rim)"/>
-    <circle cx="50" cy="50" r="45.5" fill="#263238"/>
-    <circle cx="50" cy="50" r="44" fill="url(#clk-face)"/>
+    <circle cx="50" cy="50" r="49" fill="#16191d"/>
+    <circle cx="50" cy="50" r="44.8" fill="#ffffff"/>
+    <circle cx="50" cy="50" r="44.8" fill="none" stroke="#16191d" stroke-width="1.3"/>
     <g id="clock-ticks"></g>
-    <g font-family="'Shippori Mincho',serif" font-size="10.5" font-weight="bold" fill="#37474f" text-anchor="middle">
-      <text x="50" y="21.5">12</text><text x="80" y="53.5">3</text><text x="50" y="86.5">6</text><text x="20" y="53.5">9</text>
-    </g>
-    <polygon id="clock-h" points="46.8,52 53.2,52 50,27" fill="#263238"/>
-    <polygon id="clock-m" points="48.3,52 51.7,52 50,14.5" fill="#455a64"/>
-    <circle cx="50" cy="50" r="5" fill="url(#clk-cap)"/>
-    <circle cx="50" cy="50" r="1.8" fill="#eceff1"/>
+    <polygon id="clock-h" points="46.4,57.5 53.6,57.5 53.6,27 46.4,27" fill="#16191d"/>
+    <polygon id="clock-m" points="48,56.5 52,56.5 52,13.5 48,13.5" fill="#16191d"/>
+    <circle cx="50" cy="50" r="3.6" fill="#16191d"/>
+    <circle cx="50" cy="50" r="1.3" fill="#ffffff"/>
   </svg>
   </div>
   <div id="hud-status">
@@ -483,7 +559,7 @@ input[type=range]{width:220px;}
         <div class="g-text" id="guide-text"></div>
         <div class="guide-yutani">
           <img src="assets/extracted/mini_yutani.webp" alt="ミニ油谷">
-          <div class="g-who">案内役：油谷翔太郎<br>夏祭りまで遊んだ君への、仕上げの講座だ。</div>
+          <div class="g-who">案内役：油谷翔太郎<br>転校初日で右も左も分からない君への、最初の講座だ。予定を立てる前に聞いておけ。</div>
         </div>
       </div>
     </div>
@@ -523,7 +599,7 @@ const CHARS = {
 };
 const CHAR_KEYS = Object.keys(CHARS);
 const SPEAKER_CHAR = { 'カレン': 'karen', 'マリア': 'maria', 'ナツ': 'natsu', 'マシロ': 'mashiro', 'リン': 'rin' };
-const SPEAKER_SUB = { '油谷': 'yutani', '篠原': 'shinohara', '川北先生': 'kawakita', '薄葉先生': 'usuha' };
+const SPEAKER_SUB = { '油谷': 'yutani', '篠原': 'shinohara', '川北先生': 'kawakita', '薄葉先生': 'usuha', '（ライバル名）': 'rival', 'ライバル': 'rival' };
 const NAME_COLORS = { '主人公': '#546e7a', '油谷': '#a8871e', '篠原': '#7a9e43', '川北先生': '#8d6e63', '薄葉先生': '#8d6e63', '母': '#a1887f', '店員': '#78909c', '店主': '#78909c', '店長': '#78909c', 'クラスメイト': '#78909c' };
 const ACTIONS = [
   { id: 'home',    label: '帰宅' },
@@ -544,21 +620,23 @@ const ACTION_EFFECT = {
   home: {}, shop: {}, visit: {},
 };
 const CLUB_DAYS = { tennis: [1, 3, 5], keion: [2, 4, 6] }; // 曜日番号 0=日..6=土
-const CATALOG = [
-  { name: 'ロイヤルミルクティー', price: 3000, target: 'karen',  aff: 5,  desc: 'カレン愛飲の高級茶葉。ミルクで煮出す本格派。' },
-  { name: '高級ティーカップ',     price: 8000, target: 'karen',  aff: 12, desc: '紅茶の香りを引き立てる、上質な磁器のカップ。' },
-  { name: '規律規律規律（本）',   price: 3000, target: 'maria',  aff: 5,  desc: '規律ある生活を説く自己啓発本。マリアの愛読書らしい。' },
-  { name: '昆虫標本セット',       price: 8000, target: 'maria',  aff: 12, desc: '蝶や甲虫の標本が収められた木箱。観察に最適。' },
-  { name: 'パワーリスト',         price: 3000, target: 'natsu',  aff: 5,  desc: 'トレーニング用のリストバンド。ナツの練習のお供に。' },
-  { name: '高級プロテイン',       price: 8000, target: 'natsu',  aff: 12, desc: 'アスリート御用達の高品質プロテイン。' },
-  { name: '純正コントローラー',   price: 3000, target: 'mashiro', aff: 5, desc: 'ゲーム機メーカー純正のコントローラー。操作性抜群。' },
-  { name: 'PS6',                  price: 8000, target: 'mashiro', aff: 12, desc: '最新ゲーム機本体。マシロが目を輝かせそう。' },
-  { name: 'ピアノ楽譜',           price: 3000, target: 'rin',    aff: 5,  desc: 'クラシックの名曲を集めた楽譜集。' },
-  { name: 'オルゴール',           price: 8000, target: 'rin',    aff: 12, desc: '優しい音色の手作りオルゴール。' },
-  { name: '焼き菓子',             price: 2000, target: 'all',    aff: 2,  desc: 'デパートで人気の焼き菓子詰め合わせ。誰にでも喜ばれる。' },
-  { name: '花束',                 price: 6000, target: 'all',    aff: 6,  desc: '季節の花を束ねた花束。気持ちを伝えるのに最適。' },
-  { name: 'ハンカチ',             price: 2000, target: 'all',    aff: 2,  desc: '上質な生地のハンカチ。さりげない贈り物に。' },
-  { name: '高級チョコ',           price: 6000, target: 'all',    aff: 6,  desc: '老舗ショコラティエのチョコレート。' },
+/* 商品データ：正は data/items.json（キットの商品シート items.csv から変換）。読み込めない場合はこの内蔵リストを使う。
+   dislike = その相手に渡しても好感度が上がらない相手（キット items.md の凡例参照）。 */
+let CATALOG = [
+  { name: 'ロイヤルミルクティー', price: 3000, target: 'karen',  aff: 5,  dislike: [],         img: 'item_00.webp', desc: 'カレン愛飲の高級茶葉。ミルクで煮出す本格派。' },
+  { name: '高級ティーカップ',     price: 8000, target: 'karen',  aff: 12, dislike: ['natsu'],  img: 'item_01.webp', desc: '紅茶の香りを引き立てる、上質な磁器のカップ。' },
+  { name: '規律規律規律（本）',   price: 3000, target: 'maria',  aff: 5,  dislike: [],         img: 'item_02.webp', desc: '規律ある生活を説く自己啓発本。マリアの愛読書らしい。' },
+  { name: '昆虫標本セット',       price: 8000, target: 'maria',  aff: 12, dislike: ['karen'],  img: 'item_03.webp', desc: '蝶や甲虫の標本が収められた木箱。観察に最適。' },
+  { name: 'パワーリスト',         price: 3000, target: 'natsu',  aff: 5,  dislike: ['karen'],  img: 'item_04.webp', desc: 'トレーニング用のリストバンド。ナツの練習のお供に。' },
+  { name: '高級プロテイン',       price: 8000, target: 'natsu',  aff: 12, dislike: [],         img: 'item_05.webp', desc: 'アスリート御用達の高品質プロテイン。' },
+  { name: '純正コントローラー',   price: 3000, target: 'mashiro', aff: 5, dislike: [],         img: 'item_06.webp', desc: 'ゲーム機メーカー純正のコントローラー。操作性抜群。' },
+  { name: 'PS6',                  price: 8000, target: 'mashiro', aff: 12, dislike: [],         img: 'item_07.webp', desc: '最新ゲーム機本体。マシロが目を輝かせそう。' },
+  { name: 'ピアノ楽譜',           price: 3000, target: 'rin',    aff: 5,  dislike: [],         img: 'item_08.webp', desc: 'クラシックの名曲を集めた楽譜集。' },
+  { name: 'オルゴール',           price: 8000, target: 'rin',    aff: 12, dislike: [],         img: 'item_09.webp', desc: '優しい音色の手作りオルゴール。' },
+  { name: '焼き菓子',             price: 2000, target: 'all',    aff: 2,  dislike: [],         img: 'item_10.webp', desc: 'デパートで人気の焼き菓子詰め合わせ。誰にでも喜ばれる。' },
+  { name: '花束',                 price: 6000, target: 'all',    aff: 6,  dislike: [],         img: 'item_11.webp', desc: '季節の花を束ねた花束。気持ちを伝えるのに最適。' },
+  { name: 'ハンカチ',             price: 2000, target: 'all',    aff: 2,  dislike: [],         img: 'item_12.webp', desc: '上質な生地のハンカチ。さりげない贈り物に。' },
+  { name: '高級チョコ',           price: 6000, target: 'all',    aff: 6,  dislike: [],         img: 'item_13.webp', desc: '老舗ショコラティエのチョコレート。' },
 ];
 const PHASES = [
   { id: 'morning', label: '朝',     clock: [7, 30] },
@@ -595,16 +673,18 @@ function weekMonday(idx){ return idx - ((2 + idx) % 7 + 6) % 7; } // その週�
 /* ---------------- データ ---------------- */
 let EVENTS = {}, SPRITES = {}, BGMAP = {}, BGM_TRACKS = {};
 async function loadData(){
-  const [ev, sp, bg, bm, manifest] = await Promise.all([
+  const [ev, sp, bg, bm, manifest, items] = await Promise.all([
     fetch('data/events_play.json').then(r => r.json()),
     fetch('data/sprite_map.json').then(r => r.json()),
     fetch('data/bg_map.json').then(r => r.json()),
     fetch('data/bgm_map.json').then(r => r.json()),
     fetch('data/bgm_manifest.json').then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch('data/items.json').then(r => r.ok ? r.json() : null).catch(() => null),
   ]);
   ev.forEach(e => EVENTS[e.id] = e);
   SPRITES = sp; BGMAP = bg; BGM_TRACKS = bm;
   mergeBgmManifest(manifest); // マニフェスト（利用者追加分を含む）が組み込み対応表を拡張・上書きする
+  if (Array.isArray(items) && items.length) CATALOG = items; // 商品シート由来のデータがあれば内蔵リストより優先する
 }
 const BGM_UNRESOLVED = new Set();
 function mergeBgmManifest(m){
@@ -709,6 +789,26 @@ function seBuy(){ seTone([988, 1319, 1568]); }
 function seChime(tier){ seTone(tier >= 3 ? [784, 988, 1175, 1568] : tier === 2 ? [784, 988, 1319] : [784, 1175], 'sine', 0.9); }
 function sePop(kind){ seTone([kind === 'heart' ? 1047 : kind === 'anger' ? 196 : 880], 'triangle', 0.7); }
 function seTick(){ seTone([1100], 'triangle', 0.45); }
+function seAdvance(){ seTone([620], 'sine', 0.3); }
+/* 文字送り中の小さなタイプ音（50ms以上あけて間引き、耳障りにならない小音量） */
+let lastTypeSe = 0;
+function seTypeTick(){
+  if (!SETTINGS.seVol || SETTINGS.seVol <= 0) return;
+  const now = performance.now();
+  if (now - lastTypeSe < 50) return;
+  lastTypeSe = now;
+  try {
+    seCtx = seCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (seCtx.state === 'suspended') seCtx.resume();
+    const t0 = seCtx.currentTime;
+    const o = seCtx.createOscillator(), g = seCtx.createGain();
+    o.type = 'sine'; o.frequency.value = 1350 + Math.random() * 150;
+    g.gain.setValueAtTime(SETTINGS.seVol * 0.045, t0);
+    g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.05);
+    o.connect(g); g.connect(seCtx.destination);
+    o.start(t0); o.stop(t0 + 0.06);
+  } catch(e) {}
+}
 function seNoise(dur){
   if (!SETTINGS.seVol || SETTINGS.seVol <= 0) return;
   try {
@@ -733,14 +833,7 @@ document.addEventListener('click', e => {
   seClick();
 });
 let lastHoverSe = 0;
-document.addEventListener('mouseover', e => {
-  const b = e.target.closest('button');
-  if (!b || b.disabled) return;
-  const now = Date.now();
-  if (now - lastHoverSe < 90) return;
-  lastHoverSe = now;
-  seHover();
-});
+/* ホバー（マウスを重ねたとき）の効果音は付けない（ユーザーの明言）。クリック等の決定・操作音は従来どおり鳴らす。 */
 
 /* ---------------- BGM ---------------- */
 const bgmAudio = new Audio(); bgmAudio.loop = true;
@@ -1056,15 +1149,15 @@ stageState.markAt = {};   // ck -> 感情マーク最終表示時刻（頻度抑
 function mposOf(ck){ return stageState.mpos[ck] || (stageState.mpos[ck] = { depth: 0, slot: null, flip: false }); }
 function motionTransform(ck, extra){
   const mp = mposOf(ck);
-  const s = 1 + mp.depth * 0.09;
-  let dx = 0, dy = mp.depth * 16, sx = s, sy = s;
+  const s = 1 + mp.depth * 0.11;
+  let dx = 0, dy = mp.depth * 18, sx = s, sy = s;
   if (extra){
     dx += extra.dx || 0; dy += extra.dy || 0;
     if (extra.sMul){ sx *= extra.sMul; sy *= extra.sMul; }
     if (extra.syMul) sy *= extra.syMul;
   }
   if (mp.flip) sx = -sx;
-  return `translateX(calc(-50% + ${dx}px)) translateY(${dy}px) scale(${sx} ${sy})`;
+  return `translateX(calc(-50% + ${dx}px)) translateY(${dy}px) scale(${sx}, ${sy})`; // scale()の2値はカンマ区切り必須（空白区切りは無効値になり transform 全体が破棄される）
 }
 function applyMotionTransform(img, ck){ if (img) img.style.transform = motionTransform(ck); }
 function applyMotion(ck, type, ev){
@@ -1097,12 +1190,12 @@ function applyMotion(ck, type, ev){
       anim.onfinish = () => { img.remove(); renderStage(undefined); };
       break;
     }
-    case '跳ねる': oneShot([{}, { dy: -34 }, {}], 520); break;
-    case '震える': oneShot([{}, { dx: -5 }, { dx: 5 }, { dx: -4 }, { dx: 4 }, {}], 430); break;
-    case '頷く': oneShot([{}, { dy: 7 }, {}, { dy: 7 }, {}], 640); break;
-    case '首を振る': oneShot([{}, { dx: -9 }, { dx: 9 }, { dx: -9 }, { dx: 9 }, {}], 640); break;
-    case '乗り出す': oneShot([{}, { dy: 10, sMul: 1.07 }, { dy: 10, sMul: 1.07 }, {}], 950); break;
-    case 'うずくまる': oneShot([{}, { dy: 36, syMul: 0.93 }, { dy: 36, syMul: 0.93 }, {}], 950); break;
+    case '跳ねる': oneShot([{}, { dy: -46 }, {}], 520); break;
+    case '震える': oneShot([{}, { dx: -6 }, { dx: 6 }, { dx: -5 }, { dx: 5 }, {}], 430); break;
+    case '頷く': oneShot([{}, { dy: 13 }, {}, { dy: 13 }, {}], 640); break;
+    case '首を振る': oneShot([{}, { dx: -15 }, { dx: 15 }, { dx: -15 }, { dx: 15 }, {}], 640); break;
+    case '乗り出す': oneShot([{}, { dy: 14, sMul: 1.09 }, { dy: 14, sMul: 1.09 }, {}], 950); break;
+    case 'うずくまる': oneShot([{}, { dy: 44, syMul: 0.91 }, { dy: 44, syMul: 0.91 }, {}], 950); break;
   }
 }
 function stageKeyOf(name){
@@ -1125,12 +1218,15 @@ function applyMotions(list, ev){
 }
 
 /* ---------------- パーティクル：感情マーク ---------------- */
+/* 感情マークは全種、文字グリフではなく描き起こしたSVGパスで表示する（特に怒りは血管が浮く十字型に） */
 const MARK_SVG = {
-  anger: '<svg viewBox="0 0 48 48"><g fill="#e53935"><path d="M21 3h6v42h-6z"/><path d="M3 21h42v6H3z"/><circle cx="24" cy="5" r="5"/><circle cx="24" cy="43" r="5"/><circle cx="5" cy="24" r="5"/><circle cx="43" cy="24" r="5"/></g></svg>',
-  sweat: '<svg viewBox="0 0 48 48"><path d="M24 3C24 3 10 23.5 10 32a14 14 0 0 0 28 0C38 23.5 24 3 24 3Z" fill="#4fc3f7" stroke="#0288d1" stroke-width="2"/></svg>',
-  heart: '<svg viewBox="0 0 48 48"><path d="M24 42S6 29.5 6 16.8C6 10 11.2 5.5 17.3 5.5c3.3 0 5.4 1.5 6.7 3.3 1.3-1.8 3.4-3.3 6.7-3.3 6.1 0 11.3 4.5 11.3 11.3C42 29.5 24 42 24 42Z" fill="#ef5b8a" stroke="#c94f78" stroke-width="2"/></svg>',
+  bang: '<svg viewBox="0 0 48 48"><g fill="#e53935" stroke="#b71c1c" stroke-width="1.6"><path d="M24 3.5c2.9 0 4.6 1.9 4.4 4.7L27.3 23c-.2 2.6-6.4 2.6-6.6 0L19.6 8.2C19.4 5.4 21.1 3.5 24 3.5Z"/><circle cx="24" cy="36.5" r="4.4"/></g></svg>',
+  ques: '<svg viewBox="0 0 48 48"><path d="M16.5 16.5c0-5.8 3.6-9.5 9-9.5 5 0 8.5 3.4 8.5 8.2 0 3.4-1.9 5.4-4 7-1.9 1.5-3.4 2.8-3.9 4.9-.4 1.7-.5 3.2-.5 4.9" fill="none" stroke="#1565c0" stroke-width="5.5" stroke-linecap="round"/><circle cx="24.6" cy="39" r="3.6" fill="#1565c0"/></svg>',
+  anger: '<svg viewBox="0 0 48 48"><defs><path id="vb" d="M24 23.5C19.8 19.8 17.9 13.4 19.5 7.6 20.5 4 22.4 1.8 24 1.8s3.5 2.2 4.5 5.8c1.6 5.8-.3 12.2-4.5 15.9Z"/></defs><g fill="#e53935" stroke="#b71c1c" stroke-width="1.3"><use href="#vb"/><use href="#vb" transform="rotate(90 24 24)"/><use href="#vb" transform="rotate(180 24 24)"/><use href="#vb" transform="rotate(270 24 24)"/><circle cx="24" cy="24" r="3.4" stroke="none"/></g></svg>',
+  sweat: '<svg viewBox="0 0 48 48"><path d="M24 3.5S10.5 22.3 10.5 30.5a13.5 13.5 0 0 0 27 0C37.5 22.3 24 3.5 24 3.5Z" fill="#4fc3f7" stroke="#0288d1" stroke-width="2"/><ellipse cx="18.5" cy="31" rx="2.8" ry="4.8" fill="#ffffff" opacity="0.55" transform="rotate(-14 18.5 31)"/></svg>',
+  heart: '<svg viewBox="0 0 48 48"><path d="M24 43.5S4.5 30.3 4.5 17.8C4.5 10.6 10.2 5 17.2 5c3.4 0 5.7 1.6 6.8 3.6C25.1 6.6 27.4 5 30.8 5 37.8 5 43.5 10.6 43.5 17.8 43.5 30.3 24 43.5 24 43.5Z" fill="#ef5b8a" stroke="#c94f78" stroke-width="2"/><ellipse cx="15.5" cy="14" rx="3" ry="4.6" fill="#ffffff" opacity="0.5" transform="rotate(-18 15.5 14)"/></svg>',
 };
-const EXPR_MARK = { surprise: '！', puzzled: '？', angry: 'anger', sad: 'sweat', sigh: 'sweat', blush: 'heart', tsun: 'heart' };
+const EXPR_MARK = { surprise: 'bang', puzzled: 'ques', angry: 'anger', sad: 'sweat', sigh: 'sweat', blush: 'heart', tsun: 'heart' };
 function showMark(ck, kind, force){
   if (!force && !SETTINGS.particles) return;
   const img = $('#stage').querySelector(`img[data-char="${ck}"]`);
@@ -1140,8 +1236,8 @@ function showMark(ck, kind, force){
   stageState.markAt[ck] = now;
   sePop(kind);
   const el = document.createElement('div');
-  el.className = 'fx-mark ' + (kind === '！' ? 'fx-bang' : kind === '？' ? 'fx-ques' : 'fx-' + kind);
-  el.innerHTML = (kind === '！' || kind === '？') ? kind : (MARK_SVG[kind] || '');
+  el.className = 'fx-mark fx-' + kind;
+  el.innerHTML = MARK_SVG[kind] || '';
   el.style.left = `calc(${img.style.left || '50%'} + 92px)`;
   if (ck === 'mini') el.style.top = '186px';
   $('#fx-layer').appendChild(el);
@@ -1163,16 +1259,18 @@ function spawnAffNotes(ck, dv, force){
     const el = document.createElement('div');
     el.className = 'fx-note';
     el.textContent = i % 3 === 2 ? '♫' : '♪';
-    el.style.left = `calc(${img.style.left || '50%'} + ${Math.round(-70 + Math.random() * 140)}px)`;
-    el.style.top = (118 + Math.round(Math.random() * 60)) + 'px';
-    el.style.fontSize = (tier === 3 ? 34 : 27) + 'px';
+    const side = i % 2 === 0 ? -1 : 1; // 顔の上ではなく、顔の左右・斜め上から出す
+    el.style.left = `calc(${img.style.left || '50%'} + ${side * Math.round(108 + Math.random() * 48)}px)`;
+    el.style.top = (148 + Math.round(Math.random() * 55)) + 'px';
+    el.style.setProperty('--dx', (side * Math.round(16 + Math.random() * 24)) + 'px');
+    el.style.fontSize = (tier === 3 ? 46 : 38) + 'px';
     el.style.color = (CHARS[ck] && CHARS[ck].color) || '#c94f78';
     el.style.animationDelay = (i * 0.09) + 's';
     layer.appendChild(el);
     setTimeout(() => el.remove(), 2150 + i * 90);
   }
 }
-/* BGM再生中はレコードから音符がぽつぽつ舞う（停止中・ミュート時・パーティクルOFF時は出さない） */
+/* BGM再生中はレコードから音符が横へ流れていく（上部UIに重ならないよう縦移動は最小限。停止中・ミュート時・パーティクルOFF時は出さない） */
 function bgmPlaying(){ return !!curBgmKey && !bgmAudio.paused && effBgmVol() > 0; }
 setInterval(() => {
   if (!SETTINGS.particles || !bgmPlaying()) return;
@@ -1204,20 +1302,18 @@ function setClock(h, m){
   $('#clock-h').setAttribute('transform', `rotate(${hr} 50 50)`);
   $('#clock-m').setAttribute('transform', `rotate(${mr} 50 50)`);
 }
-/* 文字盤の目盛り（分目盛り60＋時刻目盛り12）を生成する */
+/* 文字盤の目盛り（時刻目盛り12本だけのシンプルな文字盤） */
 (function buildClockTicks(){
   const g = document.getElementById('clock-ticks'); if (!g) return;
   const NS = 'http://www.w3.org/2000/svg';
-  for (let i = 0; i < 60; i++){
-    const hour = i % 5 === 0;
+  for (let i = 0; i < 12; i++){
     const ln = document.createElementNS(NS, 'line');
-    const r1 = hour ? 37.5 : 40, r2 = 43;
-    const a = i * 6 * Math.PI / 180;
+    const r1 = 35.5, r2 = 40.2;
+    const a = i * 30 * Math.PI / 180;
     ln.setAttribute('x1', 50 + r1 * Math.sin(a)); ln.setAttribute('y1', 50 - r1 * Math.cos(a));
     ln.setAttribute('x2', 50 + r2 * Math.sin(a)); ln.setAttribute('y2', 50 - r2 * Math.cos(a));
-    ln.setAttribute('stroke', hour ? '#37474f' : '#90a4ae');
-    ln.setAttribute('stroke-width', hour ? 2.2 : 1);
-    ln.setAttribute('stroke-linecap', 'round');
+    ln.setAttribute('stroke', '#16191d');
+    ln.setAttribute('stroke-width', 2.6);
     g.appendChild(ln);
   }
 })();
@@ -1254,27 +1350,35 @@ function pulseCell(cell, delta){
   a.className = 'stat-arrow';
   a.textContent = (delta > 0 ? '▲+' : '▼') + Math.abs(delta).toLocaleString();
   cell.appendChild(a);
-  setTimeout(() => a.remove(), 1200);
+  setTimeout(() => a.remove(), 1500);
   if (delta > 0){
-    for (let i = 0; i < 6; i++){
+    for (let i = 0; i < 10; i++){
       const s = document.createElement('span');
       s.className = 'stat-spark';
       s.textContent = '✦';
-      s.style.left = (20 + Math.random() * 60) + '%';
+      s.style.left = (12 + Math.random() * 76) + '%';
       s.style.top = '0px';
-      s.style.setProperty('--sx', ((Math.random() * 56) - 28).toFixed(0) + 'px');
-      s.style.setProperty('--sy', (-(10 + Math.random() * 22)).toFixed(0) + 'px');
+      s.style.fontSize = '17px';
+      s.style.setProperty('--sx', ((Math.random() * 72) - 36).toFixed(0) + 'px');
+      s.style.setProperty('--sy', (-(14 + Math.random() * 30)).toFixed(0) + 'px');
       cell.appendChild(s);
-      setTimeout(() => s.remove(), 850);
+      setTimeout(() => s.remove(), 900);
     }
   }
-  setTimeout(() => cell.classList.remove('up', 'down'), 1250);
+  setTimeout(() => cell.classList.remove('up', 'down'), 1600);
 }
 function fxStatChange(stat, from, to){
   const ids = { '学力': '#st-gaku', '魅力': '#st-mi', '勇気': '#st-yu' };
   const b = document.querySelector(ids[stat]); if (!b) return;
   animateHudValue(b, from, to, v => String(v));
-  pulseCell(b.closest('.stat-cell') || b.parentElement, to - from);
+  const cell = b.closest('.stat-cell') || b.parentElement;
+  pulseCell(cell, to - from);
+  // 大きなバッジでも変化を知らせる（▲ 学力アップ！／▼ 勇気ダウン）
+  const badge = document.createElement('span');
+  badge.className = 'stat-badge ' + (to > from ? 'up' : 'down');
+  badge.textContent = (to > from ? '▲ ' : '▼ ') + stat + (to > from ? 'アップ！' : 'ダウン');
+  cell.appendChild(badge);
+  setTimeout(() => badge.remove(), 1600);
 }
 function fxMoneyChange(from, to){
   const el = document.getElementById('st-money'); if (!el) return;
@@ -1284,6 +1388,8 @@ function fxMoneyChange(from, to){
 function updateHud(){
   const p = me(); const di = dayInfo(G.day);
   $('#hud-date1').textContent = `${di.month}月${di.day}日（${di.wdLabel}）`;
+  const wxEl = $('#hud-wx');
+  if (wxEl){ const wx = dayWeather(G.day); wxEl.textContent = { sunny: '☀', rain: '☂', thunder: '⚡', snow: '❄' }[wx]; wxEl.className = 'wx-' + wx; wxEl.title = '今日の天気：' + { sunny: '晴れ', rain: '雨', thunder: '雷雨', snow: '雪' }[wx]; }
   $('#hud-phase').textContent = phaseLabel(G.phase, G.day);
   const ph = PHASES.find(x => x.id === G.phase); if (ph) setClock(ph.clock[0], ph.clock[1]);
   $('#st-money').textContent = p.money.toLocaleString();
@@ -1357,7 +1463,8 @@ function lineToDisplay(line, ev, slotCtx){
     const a = slotAssign(ev.id, slotCtx.n++);
     const cand = (line.slot && line.slot.candidates) || [text];
     text = cand[Math.min(a.candIdx, cand.length - 1)];
-    return { speaker: a.name, text, charKey: null, expr: 'normal', isSlot: true, bg: line.bg, wx: line.wx || '' };
+    // スロット台詞＝他プレイヤー（ライバル）の台詞なので、目隠しのライバル立ち絵を出す
+    return { speaker: a.name, text, charKey: 'rival', isSub: true, expr: 'normal', isSlot: true, bg: line.bg, wx: line.wx || '' };
   }
   if (text.trim() === '（参加プレイヤー名）'){
     const a = slotAssign(ev.id, slotCtx.n++);
@@ -1367,12 +1474,14 @@ function lineToDisplay(line, ev, slotCtx){
   if (sp === '地の文' && Player.pendingSlotSpeaker && text.startsWith('「')){
     const s = Player.pendingSlotSpeaker;
     if (!text.includes('」')) Player.pendingSlotSpeaker = null;
-    return { speaker: s, text, charKey: null, expr: 'normal', isSlot: true };
+    return { speaker: s, text, charKey: 'rival', isSub: true, expr: 'normal', isSlot: true };
   }
   if (sp !== '地の文') Player.pendingSlotSpeaker = null;
-  if (sp === '（ライバル名）') sp = rivalName();
+  let isRival = false;
+  if (sp === '（ライバル名）'){ sp = rivalName(); isRival = true; }
   let charKey = SPEAKER_CHAR[sp] || null;
   let subKey = SPEAKER_SUB[sp] || null;
+  if (isRival) subKey = 'rival'; // ライバル台詞は、話者名が実名に置換された後でも目隠しライバル立ち絵に解決する
   if (sp === 'ミニ油谷') charKey = 'mini';
   if (line.as){ // [登場：名前] で伏せられた正体：名前は伏せたまま、そのキャラの立ち絵を出す
     charKey = SPEAKER_CHAR[line.as] || null;
@@ -1389,6 +1498,7 @@ function typewrite(text){
     clearInterval(Player.typeTimer);
     Player.typeTimer = setInterval(() => {
       i += 1; msg.textContent = text.slice(0, i);
+      if (i % 2 === 0) seTypeTick();
       if (i >= text.length){ clearInterval(Player.typeTimer); Player.typing = false; res(); }
     }, speed);
     Player.typeDone = res;
@@ -1398,8 +1508,8 @@ function waitClick(){
   return new Promise(res => { Player.clickResolve = res; });
 }
 function advance(){
-  if (Player.typing){ clearInterval(Player.typeTimer); Player.typing = false; $('#msg').textContent = Player.fullText; if (Player.typeDone) Player.typeDone(); return; }
-  if (Player.clickResolve){ const r = Player.clickResolve; Player.clickResolve = null; r(); }
+  if (Player.typing){ clearInterval(Player.typeTimer); Player.typing = false; $('#msg').textContent = Player.fullText; seAdvance(); if (Player.typeDone) Player.typeDone(); return; }
+  if (Player.clickResolve){ const r = Player.clickResolve; Player.clickResolve = null; seAdvance(); r(); }
 }
 $('#textbox').addEventListener('click', advance);
 document.addEventListener('keydown', e => {
@@ -1437,12 +1547,15 @@ async function showLine(disp, ev){
     if (disp.expr) stageState.lastExpr[disp.charKey] = disp.expr;
   }
   const text = applyTextReplace(disp.text);
+  msg.classList.toggle('sys-up', disp.sys === 'up');
+  msg.classList.toggle('sys-down', disp.sys === 'down');
   if (disp.speaker === '地の文'){ plate.style.display = 'none'; }
   else {
     plate.style.display = 'block'; plate.textContent = dispSpeakerName(disp.speaker);
     const ck = SPEAKER_CHAR[disp.speaker];
     plate.style.background = ck ? CHARS[ck].color : (NAME_COLORS[disp.speaker] || '#78909c');
   }
+  if (disp.sys){ plate.style.display = 'block'; plate.textContent = 'システム'; plate.style.background = disp.sys === 'up' ? '#2e9e5b' : '#c0392b'; }
   Player.backlog.push({ who: disp.speaker === '地の文' ? '' : dispSpeakerName(disp.speaker), text });
   if (Player.backlog.length > 400) Player.backlog.shift();
   mark.style.display = 'none';
@@ -1473,7 +1586,7 @@ function showChoices(options){
       if (/^[1-9]$/.test(e.key)){ const i = +e.key - 1; if (i < btns.length){ e.preventDefault(); e.stopPropagation(); pick(i); } }
       else if (e.key === 'ArrowDown'){ e.preventDefault(); e.stopPropagation(); setFocus(focus + 1); seHover(); }
       else if (e.key === 'ArrowUp'){ e.preventDefault(); e.stopPropagation(); setFocus(focus - 1); seHover(); }
-      else if (e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); pick(focus); }
+      else if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); e.stopPropagation(); pick(focus); } // Spaceでも決定できる（会話送りとは choiceOpen ガード＋伝播停止で競合させない）
     }
     options.forEach((o, i) => {
       const b = document.createElement('button'); b.className = 'choice-btn';
@@ -1531,13 +1644,29 @@ function applyEffects(p, eff, isAction){
       else if (p.money < beforeMoney) seDown();
       else seSelect();
     }
-    // ステータスバー側の演出（カウントアップ＋光る＋矢印＋キラキラ）で変化を見せる
+    // ステータスバー側の演出（カウントアップ＋光る＋矢印＋キラキラ＋バッジ）で変化を見せる
     for (const s of ['学力', '魅力', '勇気']) if (p.stats[s] !== beforeStats[s]) fxStatChange(s, beforeStats[s], p.stats[s]);
+    // テキスト欄にもシステム行で変化を知らせる（次の台詞表示のタイミングで割り込む）
+    for (const s of ['学力', '魅力', '勇気']){
+      const d = p.stats[s] - beforeStats[s];
+      if (d > 0) (Player.sysQueue = Player.sysQueue || []).push({ sys: 'up', text: `${s}が上がった！` });
+      else if (d < 0) (Player.sysQueue = Player.sysQueue || []).push({ sys: 'down', text: `${s}が下がってしまった…` });
+    }
     if (p.money !== beforeMoney) fxMoneyChange(beforeMoney, p.money);
   }
   return notes;
 }
+/* 能力値変化のシステム行を、会話の流れの切れ目でテキスト欄に表示する */
+async function flushSysNotes(ev){
+  if (!Player.sysQueue || !Player.sysQueue.length) return;
+  const q = Player.sysQueue.splice(0);
+  for (const n of q){
+    await showLine({ speaker: 'システム', text: n.text, expr: 'normal', bg: '', sys: n.sys }, ev || { id: '_sys', script: [] });
+    if (!Player.playing) return;
+  }
+}
 async function playLines(lines, ev, slotCtx){
+  await flushSysNotes(ev);
   for (const raw of lines){
     const disp = lineToDisplay(raw, ev, slotCtx);
     if (!disp){ if (raw.enter) applyEnter(raw.enter, ev); if (raw.motion) applyMotions(raw.motion, ev); continue; }
@@ -1545,6 +1674,7 @@ async function playLines(lines, ev, slotCtx){
     const shown = showLine(disp, ev);
     if (raw.motion) applyMotions(raw.motion, ev); // モーションタグはその行の表示開始と同時に実行
     await shown;
+    await flushSysNotes(ev); // 選択肢結果などで能力値が変わったら、その場でシステム行を挟む
     if (disp.exit) applyExits(disp.exit); // その行を読み終えた時点で退場タグを適用
     if (!Player.playing) return;
   }
@@ -1665,12 +1795,20 @@ function transitionClock(label, h, m){
     let a1 = ((h % 12) + m / 60) * 30; if (a1 <= a0) a1 += 360;
     const m1 = m0 + (a1 - a0) * 12;
     const tr = $('#transition');
+    let bcTicks = '';
+    for (let i = 0; i < 12; i++){
+      const a = i * 30 * Math.PI / 180;
+      bcTicks += `<line x1="${(50 + 34.5 * Math.sin(a)).toFixed(1)}" y1="${(50 - 34.5 * Math.cos(a)).toFixed(1)}" x2="${(50 + 39.5 * Math.sin(a)).toFixed(1)}" y2="${(50 - 39.5 * Math.cos(a)).toFixed(1)}" stroke="#16191d" stroke-width="2.4"/>`;
+    }
     tr.innerHTML = `<div class="big-clock"><svg width="240" height="240" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="47" fill="#fff" stroke="#cfd8dc" stroke-width="2"/>
-      <line id="bc-h" class="bc-hand" x1="50" y1="50" x2="50" y2="28" stroke="#37474f" stroke-width="5" stroke-linecap="round" style="transform:rotate(${a0}deg)"/>
-      <line id="bc-m" class="bc-hand" x1="50" y1="50" x2="50" y2="16" stroke="#37474f" stroke-width="3" stroke-linecap="round" style="transform:rotate(${m0}deg)"/>
-      <circle cx="50" cy="50" r="4" fill="#37474f"/></svg>
-      <div class="bc-time">${dayInfo(G.day).month}月${dayInfo(G.day).day}日（${dayInfo(G.day).wdLabel}）　${label}</div></div><div class="trans-hint">クリックでスキップ</div>`;
+      <circle cx="50" cy="50" r="48.5" fill="#16191d"/>
+      <circle cx="50" cy="50" r="44" fill="#ffffff"/>
+      <circle cx="50" cy="50" r="44" fill="none" stroke="#16191d" stroke-width="1.2"/>
+      ${bcTicks}
+      <line id="bc-h" class="bc-hand" x1="50" y1="57.5" x2="50" y2="28.5" stroke="#16191d" stroke-width="8" style="transform:rotate(${a0}deg)"/>
+      <line id="bc-m" class="bc-hand" x1="50" y1="56.5" x2="50" y2="14.5" stroke="#16191d" stroke-width="4.6" style="transform:rotate(${m0}deg)"/>
+      <circle cx="50" cy="50" r="3.6" fill="#16191d"/><circle cx="50" cy="50" r="1.3" fill="#ffffff"/></svg>
+      <div class="bc-time">${dayInfo(G.day).month}月${dayInfo(G.day).day}日（${dayInfo(G.day).wdLabel}）<span class="bc-phase">${label}</span></div></div><div class="trans-hint">クリックでスキップ</div>`;
     tr.className = 'open'; tr.style.display = 'flex';
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const bh = $('#bc-h'), bm = $('#bc-m');
@@ -1685,9 +1823,10 @@ function transitionClock(label, h, m){
 let clockOwed = null;
 async function flushClock(){
   if (!clockOwed) return;
-  const ph = PHASES.find(x => x.id === clockOwed);
+  const owed = clockOwed; // ラベル生成より先に null 化すると時間帯が空になるため、退避してから消す
+  const ph = PHASES.find(x => x.id === owed);
   clockOwed = null;
-  if (ph) await transitionClock(phaseLabel(clockOwed, G.day), ph.clock[0], ph.clock[1]);
+  if (ph) await transitionClock(phaseLabel(owed, G.day), ph.clock[0], ph.clock[1]);
 }
 async function setPhase(phase, withClock){
   G.phase = phase; updateHud();
@@ -1703,12 +1842,14 @@ function dayWeather(idx){
   if (idx === 60) return 'sunny'; // 夏祭り当日は晴れ固定
   const r = rng(G.weatherSeed + '|wx|' + idx)();
   const m = dayInfo(idx).month;
-  if (m === 6) return r < 0.22 ? 'rain' : r < 0.28 ? 'thunder' : 'sunny';
-  if (m === 7 || m === 8) return r < 0.12 ? 'rain' : r < 0.17 ? 'thunder' : 'sunny';
+  if (m === 6) return r < 0.22 ? 'rain' : r < 0.26 ? 'thunder' : 'sunny'; // 雷は6%→4%（雨は不変、下げた分は晴れ）
+  if (m === 7 || m === 8) return r < 0.12 ? 'rain' : r < 0.15 ? 'thunder' : 'sunny'; // 雷は5%→3%（同上）
   if (m === 12 || m === 1 || m === 2) return r < 0.13 ? 'snow' : r < 0.17 ? 'rain' : 'sunny';
   return r < 0.16 ? 'rain' : 'sunny';
 }
 function isRainy(idx){ const w = dayWeather(idx); return w === 'rain' || w === 'thunder'; }
+/* テニス部は悪天候（雨・雷・雪）の日は雨天中止（週間予定で選べず、実行側でもガードする） */
+function tennisCancelled(idx){ const w = dayWeather(idx); return w === 'rain' || w === 'thunder' || w === 'snow'; }
 function weatherMark(idx){ return { rain: ' ☂', thunder: ' ⚡', snow: ' ❄' }[dayWeather(idx)] || ''; }
 
 /* ---------------- スケジューラ ---------------- */
@@ -1728,7 +1869,9 @@ const DATE_EVENTS = [
   { day: 59, phase: 'after',   id: 'FLOW_FEST_PRE2' },      // 7/30
 ];
 function fixedEventsFor(day, phase){
-  return DATE_EVENTS.filter(x => x.day === day && x.phase === phase).map(x => EVENTS[x.id]).filter(Boolean);
+  // 固定イベントも天気条件だけは評価する（日付指定イベントに天気の文言があれば、その天気の日だけ出す）
+  return DATE_EVENTS.filter(x => x.day === day && x.phase === phase).map(x => EVENTS[x.id]).filter(Boolean)
+    .filter(ev => condWeatherOk(ev.conditions || '', day));
 }
 function charFromText(t){
   for (const [nm, ck] of Object.entries({ 'カレン': 'karen', 'マリア': 'maria', 'ナツ': 'natsu', 'マシロ': 'mashiro', 'リン': 'rin' })) if (t.includes(nm)) return ck;
@@ -1777,11 +1920,91 @@ function classPhaseFor(ev){
   const m = (ev.id || '').match(/(\d+)\s*$/);
   return (m && parseInt(m[1], 10) % 2 === 0) ? 'am' : 'pm';
 }
+/* 発生条件の汎用評価：条件文に書かれた「時期（月・旬・週）」「休日／平日／曜日」「天気」を必ず判定する。
+   個別パターンの寄せ集めで条件を取りこぼさないための共通関数（RANDOM／DAILY／TALK／固定イベント 共通）。 */
+function condMonthOk(t){
+  if (!t) return true;
+  const di = dayInfo(G.day);
+  const tt = t.replace(/(\d+)月(\d+)日/g, ''); // 「7月20日」のような日付指定は月制約として扱わない
+  let m;
+  if ((m = /(\d+)月?[〜～](\d+)月/.exec(tt))){ if (di.month < +m[1] || di.month > +m[2]) return false; }
+  if ((m = /(\d+)月以降/.exec(tt)) && di.month < +m[1]) return false;
+  if ((m = /(\d+)月より前/.exec(tt)) && di.month >= +m[1]) return false;
+  if ((m = /(\d+)月(上旬|中旬|下旬)/.exec(tt))){
+    if (di.month !== +m[1]) return false;
+    if (m[2] === '上旬' && di.day > 10) return false;
+    if (m[2] === '中旬' && (di.day < 11 || di.day > 20)) return false;
+    if (m[2] === '下旬' && di.day < 21) return false;
+  } else if ((m = /(?:^|[・／、。\s（])(\d+)月(?:[・／、。\s（]|$)/.exec(tt))){
+    if (di.month !== +m[1]) return false;
+  }
+  if ((m = /第(\d+)週/.exec(tt))){
+    if (Math.ceil(di.day / 7) !== +m[1]) return false;
+  }
+  return true;
+}
+function condDayKindOk(t){
+  if (!t) return true;
+  if (/休日/.test(t) && !isHoliday(G.day)) return false; // 休日専用は平日に絶対出さない
+  if (/平日/.test(t) && isHoliday(G.day)) return false;   // 平日専用は休日に出さない
+  if (/[日月火水木金土]曜/.test(t)){ // 曜日指定（月曜・水曜・金曜／火曜または木曜 等）は当日曜日が含まれるときだけ
+    const set = new Set();
+    for (const mm of t.matchAll(/([日月火水木金土])曜/g)) set.add(mm[1]);
+    const wdName = ['日', '月', '火', '水', '木', '金', '土'][(2 + G.day) % 7];
+    if (set.size && !set.has(wdName)) return false;
+  }
+  return true;
+}
+/* 天気条件の自動認識（vol20の雨イベントで使われている書き方がそのまま効く）：
+   - 「その日の天気が雨」→ 雨の日だけ（雷雨の日も含む）。「その日の天気が晴れ」→ 晴れの日だけ。雷・雪も同様。
+   - 否定形「その日の天気が雨・雷の日は発生しない」→ その天気の日は出さない。
+   - 従来の短い書き方（裸の「晴れ」「雨」「雨の日」「雪の日」「夕立の日」「暑い日」）も認識する。
+   - 天気の記載が無いイベントは、いつでも発生しうる（これが原則）。
+   説明文の中に天気の語が混ざっているだけの条件（例：「雨の日に発生した場合は演出が変化する」）は制限として扱わない。 */
+const WX_WORDS = { '晴れ': 'sunny', '雨': 'rain', '雷': 'thunder', '雪': 'snow' };
+function wxWordsIn(s){
+  const out = [];
+  for (const w of ['晴れ', '雨', '雷', '雪']) if (s.includes(w)) out.push(WX_WORDS[w]);
+  return out;
+}
+function condWeatherOk(t, idx){
+  if (!t) return true;
+  const today = dayWeather(idx === undefined ? G.day : idx);
+  let required = null;
+  for (const f of t.split(/[／。]/).map(s => s.trim()).filter(Boolean)){
+    if (f.includes('発生しない')){ // 否定形：書かれた天気の日は除外（「雨天」も雨として扱う）
+      const ex = wxWordsIn(f);
+      if (f.includes('雨天') && !ex.includes('rain')) ex.push('rain');
+      if (ex.includes(today)) return false;
+      continue;
+    }
+    const m = /その日の天気が(.+)/.exec(f);
+    if (m){
+      const req = wxWordsIn(m[1]);
+      if (req.includes('rain') && !req.includes('thunder')) req.push('thunder'); // 「雨」指定は雷雨の日も含む
+      if (req.length) required = req;
+      continue;
+    }
+    // 短い書き方は「7月・暑い日」のように他の語と・で並ぶこともあるため、・で割った各要素でも判定する
+    for (const bare of f.split('・').map(s => s.trim())){
+      if (bare === '晴れ' || bare === '暑い日') required = ['sunny'];
+      else if (bare === '雨' || bare === '雨の日' || bare === '夕立の日') required = ['rain', 'thunder'];
+      else if (bare === '雪' || bare === '雪の日') required = ['snow'];
+      else if (bare === '雷' || bare === '雷の日') required = ['thunder'];
+    }
+    if (!required && f.includes('夕立')) required = ['rain', 'thunder'];
+  }
+  return !required || required.includes(today);
+}
+function condCalendarOk(e){ const t = e.conditions || ''; return condMonthOk(t) && condDayKindOk(t) && condWeatherOk(t); }
 function pickDaily(phase, ctxAction){
   if ((phase === 'am' || phase === 'pm') && isHoliday(G.day)) return null; // 休日に授業イベントは起きない
   const p = me();
   const cand = Object.values(EVENTS).filter(e => {
     if (!/^DAILY_/.test(e.id) || eventDone(p, e.id)) return false;
+    if (!condCalendarOk(e)) return false; // 時期・休日／平日・曜日の条件を必ず効かせる
+    const ck = charFromText(e.conditions || '');
+    if (ck && /知り合っていること/.test(e.conditions || '') && !p.met[ck]) return false;
     const s = dailySlot(e); if (!s || s.phase !== phase) return false;
     if (phase === 'after' && s.ctx && s.ctx !== ctxAction) return false;
     return true;
@@ -1797,8 +2020,7 @@ function pickRandom(phase, action){
   const cand = Object.values(EVENTS).filter(e => {
     if (!/^R\d/.test(e.id) || eventDone(p, e.id)) return false;
     const t = e.conditions || '';
-    if (/7月以降/.test(t) && di.month < 7) return false;
-    if (/9月/.test(t)) return false;
+    if (!condCalendarOk(e)) return false; // 時期（月範囲・以降・旬）／休日・平日・曜日を汎用評価で必ず判定
     if (/雨の日/.test(t) && !isRainy(G.day)) return false;
     const ck = charFromText(t);
     if (ck && /知り合っていること/.test(t) && !p.met[ck]) return false;
@@ -1837,6 +2059,7 @@ function pickTalk(charKey, ctx){
   const all = Object.values(EVENTS).filter(e => e.heroine === charKey && /_TALK_/.test(e.id));
   const ok = all.filter(e => {
     const c = e.conditions || '';
+    if (!condCalendarOk(e)) return false; // 時期・休日／平日・曜日（6〜7月／8月 等の範囲もここで判定）
     if (/7月20日/.test(c) && G.day >= 49) return false;
     if (/7月7日より前/.test(c) && G.day >= 36) return false;
     if (/雨の日/.test(c) && !isRainy(G.day)) return false;
@@ -1864,45 +2087,61 @@ function rankEventFor(charKey){
   if (next > 10) return null;
   if (charKey === 'natsu' && next === 2) return null; // C_RANK_02はバイト経由でのみ再生する
   const ev = EVENTS[pre + '_RANK_' + String(next).padStart(2, '0')];
-  if (ev && p.affection[charKey] >= RANK_NEED[next - 1]) return ev;
+  if (ev && p.affection[charKey] >= RANK_NEED[next - 1]){
+    if (!condWeatherOk(ev.conditions || '')) return null; // 天気条件を満たさない日はランク場面を出さず、通常会話に落とす
+    return ev;
+  }
   return null;
 }
 
 /* ---------------- ショップ＆プレゼント ---------------- */
+/* ショップは会話画面と切り離した専用画面（#screen-shop）で開く。購入時は
+   「購入完了」表示＋所持金の変化（前→後）＋所持数の更新で、買ったことが画面で分かるようにする。 */
 function openShop(){
   return new Promise(res => {
     const p = me(); let sel = 0, qty = 1;
-    const wrap = $('#modal-wrap'), modal = $('#modal');
+    const listEl = $('#shop-list'), detEl = $('#shop-detail'), boughtEl = $('#shop-bought');
+    boughtEl.style.display = 'none'; boughtEl.innerHTML = '';
+    const owned = i => p.items['item_' + i] || 0;
+    const imgOf = (it, i) => it.img || ('item_' + String(i).padStart(2, '0') + '.webp');
     function render(){
-      modal.innerHTML = `<h2>デパート「イオソ」</h2>
-      <p class="kv">所持金 ¥${p.money.toLocaleString()}</p>
-      <div class="shop-flex"><div class="shop-list">${CATALOG.map((it, i) =>
-        `<div class="shop-item ${i === sel ? 'sel' : ''}" data-i="${i}"><span>${it.name}</span><span>¥${it.price.toLocaleString()}</span></div>`).join('')}
-      </div>
-      <div class="shop-detail">
-        <img src="assets/extracted/shop/item_${String(sel).padStart(2, '0')}.webp" alt="">
-        <h3>${CATALOG[sel].name}</h3><p>${CATALOG[sel].desc}</p>
-        <p style="color:#c2185b;font-weight:bold;">¥${CATALOG[sel].price.toLocaleString()}</p>
-        <div class="qty-ctl"><button id="q-minus">−</button><span>${qty} 個</span><button id="q-plus">＋</button></div>
-        <p>合計 ¥${(CATALOG[sel].price * qty).toLocaleString()}</p>
-        <button class="go-btn" id="buy-btn">購入する</button>
-      </div></div>
-      <div class="close-row"><button class="small-btn" id="shop-close">買わずに帰る</button></div>`;
-      modal.querySelectorAll('.shop-item').forEach(el => el.onclick = () => { sel = +el.dataset.i; qty = 1; render(); });
-      modal.querySelector('#q-minus').onclick = () => { qty = Math.max(1, qty - 1); render(); };
-      modal.querySelector('#q-plus').onclick = () => { qty = Math.min(9, qty + 1); render(); };
-      modal.querySelector('#buy-btn').onclick = () => {
-        const cost = CATALOG[sel].price * qty;
-        if (p.money < cost){ seCancel(); toast('お金が足りない'); return; }
-        seBuy();
-        p.money -= cost;
-        const id = 'item_' + sel;
-        p.items[id] = (p.items[id] || 0) + qty;
-        toast(`${CATALOG[sel].name} を買った`); updateHud(); render();
-      };
-      modal.querySelector('#shop-close').onclick = () => { wrap.classList.remove('open'); res(); };
+      $('#shop-money').textContent = p.money.toLocaleString();
+      listEl.innerHTML = CATALOG.map((it, i) =>
+        `<div class="shop-item ${i === sel ? 'sel' : ''}" data-i="${i}"><span class="si-name">${it.name}</span>${owned(i) ? `<span class="si-own">所持 ${owned(i)}</span>` : ''}<span class="si-price">¥${it.price.toLocaleString()}</span></div>`).join('');
+      listEl.querySelectorAll('.shop-item').forEach(el => el.onclick = () => { seSelect(); sel = +el.dataset.i; qty = 1; render(); });
+      const it = CATALOG[sel];
+      detEl.innerHTML = `
+        <img src="assets/extracted/shop/${imgOf(it, sel)}" alt="">
+        <h3>${it.name}</h3><p>${it.desc}</p>
+        <p class="sd-price">¥${it.price.toLocaleString()}</p>
+        <p class="sd-own">所持数：${owned(sel)} 個</p>
+        <div class="qty-ctl"><button id="q-minus">−</button><span>${qty} 個</span><button id="q-plus">＋</button></div>`;
+      $('#shop-total').textContent = (it.price * qty).toLocaleString();
+      detEl.querySelector('#q-minus').onclick = () => { seSelect(); qty = Math.max(1, qty - 1); render(); };
+      detEl.querySelector('#q-plus').onclick = () => { seSelect(); qty = Math.min(9, qty + 1); render(); };
     }
-    render(); wrap.classList.add('open');
+    $('#shop-buy').onclick = () => {
+      const it = CATALOG[sel];
+      const cost = it.price * qty;
+      if (p.money < cost){ seCancel(); toast('お金が足りない'); return; }
+      const before = p.money;
+      seBuy();
+      p.money -= cost;
+      const id = 'item_' + sel;
+      p.items[id] = (p.items[id] || 0) + qty;
+      render(); updateHud();
+      // 購入フィードバック：所持金ピルを光らせ、「購入完了」帯に買った商品・金額の変化・所持数を出す
+      const pill = $('#shop-money-pill');
+      pill.classList.remove('flash'); void pill.offsetWidth; pill.classList.add('flash');
+      setTimeout(() => pill.classList.remove('flash'), 1600);
+      boughtEl.style.display = 'flex';
+      boughtEl.innerHTML = `<img src="assets/extracted/shop/${imgOf(it, sel)}" alt=""><span><b>購入完了！</b>　${it.name} × ${qty} を買った（¥${cost.toLocaleString()}）<br>所持金 ¥${before.toLocaleString()} → ¥${p.money.toLocaleString()}　／　${it.name}の所持数：${p.items[id]} 個</span>`;
+      boughtEl.classList.remove('pop'); void boughtEl.offsetWidth; boughtEl.classList.add('pop');
+      toast(`${it.name} を買った`);
+    };
+    $('#shop-leave').onclick = () => { seClose(); showScreen('screen-game'); res(); };
+    render();
+    showScreen('screen-shop');
   });
 }
 async function offerGift(charKey){
@@ -1915,7 +2154,8 @@ async function offerGift(charKey){
   if (opts[ci].idx < 0) return;
   const it = CATALOG[opts[ci].idx];
   p.items['item_' + opts[ci].idx]--;
-  const gain = it.target === charKey || it.target === 'all' ? addAff(p, charKey, it.aff) : addAff(p, charKey, 1);
+  const gain = (it.dislike || []).includes(charKey) ? 0 // 苦手な相手に渡しても好感度は上がらない（items.md の凡例）
+    : it.target === charKey || it.target === 'all' ? addAff(p, charKey, it.aff) : addAff(p, charKey, 1);
   toast(`${CHARS[charKey].short}に${it.name}を渡した（好感度+${gain}）`);
   await banner(`${CHARS[charKey].short}は${it.name}を受け取った`, 1100);
 }
@@ -1961,7 +2201,7 @@ function availDaysFor(weekMon, charKey){
     const c = pool[Math.floor(r() * pool.length)];
     if (!out.includes(c)) out.push(c);
   }
-  return out;
+  return out.sort((a, b) => a - b); // 表示は日付の昇順にそろえる
 }
 function actionAvailable(p, idx, actionId){
   const di = dayInfo(idx);
@@ -1970,6 +2210,7 @@ function actionAvailable(p, idx, actionId){
   if (idx === 60) return { ok: false, why: '夏祭りの日' };
   if (actionId === 'tennis' || actionId === 'keion'){
     if (!CLUB_DAYS[actionId].includes(di.wd)) return { ok: false, why: '部活のない曜日' };
+    if (actionId === 'tennis' && tennisCancelled(idx)) return { ok: false, why: '雨天中止' }; // 悪天候の日はテニス部を選べない（軽音楽部は室内なので対象外）
     if (idx >= 30 && p.club){ // 7/1の所属決定以降
       if (p.club !== actionId) return { ok: false, why: p.club === 'none' ? '帰宅部' : '自分の部活ではない' };
     }
@@ -2050,17 +2291,12 @@ function renderPlannerUI(){
   const dbox = $('#pl-days'); dbox.innerHTML = '';
   planDays.forEach(idx => {
     const di = dayInfo(idx);
-    const fixed = [];
-    DATE_EVENTS.filter(x => x.day === idx).forEach(x => { if (EVENTS[x.id]) fixed.push(EVENTS[x.id].name); });
-    if (idx === 36) fixed.push('七夕');
-    if (idx === 49) fixed.push('期末試験');
-    if (idx === 60) fixed.push('夏祭り');
+    // その日に起こるイベントはネタバレになるため、予定表には一切表示しない（ユーザー指示 2026-12-16）
     const d = planDraft[idx];
     const b = document.createElement('button');
     b.className = 'pl-day' + (idx === focusDay ? ' sel' : '') + (planDayDone(idx) ? ' done' : '');
     b.innerHTML = `<div class="dd">${di.month}月${di.day}日（${di.wdLabel}）${weatherMark(idx)}</div>` +
-      `<div class="da">${d.action ? ACTIONS.find(a => a.id === d.action).label + (d.action === 'visit' && d.target ? '：' + CHARS[d.target].short : '') : '未選択'}</div>` +
-      (fixed.length ? `<div class="df">${fixed.join('／')}</div>` : '');
+      `<div class="da">${d.action ? ACTIONS.find(a => a.id === d.action).label + (d.action === 'visit' && d.target ? '：' + CHARS[d.target].short : '') : '未選択'}</div>`;
     b.onclick = () => { focusDay = idx; if (planDraft[idx].action) focusAction = planDraft[idx].action; renderPlannerUI(); };
     dbox.appendChild(b);
   });
@@ -2105,12 +2341,12 @@ function renderPlannerUI(){
   if (!av.ok) html += `<div class="pl-box pl-warn">この日は選べません：${av.why || ''}</div>`;
   html += `<div class="pl-stat3">${['学力', '魅力', '勇気'].map(s =>
     `<div class="ps"><div class="psl">${s} <b>${p.stats[s]}</b></div><div class="bar"><div class="fill" style="width:${Math.round(p.stats[s] / 300 * 100)}%"></div></div></div>`).join('')}</div>`;
-  // 今週会える日
+  // 今週会える日（1人＝1行で並べ、日付は昇順）
   const metChars = CHAR_KEYS.filter(ck => p.met[ck]);
   if (metChars.length){
-    html += `<div class="pl-box">今週会える日：` + metChars.map(ck => {
-      const ds = availDaysFor(planWeekMon, ck).filter(idx => planDays.includes(idx));
-      return ds.length ? `<span class="chip">${CHARS[ck].name} <b>${ds.map(idx => { const d2 = dayInfo(idx); return d2.month + '/' + d2.day; }).join('・')}</b></span>` : '';
+    html += `<div class="pl-box"><div class="pl-avail-title">今週会える日</div>` + metChars.map(ck => {
+      const ds = availDaysFor(planWeekMon, ck).filter(idx => planDays.includes(idx)).sort((a, b) => a - b);
+      return ds.length ? `<div class="pl-avail-row"><span class="pl-avail-name">${CHARS[ck].name}</span><span class="pl-avail-days">${ds.map(idx => { const d2 = dayInfo(idx); return `<b>${d2.month}/${d2.day}（${d2.wdLabel}）</b>`; }).join('')}</span></div>` : '';
     }).join('') + `</div>`;
   } else {
     html += `<div class="pl-box">「会いに行く」は、誰かと出会うと選べるようになります。</div>`;
@@ -2181,7 +2417,8 @@ function cpuPlanWeek(p, weekMon){
 }
 function cpuResolveDay(p, idx, contests){
   const plan = p.plan[idx] || { action: 'home' };
-  const a = plan.action;
+  let a = plan.action;
+  if (a === 'tennis' && tennisCancelled(idx)) a = 'home'; // 悪天候の日はテニス中止（CPUも帰宅扱いにする）
   // 出会い（抽象化）
   if (a === 'home'){ if (!p.met.karen && idx <= 20) { p.met.karen = true; p.affection.karen = clamp(p.affection.karen + 5, 0, 100); } else if (!p.met.mashiro && idx >= 3){ p.met.mashiro = true; p.affection.mashiro = clamp(p.affection.mashiro + 5, 0, 100); } }
   if (a === 'library' && !p.met.maria){ p.met.maria = true; p.affection.maria = clamp(p.affection.maria + 5, 0, 100); }
@@ -2243,9 +2480,11 @@ function computeRumor(idx){
 
 /* ---------------- 1日の進行 ---------------- */
 let DayCtx = { contests: {}, rumor: null };
-async function shortNarration(text){
-  await playLines([{ speaker: '地の文', text, expr: 'normal', bg: '' }], { id: '_sys', script: [] }, { n: 0 });
+async function shortNarration(text, bgId){
+  // 行動結果などの場面は、必ずその場所の背景を持つ（bg無しだと前の場面の背景が残り、場面と合わなくなる）
+  await playLines([{ speaker: '地の文', text, expr: 'normal', bg: bgId || '' }], { id: '_sys', script: [] }, { n: 0 });
 }
+const VISIT_BG = { karen: 'classroom', maria: 'classroom', natsu: 'tennis_court', mashiro: 'rooftop', rin: 'classroom' };
 async function visitContent(charKey){
   const p = me();
   if (G.day === 36){ // 七夕当日
@@ -2256,7 +2495,7 @@ async function visitContent(charKey){
   if (rankEv && !eventDone(p, rankEv.id)){ await playEvent(rankEv); await offerGift(charKey); return; }
   const talk = pickTalk(charKey, 'visit');
   if (talk) await playEvent(talk);
-  else await shortNarration(`${CHARS[charKey].name}と他愛ない話をして過ごした。`);
+  else await shortNarration(`${CHARS[charKey].name}と他愛ない話をして過ごした。`, VISIT_BG[charKey]);
   await offerGift(charKey);
 }
 async function executeMyAction(contests){
@@ -2267,27 +2506,27 @@ async function executeMyAction(contests){
   const pre = { karen: 'A', maria: 'B', natsu: 'C', mashiro: 'D', rin: 'E' };
   const rivalSame = (actId) => G.players.some((q, qi) => qi !== G.myIndex && q.plan[idx] && q.plan[idx].action === actId);
   if (a === 'home'){
-    if (!p.met.karen && idx <= 20 && EVENTS['A_FIRST']){ await playEvent(EVENTS['A_FIRST']); return; }
-    if (!p.met.mashiro && EVENTS['D_FIRST']){ await playEvent(EVENTS['D_FIRST']); return; }
+    if (!p.met.karen && idx <= 20 && EVENTS['A_FIRST'] && condWeatherOk(EVENTS['A_FIRST'].conditions || '', idx)){ await playEvent(EVENTS['A_FIRST']); return; }
+    if (!p.met.mashiro && EVENTS['D_FIRST'] && condWeatherOk(EVENTS['D_FIRST'].conditions || '', idx)){ await playEvent(EVENTS['D_FIRST']); return; }
     const d = pickDaily('after', 'home'); if (d && rng(G.seed + 'dh' + idx)() < 0.6){ await playEvent(d); return; }
     const r = pickRandom('after', 'home'); if (r){ await playEvent(r); return; }
     const notes = applyEffects(p, { stats: {}, affection: {}, money: 0 }, true);
-    await shortNarration('家でゆっくり過ごした。');
+    await shortNarration('家でゆっくり過ごした。', 'living_room');
   }
   else if (a === 'library'){
-    if (!p.met.maria && EVENTS['B_FIRST']){ await playEvent(EVENTS['B_FIRST']); return; }
+    if (!p.met.maria && EVENTS['B_FIRST'] && condWeatherOk(EVENTS['B_FIRST'].conditions || '', idx)){ await playEvent(EVENTS['B_FIRST']); return; }
     const notes = applyEffects(p, { stats: { '学力': 3 }, affection: {}, money: 0 }, true); toastNotes(notes);
     if (rivalSame('library') && EVENTS['RIVAL_ACT_LIBRARY'] && !eventDone(p, 'RIVAL_ACT_LIBRARY') && rng(G.seed + 'ra' + idx)() < 0.5){ await playEvent(EVENTS['RIVAL_ACT_LIBRARY']); return; }
     const talk = pickTalk('maria', 'library');
     if (talk && p.met.maria && rng(G.seed + 'tl' + idx)() < 0.45){ await playEvent(talk); return; }
     const r = pickRandom('after', 'library'); if (r){ await playEvent(r); return; }
-    await shortNarration('図書室で静かに勉強した。');
+    await shortNarration('図書室で静かに勉強した。', 'library');
   }
   else if (a === 'gym'){
     const notes = applyEffects(p, { stats: { '魅力': 3 }, affection: {}, money: 0 }, true); toastNotes(notes);
     const talk = pickTalk('natsu', 'gym');
     if (talk && p.met.natsu && rng(G.seed + 'tg' + idx)() < 0.4){ await playEvent(talk); return; }
-    await shortNarration('ジムで汗を流した。');
+    await shortNarration('ジムで汗を流した。', 'gym');
   }
   else if (a === 'baito'){
     addFlag(p, 'DID_BAITO');
@@ -2301,19 +2540,20 @@ async function executeMyAction(contests){
     const d = pickDaily('after', 'baito'); if (d && rng(G.seed + 'db' + idx)() < 0.55){ await playEvent(d); return; }
     const talk = pickTalk('natsu', 'baito');
     if (talk && p.met.natsu && rng(G.seed + 'tb' + idx)() < 0.4){ await playEvent(talk); return; }
-    await shortNarration('居酒屋「酔ってきな」で働いた。');
+    await shortNarration('居酒屋「酔ってきな」で働いた。', 'izakaya');
   }
   else if (a === 'tennis' || a === 'keion'){
     const isT = a === 'tennis';
-    if (isT && !p.met.natsu && EVENTS['C_FIRST']){ await playEvent(EVENTS['C_FIRST']); return; }
-    if (!isT && !p.met.rin && EVENTS['E_FIRST']){ await playEvent(EVENTS['E_FIRST']); return; }
+    if (isT && tennisCancelled(idx)){ await shortNarration('雨天のため、テニス部の活動は中止になった。', 'classroom'); return; } // 実行側ガード（旧セーブ・同期済み予定の保険）
+    if (isT && !p.met.natsu && EVENTS['C_FIRST'] && condWeatherOk(EVENTS['C_FIRST'].conditions || '', idx)){ await playEvent(EVENTS['C_FIRST']); return; }
+    if (!isT && !p.met.rin && EVENTS['E_FIRST'] && condWeatherOk(EVENTS['E_FIRST'].conditions || '', idx)){ await playEvent(EVENTS['E_FIRST']); return; }
     const eff = isT ? { '魅力': 1, '勇気': 2 } : { '学力': 1, '勇気': 2 };
     const notes = applyEffects(p, { stats: eff, affection: {}, money: 0 }, true); toastNotes(notes);
     if (rivalSame(a) && EVENTS['RIVAL_ACT_CLUB'] && !eventDone(p, 'RIVAL_ACT_CLUB') && rng(G.seed + 'rc' + idx)() < 0.4){ await playEvent(EVENTS['RIVAL_ACT_CLUB']); return; }
     const ck = isT ? 'natsu' : (rng(G.seed + 'ck' + idx)() < 0.6 ? 'rin' : 'mashiro');
     const talk = pickTalk(ck, a);
     if (talk && p.met[ck] && rng(G.seed + 'tc' + idx)() < 0.45){ await playEvent(talk); return; }
-    await shortNarration(isT ? 'テニス部の練習に参加した。' : '軽音楽部の練習に参加した。');
+    await shortNarration(isT ? 'テニス部の練習に参加した。' : '軽音楽部の練習に参加した。', isT ? 'tennis_court' : 'music_room');
   }
   else if (a === 'shop'){
     await openShop(); updateHud();
@@ -2325,12 +2565,12 @@ async function executeMyAction(contests){
   }
   else if (a === 'visit'){
     const ck = plan.target;
-    if (!ck || !p.met[ck]){ await shortNarration('会いに行く相手が決まらず、帰宅した。'); return; }
+    if (!ck || !p.met[ck]){ await shortNarration('会いに行く相手が決まらず、帰宅した。', 'living_room'); return; }
     const winner = contests[ck];
     if (winner !== undefined && winner !== G.myIndex){
       const rev = EVENTS['RIVAL_' + pre[ck] + '_LOSE'];
       if (rev && !eventDone(p, rev.id)) await playEvent(rev, { replacements: { rival: G.players[winner].name } });
-      else await shortNarration(`${CHARS[ck].name}のところには、${G.players[winner].name}が来ていた。今日は譲ることにした。`);
+      else await shortNarration(`${CHARS[ck].name}のところには、${G.players[winner].name}が来ていた。今日は譲ることにした。`, VISIT_BG[ck]);
       return;
     }
     const anyRival = G.players.some((q, qi) => qi !== G.myIndex && q.plan[idx] && q.plan[idx].action === 'visit' && q.plan[idx].target === ck);
@@ -2359,7 +2599,7 @@ async function clubDecision(){
 async function festivalInvite(){
   const p = me();
   const cand = CHAR_KEYS.filter(ck => p.met[ck] && G.targets.includes(ck));
-  if (!cand.length){ await shortNarration('夏祭りは、友達と回ることになりそうだ。'); return; }
+  if (!cand.length){ await shortNarration('夏祭りは、友達と回ることになりそうだ。', 'living_room'); return; }
   const opts = cand.map(ck => ({ text: `${CHARS[ck].name}を誘う`, ck }));
   opts.push({ text: '誰も誘わない', ck: null });
   await banner('夏祭りの前日。誰かを誘ってみようか。', 1200);
@@ -2635,15 +2875,33 @@ function showWeeklyResult(){
     if (p.money < 3000) tips.push('お金が心もとない。バイトで稼いでおけ。');
     const bestTarget = CHAR_KEYS.filter(ck => p.met[ck]).sort((a, b) => p.affection[b] - p.affection[a])[0];
     if (bestTarget) tips.push(`${CHARS[bestTarget].short}との仲が一番深い。「会いに行く」で会える日を逃すな。`);
-    openModal(`<h2>週間リザルト</h2>
-      <h3>出会いと好感度</h3>
-      <table class="stat-table mini"><tr><th>ヒロイン</th><th>関係</th><th>今週の変化</th></tr>${rows}</table>
+    // 専用画面（#screen-result）で2ページ表示する：1ページ目＝出会いと好感度＋成長とお金、2ページ目＝油谷のおすすめ
+    const mon = (typeof G.planWeek === 'number') ? G.planWeek : weekMonday(Math.max(0, G.day - 1));
+    const sDi = dayInfo(Math.max(0, mon)), eDi = dayInfo(Math.min(mon + 6, LAST_DAY));
+    $('#wr-week-label').textContent = `${sDi.month}月${sDi.day}日（${sDi.wdLabel}）〜 ${eDi.month}月${eDi.day}日（${eDi.wdLabel}）の結果`;
+    const pages = [
+      `<h3>出会いと好感度</h3>
+      <table class="stat-table"><tr><th>ヒロイン</th><th>関係</th><th>今週の変化</th></tr>${rows}</table>
       <h3>成長とお金</h3>
-      <p>${dStats}<br>所持金 ¥${p.money.toLocaleString()}（${dMoney >= 0 ? '+' : ''}${dMoney.toLocaleString()}円）</p>
-      <h3>油谷のおすすめ</h3>
-      ${tips.slice(0, 3).map(t => `<p style="margin:4px 0;">・${t}</p>`).join('')}
-      <div class="close-row"><button class="small-btn" id="wr-close">次へ</button></div>`);
-    $('#wr-close').onclick = () => { closeModal(); res(); };
+      <p>${dStats}<br>所持金 ¥${p.money.toLocaleString()}（${dMoney >= 0 ? '+' : ''}${dMoney.toLocaleString()}円）</p>`,
+      `<h3>油谷のおすすめ</h3>
+      ${tips.slice(0, 3).map(t => `<p class="wr-tip">・${t}</p>`).join('')}`,
+    ];
+    let page = 0;
+    const renderPage = () => {
+      $('#wr-body').innerHTML = pages[page];
+      $('#wr-page-label').textContent = (page + 1) + ' / ' + pages.length;
+      $('#wr-back').style.visibility = page === 0 ? 'hidden' : 'visible';
+      $('#wr-next').textContent = page === pages.length - 1 ? '閉じる' : '次へ';
+    };
+    $('#wr-back').onclick = () => { if (page > 0){ page--; seSelect(); renderPage(); } };
+    $('#wr-next').onclick = () => {
+      if (page < pages.length - 1){ page++; seSelect(); renderPage(); }
+      else { seClose(); showScreen('screen-game'); res(); }
+    };
+    seOpen();
+    renderPage();
+    showScreen('screen-result');
   });
 }
 async function campaign(){
@@ -2782,7 +3040,7 @@ function hostHandleData(pi, msg){
 }
 
 /* ---------------- タイトル／ロビー ---------------- */
-const GAME_VERSION = 'Ver.1.1';
+const GAME_VERSION = 'Ver.1.3';
 $('#game-version').textContent = GAME_VERSION;
 /* クレジットはメニュー項目にせず、タイトル画面の隅に小さく常時表示する（MusMus表記は規約上必須） */
 $('#title-credit').textContent = 'BGM: フリーBGM・音楽素材MusMus https://musmus.main.jp（作曲: watson／一部の場面では参考ゲームから抽出したBGMも使用）　シナリオ・立ち絵: 本作のために制作された素材を使用　オンライン対戦: MQTT中継方式（公開ブローカー経由）';
@@ -2854,14 +3112,14 @@ function renderSaveList(){
   wipe.onclick = () => { if (confirm('セーブデータを消しますか？')){ ['auto', 1, 2, 3].forEach(k => localStorage.removeItem('takibi_save_' + k)); renderSaveList(); } };
   box.appendChild(wipe);
 }
-const CPU_NAMES = ['佐藤 蓮', '鈴木 颯太', '高橋 悠真', '田中 陽翔', '伊藤 湊'];
-function cpuName(idx){ return CPU_NAMES[(idx - 1 + CPU_NAMES.length * 2) % CPU_NAMES.length]; }
+/* CPUの表示名は本物らしい名前にせず、CPUだと分かる表記にする（1体だけなら「CPU」、複数なら CPU1／CPU2…） */
+function cpuName(idx, totalCpu){ return totalCpu <= 1 ? 'CPU' : 'CPU' + idx; }
 function startCpuGame(){
   const name = titleName('主人公');
   const count = +$('#cpu-count').value;
   closeModal();
   const defs = [newPlayer(name, false, null)];
-  for (let i = 1; i < count; i++) defs.push(newPlayer(cpuName(i), true, PERSONALITIES[(i - 1) % PERSONALITIES.length]));
+  for (let i = 1; i < count; i++) defs.push(newPlayer(cpuName(i, count - 1), true, PERSONALITIES[(i - 1) % PERSONALITIES.length]));
   const seed = 'takibi-' + Date.now().toString(36);
   G = newGame(seed, defs, 0);
   Net.mode = 'cpu';
@@ -2917,7 +3175,7 @@ function hostStartGame(){
   const humans = Net.roster.length;
   const total = Math.max(2, Math.min(6, humans + Net.cpuWanted));
   const defs = Net.roster.map((r, i) => newPlayer(r.name, false, null));
-  while (defs.length < total) defs.push(newPlayer(cpuName(defs.length), true, PERSONALITIES[(defs.length - 1) % PERSONALITIES.length]));
+  while (defs.length < total) defs.push(newPlayer(cpuName(defs.length - humans + 1, total - humans), true, PERSONALITIES[(defs.length - 1) % PERSONALITIES.length]));
   const seed = 'takibi-' + Net.code + '-' + Date.now().toString(36);
   G = newGame(seed, defs, 0);
   Net.mode = 'host';
@@ -2965,8 +3223,7 @@ function setupDevGame(){
 }
 function openDev(){
   showScreen('screen-dev');
-  buildDevFilters();
-  renderDevEvents();
+  buildDevFilters(); // 末尾で renderDevEvents() を呼び、一覧を常時表示する
   const sel = $('#dev-day'); sel.innerHTML = '';
   for (let idx = 0; idx <= LAST_DAY; idx++){
     const di = dayInfo(idx);
@@ -3014,7 +3271,7 @@ function buildDevFilters(){
   heroes.forEach(([v, label]) => {
     const b = document.createElement('button'); b.className = 'dev-chip' + (devFilter.hero === v ? ' on' : '');
     b.textContent = label;
-    b.onclick = () => { devFilter.hero = v; buildDevFilters(); renderDevEvents(); };
+    b.onclick = () => { devFilter.hero = v; buildDevFilters(); };
     hc.appendChild(b);
   });
   const present = [...new Set(Object.values(EVENTS).map(devCategory))];
@@ -3025,6 +3282,7 @@ function buildDevFilters(){
   ts.onchange = () => { devFilter.type = ts.value; renderDevEvents(); };
   $('#dev-sort').value = devFilter.sort;
   $('#dev-sort').onchange = e => { devFilter.sort = e.target.value; renderDevEvents(); };
+  renderDevEvents(); // 一覧は開いた時点で常時表示（検索・絞り込み・ソートはこの一覧に作用する）
 }
 function renderDevEvents(){
   const box = $('#dev-events'); box.innerHTML = '';
@@ -3043,7 +3301,7 @@ function renderDevEvents(){
   $('#dev-count').textContent = list.length + '件';
   list.forEach(ev => {
     const b = document.createElement('button'); b.className = 'dev-ev';
-    b.innerHTML = `<b>${ev.id}</b><span class="grow">${ev.name || ''}</span><span>${ev.date || ''}</span>`;
+    b.innerHTML = `<span class="dev-ev-top"><b>${ev.id}</b><span class="dd">${ev.date || ''}</span></span><span class="dn">${ev.name || ''}</span>`;
     b.onclick = () => devPlayEvent(ev.id);
     box.appendChild(b);
   });
@@ -3095,7 +3353,7 @@ function openFxStage(){
     const mb = $('#fx-motions');
     MOTION_TYPES.forEach(t => { const b = document.createElement('button'); b.className = 'fx-btn'; b.textContent = t; b.onclick = () => applyMotion(sel.value, t, null); mb.appendChild(b); });
     const kb = $('#fx-marks');
-    [['！', '！ 驚き'], ['？', '？ 疑問'], ['anger', '怒りマーク'], ['sweat', '汗'], ['heart', 'ハート']].forEach(([k, t]) => {
+    [['bang', '！ 驚き'], ['ques', '？ 疑問'], ['anger', '怒りマーク'], ['sweat', '汗'], ['heart', 'ハート']].forEach(([k, t]) => {
       const b = document.createElement('button'); b.className = 'fx-btn'; b.textContent = t; b.onclick = () => showMark(sel.value, k, true); kb.appendChild(b);
     });
     const nb = $('#fx-notes');
@@ -3366,7 +3624,7 @@ $('#dev-file').addEventListener('change', async e => {
   box.appendChild(head);
   events.forEach(ev => {
     const b = document.createElement('button'); b.className = 'dev-ev';
-    b.innerHTML = `<b>${ev.id}</b><span class="grow">${ev.name || ''}</span><span>${ev.date || ''}</span>`;
+    b.innerHTML = `<span class="dev-ev-top"><b>${ev.id}</b><span class="dd">${ev.date || ''}</span></span><span class="dn">${ev.name || ''}</span>`;
     b.onclick = () => devPlayLoaded(ev.id);
     box.appendChild(b);
   });
